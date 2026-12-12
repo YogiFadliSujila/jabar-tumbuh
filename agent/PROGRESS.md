@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3 — Analitik & Penemuan Insight**
-- Tugas berikutnya: **T3.6** — modul analytics + `mart.insight`, lalu STOP & REVIEW 2
-- Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T3.4/T3.5)
+- Fase aktif: **3 — Analitik & Penemuan Insight (STOP & REVIEW 2)**
+- Tugas berikutnya: **menunggu persetujuan manusia** sebelum Fase 4
+- Blocker: **gerbang STOP & REVIEW 2**
+- Terakhir diverifikasi: 2026-12-12 (T3.6)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T3.6] modul analytics & mart.insight — 2026-12-12
+Selesai: `app.analytics.insights` menghitung 13 insight tervalidasi dari DB dan meng-upsert ke `mart.insight` (id, judul, statement, evidence JSON, metode, n, confidence, chart, data_version). CLI `python -m app.analytics.insights`.
+File diubah: `backend/app/analytics/__init__.py`, `backend/app/analytics/insights.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make test` → 40 passed, 1 skipped; menjalankan modul → **13 insights** tersimpan, status `validated`, `data_version=47`; query `mart.insight` menampilkan INS-001…INS-015 (tanpa 013/014 candidate).
+Asumsi/keputusan: hanya 13 insight validated yang disimpan; INS-013/014 tetap candidate. Angka dihitung ulang dari DB, bukan hardcode; judul memuat angka kunci.
+Risiko/catatan: modul membutuhkan DB; belum ada tes integrasi khusus analytics (akan ditambah saat Fase 4/6). **Fase 3 selesai — STOP & REVIEW 2.**
+Berikutnya: manusia menyetujui insight & chart final sebelum UI/API dibangun.
+
 ### [T3.4–T3.5] insight log & status chart — 2026-12-12
 Selesai: `agent/INSIGHT_LOG.md` berisi **13 validated** + 2 candidate; `docs/06-CHART-CATALOG.md` memberi status approved/rejected + alasan untuk 22 chart.
 File diubah: `agent/INSIGHT_LOG.md`, `docs/06-CHART-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

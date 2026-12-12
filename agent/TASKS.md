@@ -47,8 +47,8 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T3.3 Uji tiap hipotesis di Chart Catalog (statistik + uji ketahanan tanpa data ber-flag)
 - [x] T3.4 Isi `INSIGHT_LOG.md` (bukti lengkap) — target ≥ 10 validated
 - [x] T3.5 Perbarui status tiap chart (approved/rejected + alasan)
-- [ ] T3.6 Modul `analytics/` yang dapat dijalankan ulang + simpan ke `mart.insight`
-- [ ] **STOP & REVIEW 2**
+- [x] T3.6 Modul `analytics/` yang dapat dijalankan ulang + simpan ke `mart.insight`
+- [ ] **STOP & REVIEW 2** — menunggu persetujuan manusia atas insight & daftar chart final
 
 ## Fase 4 — API
 - [ ] T4.1 Lapisan cache (`memory`, `redis`) + kunci ber-`data_version`
