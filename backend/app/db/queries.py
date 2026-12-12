@@ -8,6 +8,8 @@ from typing import Any
 import numpy as np
 from sqlalchemy import text
 
+from app.cache import get_cache
+from app.core.config import get_settings
 from app.db.database import get_engine
 
 SEVERE_FLAGS = (
@@ -29,10 +31,16 @@ def _rows(query: str, params: dict[str, Any] | None = None) -> list[dict[str, An
 
 
 def data_version() -> int:
+    cache = get_cache()
+    cached = cache.get("system:data_version")
+    if cached is not None:
+        return int(cached)
     rows = _rows(
         "select coalesce(max(id), 0) as version from meta.sync_run where status = 'success'"
     )
-    return int(rows[0]["version"])
+    version = int(rows[0]["version"])
+    cache.set("system:data_version", version, get_settings().data_version_ttl_seconds)
+    return version
 
 
 def list_datasets() -> list[dict[str, Any]]:

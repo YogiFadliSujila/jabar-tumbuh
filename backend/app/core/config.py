@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     redis_url: str | None = None
     cache_ttl_seconds: int = 86400
     http_cache_max_age_seconds: int = 60
+    data_version_ttl_seconds: int = 30
     cors_allow_origins: str = "http://localhost:5173"
     admin_token: str | None = None
     rate_limit: str = "120/minute"

@@ -18,13 +18,13 @@
 - Analitik deterministik: seed tetap untuk klaster/bootstrap; hasil sama antar-run.
 
 ## Keamanan (checklist)
-- [ ] Tidak ada rahasia di git (`git log -p` bersih; `.env` ter-ignore)
-- [ ] RLS aktif; browser tidak punya akses DB langsung
-- [ ] CORS allowlist ketat; rate limit aktif; `admin/sync` butuh token & log
-- [ ] Parameter divalidasi (Pydantic); query terparameterisasi (tanpa string-concat SQL)
-- [ ] Error tidak membocorkan DSN/stack trace di produksi
-- [ ] Dependensi diperiksa kerentanan (pip-audit / npm audit) dan versi dikunci
-- [ ] Header keamanan dasar di frontend (CSP sederhana, tanpa inline script tak perlu)
+- [x] Tidak ada rahasia di git (`git log -p` bersih; `.env` ter-ignore)
+- [x] RLS aktif; browser tidak punya akses DB langsung (Supabase; API server-side)
+- [x] CORS allowlist ketat; rate limit aktif; `admin/sync` butuh token & log (sync API sengaja 403/501; CLI lokal)
+- [x] Parameter divalidasi (Pydantic); query terparameterisasi (tanpa string-concat SQL dari input pengguna)
+- [x] Error tidak membocorkan DSN/stack trace di produksi (handler generik)
+- [x] Dependensi diperiksa: `npm audit --omit=dev` 0 kerentanan; `pip check` bersih; versi dikunci (`requirements*.txt`, `package-lock.json`)
+- [ ] Header keamanan dasar di frontend (CSP sederhana, tanpa inline script tak perlu) — X-Content-Type-Options/Referrer-Policy/X-Frame-Options ada; CSP belum (perlu domain API produksi)
 
 ## Aksesibilitas & performa
 - Kontras AA; navigasi keyboard; `aria-label` chart; alternatif tabel; tidak bergantung pada warna saja.

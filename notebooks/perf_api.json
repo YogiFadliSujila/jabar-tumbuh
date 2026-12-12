@@ -1,0 +1,57 @@
+[
+  {
+    "path": "/health",
+    "median_ms": 5.21,
+    "min_ms": 2.17,
+    "max_ms": 54.38,
+    "cache": [
+      "n/a",
+      "n/a",
+      "n/a"
+    ]
+  },
+  {
+    "path": "/api/v1/meta/datasets",
+    "median_ms": 96.06,
+    "min_ms": 96.0,
+    "max_ms": 1029.12,
+    "cache": [
+      "MISS",
+      "HIT",
+      "HIT"
+    ]
+  },
+  {
+    "path": "/api/v1/indicators/stunting_pct/summary?year=2024",
+    "median_ms": 274.69,
+    "min_ms": 272.5,
+    "max_ms": 303.79,
+    "cache": [
+      "MISS",
+      "HIT",
+      "HIT"
+    ]
+  },
+  {
+    "path": "/api/v1/analytics/yearly-change?from=2019&to=2024",
+    "median_ms": 94.47,
+    "min_ms": 90.61,
+    "max_ms": 105.93,
+    "cache": [
+      "MISS",
+      "HIT",
+      "HIT"
+    ]
+  },
+  {
+    "path": "/api/v1/insights?status=validated",
+    "median_ms": 92.33,
+    "min_ms": 91.55,
+    "max_ms": 94.98,
+    "cache": [
+      "MISS",
+      "HIT",
+      "HIT"
+    ]
+  }
+]

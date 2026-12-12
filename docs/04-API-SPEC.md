@@ -66,7 +66,7 @@ Error seragam: `{"error": {"code": "invalid_param", "message": "...", "details":
 
 ## Catatan implementasi Fase 4 (2026-12-12)
 - Semua endpoint baca memakai amplop `data`+`meta`; `meta.data_version` = id sync sukses terakhir, `meta.cache.hit` diisi.
-- Cache memori default (`CACHE_BACKEND=memory`), Redis opsional; kunci `v1:{path}?{query terurut}:{data_version}`, TTL `CACHE_TTL_SECONDS`; respons menyertakan `ETag`, `X-Cache`, `Cache-Control` (`HTTP_CACHE_MAX_AGE_SECONDS`, default 60 dtk).
+- Cache memori default (`CACHE_BACKEND=memory`), Redis opsional; kunci `v1:{path}?{query terurut}:{data_version}`, TTL `CACHE_TTL_SECONDS`; respons menyertakan `ETag`, `X-Cache`, `Cache-Control` (`HTTP_CACHE_MAX_AGE_SECONDS`, default 60 dtk). `data_version` sendiri di-cache 30 dtk (`DATA_VERSION_TTL_SECONDS`) agar cache hit tidak selalu menyentuh DB.
 - Rate limit default 120/menit per IP (slowapi); CORS hanya origin di `CORS_ALLOW_ORIGINS`.
 - Error seragam `{"error":{code,message,details}}` (404/422/429/500).
 - Endpoint analitik hanya untuk chart approved; endpoint untuk chart rejected (convergence, correlation, typology, capacity) tidak dibuat. `mart.v_capacity_ratios` tetap tersedia untuk eksplorasi SQL.

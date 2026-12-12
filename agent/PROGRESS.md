@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **5 — Frontend (STOP & REVIEW 3)**
-- Tugas berikutnya: **menunggu persetujuan manusia** sebelum Fase 6
-- Blocker: **gerbang STOP & REVIEW 3**
-- Terakhir diverifikasi: 2026-12-12 (peta + 8 halaman)
+- Fase aktif: **6 — Integrasi & QA (selesai)**
+- Tugas berikutnya: **T7.1/T7.2** — deploy butuh akun Render/Vercel (manusia)
+- Blocker: **kredensial/akun Render, Vercel, Supabase produksi**
+- Terakhir diverifikasi: 2026-12-13 (T6.1–T6.3)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T6.1–T6.3] e2e, performa, aksesibilitas, keamanan — 2026-12-13
+Selesai: Playwright 9 tes (8 halaman + peta + filter Explorer); lazy-load halaman; ECharts dipisah; benchmark API; Lighthouse; audit dependensi; security headers Vercel; robots.txt.
+File diubah: `frontend/playwright.config.ts`, `frontend/e2e/dashboard.spec.ts`, `frontend/package.json`, `frontend/src/App.tsx`, `frontend/public/robots.txt`, `frontend/vercel.json`, `backend/app/core/config.py`, `backend/app/db/queries.py`, `docs/04-API-SPEC.md`, `docs/09-QUALITY-AND-TESTING.md`, `scripts/bench_api.py`, `notebooks/perf_api.md/json`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `npm run test:e2e` → **9 passed**; build awal **290 kB (gzip 92 kB)**, ECharts chunk 1,1 MB dimuat hanya halaman chart; Lighthouse **accessibility 1,0, best practices 1,0**, SEO 0,8 (robots.txt ditambahkan); `npm audit --omit=dev` 0; `pip check` bersih; cache hit <300 ms lokal.
+Asumsi/keputusan: `data_version` di-cache 30 dtk agar cache hit tidak selalu query Supabase; CSP belum ditambahkan karena domain API produksi belum ada.
+Risiko/catatan: ECharts chunk masih >500 kB; benchmark lokal bukan produksi; SEO perlu rerun setelah robots; deploy belum.
+Berikutnya: T7.x — deploy (manusia membuat akun/URL).
+
 ### [T5.5–T5.8] peta, halaman sisa, QA — 2026-12-12
 Selesai: batas kab/kota dari layanan resmi BIG (`BATAS_KABKOTA_AR`, 27 fitur, disederhanakan 0,005°), skrip fetch + catatan sumber; halaman Peta & Tren, Beban & Layanan, Determinan & Kapasitas; total 8 halaman; empty state Explorer.
 File diubah: `scripts/fetch_geojson.py`, `frontend/public/geojson/jabar-kabkota.geojson`, `frontend/public/geojson/SOURCE.md`, `backend/tests/test_geojson.py`, `frontend/src/pages/MapTrend.tsx`, `Services.tsx`, `Determinants.tsx`, `App.tsx`, `Layout.tsx`, `Explorer.tsx`, `agent/TASKS.md`, `agent/PROGRESS.md`.

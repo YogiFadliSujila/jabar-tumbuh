@@ -72,9 +72,9 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [ ] **STOP & REVIEW 3**
 
 ## Fase 6 — Integrasi & QA
-- [ ] T6.1 Tes e2e alur utama (Playwright) + screenshot QA
-- [ ] T6.2 Audit performa (ukuran bundel, waktu respons API, cache hit rate)
-- [ ] T6.3 Audit aksesibilitas & keamanan (checklist `09-QUALITY-AND-TESTING.md`)
+- [x] T6.1 Tes e2e alur utama (Playwright) + screenshot QA
+- [x] T6.2 Audit performa (ukuran bundel, waktu respons API, cache hit rate)
+- [x] T6.3 Audit aksesibilitas & keamanan (checklist `09-QUALITY-AND-TESTING.md`)
 
 ## Fase 7 — Deploy
 - [ ] T7.1 Deploy API ke Render (blueprint) + health check
