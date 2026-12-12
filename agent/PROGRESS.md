@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Database & Ingestion (T2.1 blocked)**
-- Tugas berikutnya: **T2.7** (tes DB menunggu T2.1) / **T2.8** view turunan
+- Tugas berikutnya: **T2.8** verifikasi view di DB; **T2.1** buat Supabase
 - Blocker: **T2.1/T2.5 integrasi DB menunggu Supabase + `DATABASE_URL`**
-- Terakhir diverifikasi: 2026-12-12 (T2.6)
+- Terakhir diverifikasi: 2026-12-12 (T2.7 unit)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T2.7] tes ingestion & integrasi Postgres — 2026-12-12
+Selesai: tes normalisasi/flag/penolakan baris (sudah ada) + `test_ingestion_db.py` yang menguji sync dua kali (success lalu skipped) dan jumlah baris, otomatis skip bila `TEST_DATABASE_URL` tidak ada.
+File diubah: `backend/tests/test_ingestion_db.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make test` → **37 passed, 1 skipped**; tes DB belum dijalankan (skip eksplisit), bukan klaim lulus.
+Asumsi/keputusan: test DB harus sudah dimigrasi (`0001`–`0003`); data `stunting_pct` dihapus/dibersihkan hanya di DB test.
+Risiko/catatan: idempotensi nyata (hash sama, upsert, stale cleanup) belum terbukti sampai DB tersedia; jalankan `TEST_DATABASE_URL=... make test`.
+Berikutnya: T2.8 — verifikasi view turunan setelah migrasi.
+
 ### [T2.6] CLI ingestion live/offline — 2026-12-12
 Selesai: `python -m app.ingestion.run` dengan `--all`/`--dataset`, `--from-raw`, `--dry-run`, `--force`; guard produksi (`APP_ENV=production` + `SYNC_ENABLED=false` → tolak), ringkasan flag per dataset, lanjut walau satu dataset gagal (exit 1).
 File diubah: `backend/app/ingestion/run.py`, `backend/tests/test_run.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
