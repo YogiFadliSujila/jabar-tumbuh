@@ -69,14 +69,54 @@ Halaman Ketentuan Penggunaan: <https://galura.jabarprov.go.id/ketentuan-pengguna
 - Tidak ada field lisensi per-dataset di tab Metadata (hanya produsen, definisi, frekuensi, dimensi).
 - **Keputusan proyek:** pemilik proyek mengonfirmasi penggunaan **non-komersial** (2026-12-12). Atribusi "Sumber: Galura Jabar (Pemerintah Provinsi Jawa Barat)" + tanggal sinkronisasi wajib tampil di UI. Risiko & batasan dicatat di ADR-007. Tinjau ulang sebelum deploy publik/komersial.
 
-## Hasil profil (diisi Fase 1)
-Tabel per dataset: baris vs `total_data` · wilayah · tahun · nol · >100 · duplikat · outlier · nilai kosong · tipe kolom · lisensi/syarat.
-(belum diisi)
+## Hasil profil (Fase 1, 2026-12-12)
+Sumber snapshot: API Galura, diunduh 2026-12-12 (lihat `data/raw/_manifest.json`, tidak di-commit). Total **22 dataset, 6.053 baris**. Laporan rinci + contoh nilai: `notebooks/profile_datasets.md`; ringkasan mesin: `notebooks/profile_datasets.json`; skrip: `scripts/profile_datasets.py`.
+
+| Dataset | Baris | Tahun | Kategori | Field nilai | Nol | >100% | Outlier IQR | Grid |
+|---|---:|---|---|---|---:|---:|---:|---:|
+| stunting_pct | 297 | 2014–2024 | — | persentase_balita_stunting | 2 | 0 | 8 | 100% |
+| stunting_count | 324 | 2014–2025 | — | jumlah_balita_stunting | 2 | — | 19 | 100% |
+| gizi_buruk_by_category | 486 | 2019–2024 | kategori_gizi_buruk | jumlah_balita | 0 | — | 36 | 100% |
+| underweight_bbu_count | 189 | 2019–2025 | — | jumlah_balita | 0 | — | 13 | 100% |
+| ibu_hamil_count | 270 | 2016–2025 | — | jumlah_ibu_hamil | 0 | — | 11 | 100% |
+| persalinan_fasyankes_pct | 135 | 2021–2025 | — | persentase_ibu_bersalin_di_fasyankes | 0 | 27 | 6 | 100% |
+| tablet_fe_by_type | 869 | 2005–2023 | jenis_tablet | jumlah_bumil | 1 | — | 32 | 84,7% |
+| anc_visit_pct | 459 | 2019–2025 | jenis_kunjungan | persentase_kunjungan | 0 | 139 | 26 | 81,0% |
+| komplikasi_ibu_hamil_est | 135 | 2019–2023 | — | jumlah_perkiraan_bumil | 0 | — | 6 | 100% |
+| asi_eksklusif_pct | 216 | 2018–2025 | — | persentase_pemberian_asi | 1 | 4 | 11 | 100% |
+| bblr_pct | 189 | 2019–2025 | — | persentase_bblr | 8 | 0 | 1 | 100% |
+| asi_eksklusif_count | 189 | 2019–2025 | — | jumlah_bayi | 0 | — | 8 | 100% |
+| bayi_lahir_count | 135 | 2019–2023 | — | jumlah_bayi | 0 | — | 6 | 100% |
+| imd_pct | 189 | 2019–2025 | — | persentase_imd | 0 | 1 | 10 | 100% |
+| diare_balita_count | 189 | 2019–2025 | — | jumlah_kasus | 0 | — | 14 | 100% |
+| sanitasi_layak_pct | 324 | 2014–2025 | — | persentase_sanitasi_layak | 2 | 2 | 15 | 100% |
+| puskesmas_count | 270 | 2016–2025 | — | jumlah_puskesmas | 0 | — | 10 | 100% |
+| posyandu_aktif_count | 189 | 2019–2025 | — | jumlah_posyandu_aktif | 7 | — | 8 | 100% |
+| bidan_count | 270 | 2016–2025 | — | jumlah_bidan | 0 | — | 4 | 100% |
+| nakes_gizi_count | 270 | 2016–2025 | — | jumlah_nakes_gizi | 4 | — | 13 | 100% |
+| posyandu_count | 270 | 2016–2025 | — | jumlah_posyandu | 0 | — | 10 | 100% |
+| balita_ditimbang_count | 189 | 2019–2025 | — | jumlah_balita | 0 | — | 8 | 100% |
+
+Catatan metode: nilai string dikonversi ke angka (termasuk desimal koma); outlier = di luar 1,5×IQR per grup tahun+kategori; grid = 27 wilayah × tahun × kategori. Tidak ada nilai kosong, negatif, atau duplikat kunci (wilayah, tahun, kategori) setelah normalisasi. Outlier pada dataset hitungan sebagian besar adalah wilayah berpopulasi besar (Bogor/Bandung), bukan otomatis kesalahan.
+
+### Masalah kualitas data (prioritas)
+1. **Nol berarti tidak tersedia, bukan nol sebenarnya.** Metadata resmi `stunting_pct`: "Nilai 0 ... menjelaskan bahwa data tidak tersedia." Ditemukan 2 nol (Sumedang & Indramayu 2014) dan 2 nol di `stunting_count`. Nol lain: `bblr_pct` 8 (mayoritas 2023), `posyandu_aktif_count` 7 (2019 & 2025), `nakes_gizi_count` 4, `asi_eksklusif_pct` 1, `sanitasi_layak_pct` 2, `tablet_fe_by_type` 1. Jangan diperlakukan sebagai angka 0 pada chart; beri flag `suspect_zero`.
+2. **Persentase >100%.** `anc_visit_pct` 139/459 (maks 189,9), `persalinan_fasyankes_pct` 27/135 (maks 142,7), `asi_eksklusif_pct` 4/216, `sanitasi_layak_pct` 2/324, `imd_pct` 1/189. Penyebab yang mungkin: penyebut berupa estimasi/sasaran. Jangan dipotong diam-diam; flag `over_100` + catatan di UI.
+3. **Desimal koma.** 80 nilai `anc_visit_pct` dan 24 nilai `sanitasi_layak_pct` memakai format `101,53`. Normalizer wajib menangani koma sebagai desimal; jika tidak, 104 baris hilang dari analisis.
+4. **Kategori tidak lengkap / tidak seimbang.**
+   - `anc_visit_pct`: K1 tersedia 2019–2025, K4 2019–2024, K6 hanya 2022–2025. Cascade K1→K4→K6 hanya lengkap untuk **2022–2024**.
+   - `tablet_fe_by_type`: FE1 hanya 2005–2018, FE3 2005–2023; perbandingan FE1 vs FE3 hanya 2005–2018. Tahun 2005–2012 hanya memuat 25–26 dari 27 wilayah.
+   - `gizi_buruk_by_category`: 3 kategori lengkap 2019–2024.
+5. **Metadata satuan tidak konsisten.** `persalinan_fasyankes_pct` memiliki `satuan=ORANG` di API meski nilainya persen (58,24–142,70). Gunakan `unit` dari manifest, bukan kolom `satuan` mentah, dan tampilkan catatan kualitas.
+6. **Rentang tahun berbeda.** Terpendek 2019–2023 (`komplikasi`, `bayi_lahir_count`), terpanjang 2005–2023 (`tablet_fe`) dan 2014–2025 (`stunting_count`, `sanitasi`). Analisis lintas-dataset memakai irisan tahun; `stunting_count` 2025 tidak punya pasangan `stunting_pct` (berakhir 2024).
+7. **Outlier ukuran wilayah.** Hitungan mentah (Bogor, Bandung, dll.) wajar lebih besar; normalisasi dengan penyebut sebelum membandingkan. Outlier IQR di sini adalah sinyal untuk diperiksa, bukan bukti kesalahan.
+
+Implikasi teknis: flag kualitas (`suspect_zero`, `over_100`, `outlier`) disimpan di `core.observation.flags`; nilai asli tetap disimpan; analitik default mengecualikan baris ber-flag kecuali dinyatakan lain (`include_flagged`).
 
 ## Pertanyaan terbuka untuk Fase 1
 1. ~~Parameter paginasi apa yang dipakai API (`page`, `per_page`, lainnya)? Batas `per_page`?~~ **Terverifikasi:** `page` + `per_page`; per_page=300/1000 diterima, batas atas belum diketahui. Lihat §Format respons umum.
-2. Arti tepat tiap indikator (definisi, penyebut, sumber data: laporan rutin vs survei).
-3. Apa isi dimensi kategori pada `gizi_buruk_by_category` dan `tablet_fe_by_type`?
-4. Apakah semua dataset memuat 27 wilayah penuh? Ada baris "JAWA BARAT" agregat?
-5. Lisensi/syarat penggunaan & kewajiban atribusi.
-6. Apakah nilai berubah antar-pengambilan (data direvisi)? Gunakan hash snapshot untuk memantau.
+2. Arti tepat tiap indikator (definisi, penyebut, sumber data: laporan rutin vs survei). **Sebagian:** definisi stunting terverifikasi dari halaman dataset; dataset lain baru judul/metadata. Perlu dibaca sebelum analitik.
+3. ~~Apa isi dimensi kategori pada `gizi_buruk_by_category` dan `tablet_fe_by_type`?~~ **Terverifikasi:** `kategori_gizi_buruk` (3 kategori) dan `jenis_tablet` (FE1/FE3); ANC memakai `jenis_kunjungan` (K1/K4/K6).
+4. ~~Apakah semua dataset memuat 27 wilayah penuh? Ada baris "JAWA BARAT" agregat?~~ **Terverifikasi:** semua 27 kab/kota; tidak ada baris agregat provinsi. `tablet_fe` 2005–2012 hanya 25–26 wilayah.
+5. ~~Lisensi/syarat penggunaan & kewajiban atribusi.~~ **Terverifikasi:** lihat §Lisensi & syarat penggunaan; non-komersial, atribusi wajib, tanpa lisensi per-dataset.
+6. Apakah nilai berubah antar-pengambilan (data direvisi)? Gunakan hash snapshot untuk memantau; baru satu pengambilan (2026-12-12), jadi belum ada bukti revisi.

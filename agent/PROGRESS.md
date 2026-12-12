@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **1 — Penemuan & Profil Data**
-- Tugas berikutnya: **T1.5**
+- Tugas berikutnya: **T1.6**
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T1.4)
+- Terakhir diverifikasi: 2026-12-12 (T1.5)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.5] katalog hasil profil & masalah kualitas — 2026-12-12
+Selesai: `docs/02-DATA-CATALOG.md` §Hasil profil diisi tabel 22 dataset (baris, tahun, kategori, field nilai, nol, >100%, outlier, cakupan grid), daftar 7 masalah kualitas prioritas, implikasi flag, dan jawaban pertanyaan terbuka.
+File diubah: `docs/02-DATA-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: seluruh angka tabel diturunkan dari `notebooks/profile_datasets.json`/`.md` (22 dataset, 6.053 baris); total nol/>100/outlier dicocokkan dengan ringkasan JSON; tidak ada angka baru di luar laporan.
+Asumsi/keputusan: outlier IQR per tahun+kategori; nol pada dataset persen dan kapasitas diperlakukan `suspect_zero` sampai terbukti sebaliknya; >100% tidak dipotong.
+Risiko/catatan: definisi rinci sebagian besar dataset belum diverifikasi (baru stunting); angka >100% memerlukan catatan penyebut estimasi di UI. Halaman Metodologi harus merujuk daftar ini.
+Berikutnya: T1.6 — uji konsistensi `stunting_pct` vs `stunting_count / balita_ditimbang_count`.
+
 ### [T1.4] verifikasi schema 22 dataset — 2026-12-12
 Selesai: seluruh 22 dataset diverifikasi terhadap respons asli; `config/datasets.yaml` kini memuat `value_field`, `category_field` (untuk 3 dataset), rentang `years`, dan `schema_verified: true` untuk semuanya; catatan tiap dataset diperbarui dengan temuan profil.
 File diubah: `config/datasets.yaml`, `agent/TASKS.md`, `agent/PROGRESS.md`.
