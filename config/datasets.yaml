@@ -64,7 +64,7 @@ datasets:
     schema_verified: true
     value_field: jumlah_balita
     years: [2019, 2025]
-    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita; 189 baris = 27 x 7 tahun. Indeks BB/U (underweight), bukan TB/U (stunting)."
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita; 189 baris = 27 x 7 tahun. Indeks BB/U (underweight), bukan TB/U (stunting). 4 nilai terserialisasi sebagai float ribuan (14.962, 5.964, 5.845, 8.001) -> normalizer x1000 + flag number_format_repaired."
   - seq: 5
     key: ibu_hamil_count
     title: "Jumlah Ibu Hamil per Kabupaten/Kota"

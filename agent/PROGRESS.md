@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Database & Ingestion (T2.1 blocked)**
-- Tugas berikutnya: **T2.4**
+- Tugas berikutnya: **T2.5**
 - Blocker: **T2.1 menunggu proyek Supabase + `DATABASE_URL` dari manusia**
-- Terakhir diverifikasi: 2026-12-12 (T2.3)
+- Terakhir diverifikasi: 2026-12-12 (T2.4)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T2.4] normalisasi ketat & flag kualitas — 2026-12-12
+Selesai: `normalize.py` memvalidasi wilayah/tahun/kategori, parsing desimal per `value_type`, menolak nilai tak terurai, memakai unit dari manifest, dan memasang flag `suspect_zero`, `negative`, `over_100_target_estimate`/`over_100_invalid`, `bad_denominator`/`denominator_volatility`, `number_format_repaired`; helper propagasi flag penyebut.
+File diubah: `backend/app/ingestion/normalize.py`, `backend/tests/test_normalize.py`, `config/datasets.yaml`, `docs/02-DATA-CATALOG.md`, `agent/DECISIONS.md` (ADR-011), `supabase/migrations/0002_seed_catalog.sql` (regenerate), `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: seluruh **22 dataset / 6.053 baris** ternormalisasi tanpa error; flag: ANC 139 over-100-target, persalinan 27, ASI 4, sanitasi 2, IMD 1, nol 2+2+1+1+8+2+7+4, denominator 2 bad + 4 volatility + 3 bayi volatility, 4 count repaired; `make test` → **29 passed**.
+Asumsi/keputusan: count float 3 digit = ribuan (ADR-011); semua nol diberi `suspect_zero`; baris rusak/duplikat/wilayah asing/tahun di luar manifest = gagal keras; `negative` flag (bukan hard fail).
+Risiko/catatan: profil mentah underweight masih 14,962; turunan T2.8 wajib memakai observation ternormalisasi dan mempropagasikan flag penyebut.
+Berikutnya: T2.5 — upsert idempoten + `meta.sync_run` (kode siap, eksekusi menunggu DB).
+
 ### [T2.3] fetch live/offline + hash snapshot — 2026-12-12
 Selesai: loader manifest (`Dataset`, `Region`), `fetch_dataset` dengan dua mode (live via klien pluggable; offline dari `data/raw`), hash SHA-256 kanonik, metadata/halaman/total_data; tes offline + fake client.
 File diubah: `backend/app/ingestion/manifest.py`, `backend/app/ingestion/fetch.py`, `backend/tests/test_fetch.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.

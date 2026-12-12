@@ -45,6 +45,11 @@ Konteks: dua nilai `balita_ditimbang_count` 2021 tidak masuk akal (Kuningan 62, 
 Keputusan: `bad_denominator` untuk nilai non-positif, hilang, atau <1% median wilayah (khusus balita ditimbang: <1.000); `denominator_volatility` untuk perubahan tahunan <0,25× atau >4× (turun >75% / naik >300%). Keduanya dipropagasikan ke setiap indikator turunan yang memakai penyebut tersebut; baris tidak dihapus. Audit: `notebooks/denominator_audit.md`.
 Konsekuensi: rasio turunan dari baris ber-flag tidak masuk analitik default; visualisasi yang memakai baris tersebut wajib menampilkan penanda. Ambang dapat diubah lewat config dan harus diuji.
 
+## ADR-011 · 2026-12-12 · diterima — Perbaikan format ribuan pada nilai count
+Konteks: empat nilai `underweight_bbu_count` dari API terserialisasi sebagai float `14.962`, `5.964`, `5.845`, `8.001` — jelas mewakili 14.962, 5.964, 5.845, 8.001, bukan pecahan balita.
+Keputusan: untuk `value_type=count`, float dengan tepat tiga digit pecahan dan bagian bulat ≥1 dianggap ribuan (×1000) dan diberi flag `number_format_repaired`; pola pecahan lain (mis. 1,5) gagal keras. Nilai persen tidak diperlakukan sebagai ribuan.
+Konsekuensi: empat baris menjadi 14.962/5.964/5.845/8.001 dengan flag transparan; laporan profil mentah masih menampilkan bentuk asli. Tidak ada nilai yang dihapus.
+
 ## Template ADR baru
 ```
 ## ADR-00N · tanggal · status — judul
