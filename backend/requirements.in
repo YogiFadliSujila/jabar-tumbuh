@@ -1,0 +1,25 @@
+# Daftar dependensi LANGSUNG (tanpa versi). Agent: instal versi stabil terbaru saat itu,
+# lalu bekukan ke requirements.txt (pip-compile atau pip freeze) dan commit. JANGAN menebak nomor versi.
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+httpx
+tenacity
+pandas
+numpy
+scipy
+scikit-learn
+statsmodels
+cachetools
+redis
+slowapi
+orjson
+pyyaml
+# dev
+pytest
+pytest-asyncio
+respx
+ruff

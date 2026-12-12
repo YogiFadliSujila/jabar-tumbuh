@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+# node
+node_modules/
+dist/
+.vite/
+# data (snapshot mentah tidak di-commit; fixture kecil di backend/tests/fixtures boleh)
+data/raw/*
+!data/raw/.gitkeep
+# notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+# agent scratch
+agent/.scratch/

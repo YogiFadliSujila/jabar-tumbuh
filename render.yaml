@@ -1,0 +1,27 @@
+# Render Blueprint — VERIFIKASI skema terbaru di dokumentasi Render sebelum dipakai.
+services:
+  - type: web
+    name: stunting-jabar-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: "3.12"            # samakan dengan versi lokal; cek versi yang didukung Render
+      - key: DATABASE_URL
+        sync: false
+      - key: CACHE_BACKEND
+        value: memory
+      - key: REDIS_URL
+        sync: false
+      - key: CORS_ALLOW_ORIGINS
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: GALURA_BASE_URL
+        value: https://galura.jabarprov.go.id/api/bigdata
