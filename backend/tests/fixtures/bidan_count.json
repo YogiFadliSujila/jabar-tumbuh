@@ -1,0 +1,430 @@
+{
+  "dataset_key": "bidan_count",
+  "title": "Jumlah Tenaga Kebidanan per Kabupaten/Kota",
+  "api_url": "https://galura.jabarprov.go.id/api/bigdata/jumlah-tenaga-kebidanan-berdasarkan-kabupatenkota-di-jawa-barat",
+  "columns": [
+    "id",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kabupaten_kota",
+    "nama_kabupaten_kota",
+    "jumlah_bidan",
+    "satuan",
+    "tahun"
+  ],
+  "metadata_filter": [
+    {
+      "key": "kode_provinsi",
+      "type": "select",
+      "value": [
+        "32"
+      ]
+    },
+    {
+      "key": "nama_provinsi",
+      "type": "select",
+      "value": [
+        "JAWA BARAT"
+      ]
+    },
+    {
+      "key": "kode_kabupaten_kota",
+      "type": "select",
+      "value": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ]
+    },
+    {
+      "key": "nama_kabupaten_kota",
+      "type": "select",
+      "value": [
+        "KABUPATEN BANDUNG",
+        "KABUPATEN BANDUNG BARAT",
+        "KABUPATEN BEKASI",
+        "KABUPATEN BOGOR",
+        "KABUPATEN CIAMIS",
+        "KABUPATEN CIANJUR",
+        "KABUPATEN CIREBON",
+        "KABUPATEN GARUT",
+        "KABUPATEN INDRAMAYU",
+        "KABUPATEN KARAWANG",
+        "KABUPATEN KUNINGAN",
+        "KABUPATEN MAJALENGKA",
+        "KABUPATEN PANGANDARAN",
+        "KABUPATEN PURWAKARTA",
+        "KABUPATEN SUBANG",
+        "KABUPATEN SUKABUMI",
+        "KABUPATEN SUMEDANG",
+        "KABUPATEN TASIKMALAYA",
+        "KOTA BANDUNG",
+        "KOTA BANJAR",
+        "KOTA BEKASI",
+        "KOTA BOGOR",
+        "KOTA CIMAHI",
+        "KOTA CIREBON",
+        "KOTA DEPOK",
+        "KOTA SUKABUMI",
+        "KOTA TASIKMALAYA"
+      ]
+    },
+    {
+      "key": "jumlah_bidan",
+      "type": "free text",
+      "value": []
+    },
+    {
+      "key": "satuan",
+      "type": "select",
+      "value": [
+        "ORANG"
+      ]
+    },
+    {
+      "key": "tahun",
+      "type": "select",
+      "value": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ]
+    }
+  ],
+  "source_row_count": 270,
+  "fixture_row_count": 30,
+  "selection": "quality examples, one per category/year, fill up to 30",
+  "data": [
+    {
+      "id": 1,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 938,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 2,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3202,
+      "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+      "jumlah_bidan": 984,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 3,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3203,
+      "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+      "jumlah_bidan": 850,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 4,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3204,
+      "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+      "jumlah_bidan": 581,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 5,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3205,
+      "nama_kabupaten_kota": "KABUPATEN GARUT",
+      "jumlah_bidan": 607,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 6,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3206,
+      "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+      "jumlah_bidan": 623,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 7,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3207,
+      "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+      "jumlah_bidan": 454,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 8,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3208,
+      "nama_kabupaten_kota": "KABUPATEN KUNINGAN",
+      "jumlah_bidan": 669,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 9,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3209,
+      "nama_kabupaten_kota": "KABUPATEN CIREBON",
+      "jumlah_bidan": 915,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 10,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3210,
+      "nama_kabupaten_kota": "KABUPATEN MAJALENGKA",
+      "jumlah_bidan": 560,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 11,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3211,
+      "nama_kabupaten_kota": "KABUPATEN SUMEDANG",
+      "jumlah_bidan": 479,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 12,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3212,
+      "nama_kabupaten_kota": "KABUPATEN INDRAMAYU",
+      "jumlah_bidan": 1057,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 13,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3213,
+      "nama_kabupaten_kota": "KABUPATEN SUBANG",
+      "jumlah_bidan": 922,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 14,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3214,
+      "nama_kabupaten_kota": "KABUPATEN PURWAKARTA",
+      "jumlah_bidan": 400,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 15,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3215,
+      "nama_kabupaten_kota": "KABUPATEN KARAWANG",
+      "jumlah_bidan": 1142,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 16,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3216,
+      "nama_kabupaten_kota": "KABUPATEN BEKASI",
+      "jumlah_bidan": 1039,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 17,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3217,
+      "nama_kabupaten_kota": "KABUPATEN BANDUNG BARAT",
+      "jumlah_bidan": 455,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 18,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3218,
+      "nama_kabupaten_kota": "KABUPATEN PANGANDARAN",
+      "jumlah_bidan": 91,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 19,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3271,
+      "nama_kabupaten_kota": "KOTA BOGOR",
+      "jumlah_bidan": 473,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 20,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3272,
+      "nama_kabupaten_kota": "KOTA SUKABUMI",
+      "jumlah_bidan": 318,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 21,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3273,
+      "nama_kabupaten_kota": "KOTA BANDUNG",
+      "jumlah_bidan": 877,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 28,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 1696,
+      "satuan": "ORANG",
+      "tahun": 2017
+    },
+    {
+      "id": 55,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 1698,
+      "satuan": "ORANG",
+      "tahun": 2018
+    },
+    {
+      "id": 82,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 1378,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 109,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 1748,
+      "satuan": "ORANG",
+      "tahun": 2020
+    },
+    {
+      "id": 136,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 1952,
+      "satuan": "ORANG",
+      "tahun": 2021
+    },
+    {
+      "id": 163,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 1950,
+      "satuan": "ORANG",
+      "tahun": 2022
+    },
+    {
+      "id": 190,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 2331,
+      "satuan": "ORANG",
+      "tahun": 2023
+    },
+    {
+      "id": 217,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 2672,
+      "satuan": "ORANG",
+      "tahun": 2024
+    },
+    {
+      "id": 244,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jumlah_bidan": 2710,
+      "satuan": "ORANG",
+      "tahun": 2025
+    }
+  ]
+}

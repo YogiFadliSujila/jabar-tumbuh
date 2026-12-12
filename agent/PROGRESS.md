@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **1 — Penemuan & Profil Data**
-- Tugas berikutnya: **T1.8**
-- Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T1.7)
+- Fase aktif: **1 — Penemuan & Profil Data (STOP & REVIEW 1)**
+- Tugas berikutnya: **menunggu persetujuan manusia** sebelum Fase 2 (T2.1)
+- Blocker: **gerbang STOP & REVIEW 1**
+- Terakhir diverifikasi: 2026-12-12 (T1.8)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.8] fixture 22 dataset — 2026-12-12
+Selesai: 22 fixture JSON (maks 30 baris/dataset) di `backend/tests/fixtures/`, mempertahankan kolom asli dan menyertakan contoh kualitas (nol, >100%, desimal koma, penyebut 2021 ekstrem); tes bentuk fixture ditambahkan.
+File diubah: `scripts/make_fixtures.py`, `backend/tests/fixtures/*.json` (22 file), `backend/tests/test_fixtures.py`, `docs/02-DATA-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: script → 22/22 fixture, masing-masing 30 baris; `make lint` bersih; `make test` → **10 passed**; fixture `stunting_pct` memuat 2 nol, `anc_visit_pct` memuat desimal koma/>100%, `balita_ditimbang_count` memuat Kuningan 62 & Cirebon 142.
+Asumsi/keputusan: fixture adalah subset representatif, bukan data penuh; `data/raw` tetap tidak di-commit.
+Risiko/catatan: fixture mencerminkan snapshot 2026-12-12; jika sumber merevisi data, fixture perlu dibuat ulang. **Fase 1 selesai — menunggu STOP & REVIEW 1.**
+Berikutnya: manusia memeriksa profil & daftar masalah kualitas; setelah disetujui, T2.1.
+
 ### [T1.7] lisensi & metadata 22 dataset — 2026-12-12
 Selesai: skrip pengambil metadata `/api/datasets/{slug}` untuk 22 dataset; tabel produsen/klasifikasi/status/skor/tanggal diperbarui. Semua dataset `klasifikasi=public`, `validate=approve`, `data_score_status=sangat_baik`, produsen DINAS KESEHATAN, **tanpa field lisensi per-dataset**; Ketentuan Penggunaan portal (non-komersial, atribusi) berlaku.
 File diubah: `scripts/fetch_dataset_metadata.py`, `notebooks/dataset_metadata.md`, `notebooks/dataset_metadata.json`, `docs/02-DATA-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

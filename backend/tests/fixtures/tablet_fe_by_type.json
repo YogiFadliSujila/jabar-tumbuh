@@ -1,0 +1,478 @@
+{
+  "dataset_key": "tablet_fe_by_type",
+  "title": "Jumlah Ibu Hamil Mendapat Tablet Zat Besi per Jenis Tablet",
+  "api_url": "https://galura.jabarprov.go.id/api/bigdata/jumlah-ibu-hamil-mendapatkan-tablet-zat-besi-berdasarkan-jenis-tablet-di-jawa-barat",
+  "columns": [
+    "id",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kabupaten_kota",
+    "nama_kabupaten_kota",
+    "jenis_tablet",
+    "jumlah_bumil",
+    "satuan",
+    "tahun"
+  ],
+  "metadata_filter": [
+    {
+      "key": "kode_provinsi",
+      "type": "select",
+      "value": [
+        "32"
+      ]
+    },
+    {
+      "key": "nama_provinsi",
+      "type": "select",
+      "value": [
+        "JAWA BARAT"
+      ]
+    },
+    {
+      "key": "kode_kabupaten_kota",
+      "type": "select",
+      "value": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ]
+    },
+    {
+      "key": "nama_kabupaten_kota",
+      "type": "select",
+      "value": [
+        "KABUPATEN BANDUNG",
+        "KABUPATEN BANDUNG BARAT",
+        "KABUPATEN BEKASI",
+        "KABUPATEN BOGOR",
+        "KABUPATEN CIAMIS",
+        "KABUPATEN CIANJUR",
+        "KABUPATEN CIREBON",
+        "KABUPATEN GARUT",
+        "KABUPATEN INDRAMAYU",
+        "KABUPATEN KARAWANG",
+        "KABUPATEN KUNINGAN",
+        "KABUPATEN MAJALENGKA",
+        "KABUPATEN PANGANDARAN",
+        "KABUPATEN PURWAKARTA",
+        "KABUPATEN SUBANG",
+        "KABUPATEN SUKABUMI",
+        "KABUPATEN SUMEDANG",
+        "KABUPATEN TASIKMALAYA",
+        "KOTA BANDUNG",
+        "KOTA BANJAR",
+        "KOTA BEKASI",
+        "KOTA BOGOR",
+        "KOTA CIMAHI",
+        "KOTA CIREBON",
+        "KOTA DEPOK",
+        "KOTA SUKABUMI",
+        "KOTA TASIKMALAYA"
+      ]
+    },
+    {
+      "key": "jenis_tablet",
+      "type": "select",
+      "value": [
+        "FE1",
+        "FE3"
+      ]
+    },
+    {
+      "key": "jumlah_bumil",
+      "type": "free text",
+      "value": []
+    },
+    {
+      "key": "satuan",
+      "type": "select",
+      "value": [
+        "ORANG"
+      ]
+    },
+    {
+      "key": "tahun",
+      "type": "select",
+      "value": [
+        "2005",
+        "2006",
+        "2007",
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023"
+      ]
+    }
+  ],
+  "source_row_count": 869,
+  "fixture_row_count": 30,
+  "selection": "quality examples, one per category/year, fill up to 30",
+  "data": [
+    {
+      "id": 1,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 96980,
+      "satuan": "ORANG",
+      "tahun": 2005
+    },
+    {
+      "id": 2,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 81201,
+      "satuan": "ORANG",
+      "tahun": 2005
+    },
+    {
+      "id": 5,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3203,
+      "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 0,
+      "satuan": "ORANG",
+      "tahun": 2005
+    },
+    {
+      "id": 51,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 100015,
+      "satuan": "ORANG",
+      "tahun": 2006
+    },
+    {
+      "id": 52,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 84179,
+      "satuan": "ORANG",
+      "tahun": 2006
+    },
+    {
+      "id": 101,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 81543,
+      "satuan": "ORANG",
+      "tahun": 2007
+    },
+    {
+      "id": 102,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 85155,
+      "satuan": "ORANG",
+      "tahun": 2007
+    },
+    {
+      "id": 151,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 93364,
+      "satuan": "ORANG",
+      "tahun": 2008
+    },
+    {
+      "id": 152,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 79452,
+      "satuan": "ORANG",
+      "tahun": 2008
+    },
+    {
+      "id": 203,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 83376,
+      "satuan": "ORANG",
+      "tahun": 2009
+    },
+    {
+      "id": 204,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 76335,
+      "satuan": "ORANG",
+      "tahun": 2009
+    },
+    {
+      "id": 255,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 105586,
+      "satuan": "ORANG",
+      "tahun": 2010
+    },
+    {
+      "id": 256,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 96089,
+      "satuan": "ORANG",
+      "tahun": 2010
+    },
+    {
+      "id": 307,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 112908,
+      "satuan": "ORANG",
+      "tahun": 2011
+    },
+    {
+      "id": 308,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 99808,
+      "satuan": "ORANG",
+      "tahun": 2011
+    },
+    {
+      "id": 359,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 111741,
+      "satuan": "ORANG",
+      "tahun": 2012
+    },
+    {
+      "id": 360,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 97633,
+      "satuan": "ORANG",
+      "tahun": 2012
+    },
+    {
+      "id": 411,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 112954,
+      "satuan": "ORANG",
+      "tahun": 2013
+    },
+    {
+      "id": 412,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 100573,
+      "satuan": "ORANG",
+      "tahun": 2013
+    },
+    {
+      "id": 465,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 118069,
+      "satuan": "ORANG",
+      "tahun": 2014
+    },
+    {
+      "id": 466,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 107185,
+      "satuan": "ORANG",
+      "tahun": 2014
+    },
+    {
+      "id": 519,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 124813,
+      "satuan": "ORANG",
+      "tahun": 2015
+    },
+    {
+      "id": 573,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 125009,
+      "satuan": "ORANG",
+      "tahun": 2016
+    },
+    {
+      "id": 627,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 126503,
+      "satuan": "ORANG",
+      "tahun": 2017
+    },
+    {
+      "id": 681,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE1",
+      "jumlah_bumil": 125541,
+      "satuan": "ORANG",
+      "tahun": 2018
+    },
+    {
+      "id": 735,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 116857,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 762,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 114239,
+      "satuan": "ORANG",
+      "tahun": 2020
+    },
+    {
+      "id": 789,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 8118,
+      "satuan": "ORANG",
+      "tahun": 2021
+    },
+    {
+      "id": 816,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 104887,
+      "satuan": "ORANG",
+      "tahun": 2022
+    },
+    {
+      "id": 843,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_tablet": "FE3",
+      "jumlah_bumil": 105964,
+      "satuan": "ORANG",
+      "tahun": 2023
+    }
+  ]
+}

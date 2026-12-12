@@ -16,8 +16,8 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T1.5 Tulis hasil profil ke `docs/02-DATA-CATALOG.md` §Hasil profil + daftar masalah kualitas
 - [x] T1.6 Cek konsistensi: `stunting_pct` vs `stunting_count / balita_ditimbang_count`
 - [x] T1.7 Catat lisensi/syarat penggunaan tiap dataset
-- [ ] T1.8 Simpan fixture kecil per dataset
-- [ ] **STOP & REVIEW 1**
+- [x] T1.8 Simpan fixture kecil per dataset
+- [ ] **STOP & REVIEW 1** — menunggu persetujuan manusia
 
 ## Fase 2 — Database & Ingestion
 - [ ] T2.1 Buat proyek Supabase (manusia) & isi `DATABASE_URL`; jalankan `0001_init.sql`

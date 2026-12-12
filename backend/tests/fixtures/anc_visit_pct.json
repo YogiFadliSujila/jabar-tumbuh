@@ -1,0 +1,467 @@
+{
+  "dataset_key": "anc_visit_pct",
+  "title": "Persentase Pelayanan Kesehatan Ibu Hamil per Jenis Kunjungan",
+  "api_url": "https://galura.jabarprov.go.id/api/bigdata/persentase-pelayanan-kesehatan-pada-ibu-hamil-berdasarkan-jenis-kunjungan-di-jawa-barat",
+  "columns": [
+    "id",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kabupaten_kota",
+    "nama_kabupaten_kota",
+    "jenis_kunjungan",
+    "persentase_kunjungan",
+    "satuan",
+    "tahun"
+  ],
+  "metadata_filter": [
+    {
+      "key": "kode_provinsi",
+      "type": "select",
+      "value": [
+        "32"
+      ]
+    },
+    {
+      "key": "nama_provinsi",
+      "type": "select",
+      "value": [
+        "JAWA BARAT"
+      ]
+    },
+    {
+      "key": "kode_kabupaten_kota",
+      "type": "select",
+      "value": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ]
+    },
+    {
+      "key": "nama_kabupaten_kota",
+      "type": "select",
+      "value": [
+        "KABUPATEN BANDUNG",
+        "KABUPATEN BANDUNG BARAT",
+        "KABUPATEN BEKASI",
+        "KABUPATEN BOGOR",
+        "KABUPATEN CIAMIS",
+        "KABUPATEN CIANJUR",
+        "KABUPATEN CIREBON",
+        "KABUPATEN GARUT",
+        "KABUPATEN INDRAMAYU",
+        "KABUPATEN KARAWANG",
+        "KABUPATEN KUNINGAN",
+        "KABUPATEN MAJALENGKA",
+        "KABUPATEN PANGANDARAN",
+        "KABUPATEN PURWAKARTA",
+        "KABUPATEN SUBANG",
+        "KABUPATEN SUKABUMI",
+        "KABUPATEN SUMEDANG",
+        "KABUPATEN TASIKMALAYA",
+        "KOTA BANDUNG",
+        "KOTA BANJAR",
+        "KOTA BEKASI",
+        "KOTA BOGOR",
+        "KOTA CIMAHI",
+        "KOTA CIREBON",
+        "KOTA DEPOK",
+        "KOTA SUKABUMI",
+        "KOTA TASIKMALAYA"
+      ]
+    },
+    {
+      "key": "jenis_kunjungan",
+      "type": "select",
+      "value": [
+        "K1",
+        "K4",
+        "K6"
+      ]
+    },
+    {
+      "key": "persentase_kunjungan",
+      "type": "free text",
+      "value": []
+    },
+    {
+      "key": "satuan",
+      "type": "select",
+      "value": [
+        "PERSEN"
+      ]
+    },
+    {
+      "key": "tahun",
+      "type": "select",
+      "value": [
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ]
+    }
+  ],
+  "source_row_count": 459,
+  "fixture_row_count": 30,
+  "selection": "quality examples, one per category/year, fill up to 30",
+  "data": [
+    {
+      "id": 1,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "101",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 2,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "91.8",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 3,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3202,
+      "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "107.2",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 4,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3202,
+      "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "94.8",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 5,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3203,
+      "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "107.8",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 6,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3203,
+      "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "95.5",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 7,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3204,
+      "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "98",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 8,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3204,
+      "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "96.8",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 9,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3205,
+      "nama_kabupaten_kota": "KABUPATEN GARUT",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "106.9",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 10,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3205,
+      "nama_kabupaten_kota": "KABUPATEN GARUT",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "94.4",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 11,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3206,
+      "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "105.3",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 12,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3206,
+      "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "96",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 13,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3207,
+      "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "116",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 14,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3207,
+      "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "105.4",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 15,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3208,
+      "nama_kabupaten_kota": "KABUPATEN KUNINGAN",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "106.6",
+      "satuan": "PERSEN",
+      "tahun": 2019
+    },
+    {
+      "id": 55,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "95.9",
+      "satuan": "PERSEN",
+      "tahun": 2020
+    },
+    {
+      "id": 56,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "86.2",
+      "satuan": "PERSEN",
+      "tahun": 2020
+    },
+    {
+      "id": 109,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "100.6",
+      "satuan": "PERSEN",
+      "tahun": 2021
+    },
+    {
+      "id": 110,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "90",
+      "satuan": "PERSEN",
+      "tahun": 2021
+    },
+    {
+      "id": 163,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "99.6",
+      "satuan": "PERSEN",
+      "tahun": 2022
+    },
+    {
+      "id": 164,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "89.9",
+      "satuan": "PERSEN",
+      "tahun": 2022
+    },
+    {
+      "id": 165,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K6",
+      "persentase_kunjungan": "59.8",
+      "satuan": "PERSEN",
+      "tahun": 2022
+    },
+    {
+      "id": 244,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "94.4",
+      "satuan": "PERSEN",
+      "tahun": 2023
+    },
+    {
+      "id": 245,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "91.3",
+      "satuan": "PERSEN",
+      "tahun": 2023
+    },
+    {
+      "id": 246,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K6",
+      "persentase_kunjungan": "62.3",
+      "satuan": "PERSEN",
+      "tahun": 2023
+    },
+    {
+      "id": 325,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "101,53",
+      "satuan": "PERSEN",
+      "tahun": 2024
+    },
+    {
+      "id": 326,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K4",
+      "persentase_kunjungan": "100,45",
+      "satuan": "PERSEN",
+      "tahun": 2024
+    },
+    {
+      "id": 327,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K6",
+      "persentase_kunjungan": "89,47",
+      "satuan": "PERSEN",
+      "tahun": 2024
+    },
+    {
+      "id": 406,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K1",
+      "persentase_kunjungan": "101.73",
+      "satuan": "PERSEN",
+      "tahun": 2025
+    },
+    {
+      "id": 407,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "jenis_kunjungan": "K6",
+      "persentase_kunjungan": "100",
+      "satuan": "PERSEN",
+      "tahun": 2025
+    }
+  ]
+}

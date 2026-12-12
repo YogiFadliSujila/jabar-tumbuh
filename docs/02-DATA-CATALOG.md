@@ -79,7 +79,7 @@ Halaman Ketentuan Penggunaan: <https://galura.jabarprov.go.id/ketentuan-pengguna
 - **Keputusan proyek:** pemilik proyek mengonfirmasi penggunaan **non-komersial** (2026-12-12). Atribusi "Sumber: Galura Jabar (Pemerintah Provinsi Jawa Barat)" + tanggal sinkronisasi wajib tampil di UI. Risiko & batasan dicatat di ADR-007. Tinjau ulang sebelum deploy publik/komersial.
 
 ## Hasil profil (Fase 1, 2026-12-12)
-Sumber snapshot: API Galura, diunduh 2026-12-12 (lihat `data/raw/_manifest.json`, tidak di-commit). Total **22 dataset, 6.053 baris**. Laporan rinci + contoh nilai: `notebooks/profile_datasets.md`; ringkasan mesin: `notebooks/profile_datasets.json`; skrip: `scripts/profile_datasets.py`.
+Sumber snapshot: API Galura, diunduh 2026-12-12 (lihat `data/raw/_manifest.json`, tidak di-commit). Total **22 dataset, 6.053 baris**. Laporan rinci + contoh nilai: `notebooks/profile_datasets.md`; ringkasan mesin: `notebooks/profile_datasets.json`; skrip: `scripts/profile_datasets.py`. Fixture kecil (maks 30 baris/dataset, termasuk contoh kualitas) ada di `backend/tests/fixtures/`.
 
 | Dataset | Baris | Tahun | Kategori | Field nilai | Nol | >100% | Outlier IQR | Grid |
 |---|---:|---|---|---|---:|---:|---:|---:|

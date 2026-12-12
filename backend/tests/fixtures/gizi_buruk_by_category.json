@@ -1,0 +1,466 @@
+{
+  "dataset_key": "gizi_buruk_by_category",
+  "title": "Jumlah Balita per Kategori Gizi Buruk",
+  "api_url": "https://galura.jabarprov.go.id/api/bigdata/jumlah-balita-berdasarkan-kategori-balita-gizi-buruk-di-jawa-barat",
+  "columns": [
+    "id",
+    "kode_provinsi",
+    "nama_provinsi",
+    "kode_kabupaten_kota",
+    "nama_kabupaten_kota",
+    "kategori_gizi_buruk",
+    "jumlah_balita",
+    "satuan",
+    "tahun"
+  ],
+  "metadata_filter": [
+    {
+      "key": "kode_provinsi",
+      "type": "select",
+      "value": [
+        "32"
+      ]
+    },
+    {
+      "key": "nama_provinsi",
+      "type": "select",
+      "value": [
+        "JAWA BARAT"
+      ]
+    },
+    {
+      "key": "kode_kabupaten_kota",
+      "type": "select",
+      "value": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ]
+    },
+    {
+      "key": "nama_kabupaten_kota",
+      "type": "select",
+      "value": [
+        "KABUPATEN BANDUNG",
+        "KABUPATEN BANDUNG BARAT",
+        "KABUPATEN BEKASI",
+        "KABUPATEN BOGOR",
+        "KABUPATEN CIAMIS",
+        "KABUPATEN CIANJUR",
+        "KABUPATEN CIREBON",
+        "KABUPATEN GARUT",
+        "KABUPATEN INDRAMAYU",
+        "KABUPATEN KARAWANG",
+        "KABUPATEN KUNINGAN",
+        "KABUPATEN MAJALENGKA",
+        "KABUPATEN PANGANDARAN",
+        "KABUPATEN PURWAKARTA",
+        "KABUPATEN SUBANG",
+        "KABUPATEN SUKABUMI",
+        "KABUPATEN SUMEDANG",
+        "KABUPATEN TASIKMALAYA",
+        "KOTA BANDUNG",
+        "KOTA BANJAR",
+        "KOTA BEKASI",
+        "KOTA BOGOR",
+        "KOTA CIMAHI",
+        "KOTA CIREBON",
+        "KOTA DEPOK",
+        "KOTA SUKABUMI",
+        "KOTA TASIKMALAYA"
+      ]
+    },
+    {
+      "key": "kategori_gizi_buruk",
+      "type": "select",
+      "value": [
+        "BALITA GIZI KURANG",
+        "BALITA KURUS",
+        "BALITA PENDEK"
+      ]
+    },
+    {
+      "key": "jumlah_balita",
+      "type": "free text",
+      "value": []
+    },
+    {
+      "key": "satuan",
+      "type": "select",
+      "value": [
+        "ORANG"
+      ]
+    },
+    {
+      "key": "tahun",
+      "type": "select",
+      "value": [
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ]
+    }
+  ],
+  "source_row_count": 486,
+  "fixture_row_count": 30,
+  "selection": "quality examples, one per category/year, fill up to 30",
+  "data": [
+    {
+      "id": 1,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 20999,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 2,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 86706,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 3,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 16179,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 4,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3202,
+      "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 8016,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 5,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3202,
+      "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 11352,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 6,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3202,
+      "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 6641,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 7,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3203,
+      "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 8553,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 8,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3203,
+      "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 10017,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 9,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3203,
+      "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 3570,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 10,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3204,
+      "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 12706,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 11,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3204,
+      "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 15020,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 12,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3204,
+      "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 3954,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 13,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3205,
+      "nama_kabupaten_kota": "KABUPATEN GARUT",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 7718,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 14,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3205,
+      "nama_kabupaten_kota": "KABUPATEN GARUT",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 9255,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 15,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3205,
+      "nama_kabupaten_kota": "KABUPATEN GARUT",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 3682,
+      "satuan": "ORANG",
+      "tahun": 2019
+    },
+    {
+      "id": 82,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 21322,
+      "satuan": "ORANG",
+      "tahun": 2020
+    },
+    {
+      "id": 83,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 40959,
+      "satuan": "ORANG",
+      "tahun": 2020
+    },
+    {
+      "id": 84,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 18572,
+      "satuan": "ORANG",
+      "tahun": 2020
+    },
+    {
+      "id": 163,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 16821,
+      "satuan": "ORANG",
+      "tahun": 2021
+    },
+    {
+      "id": 164,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 32123,
+      "satuan": "ORANG",
+      "tahun": 2021
+    },
+    {
+      "id": 165,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 18913,
+      "satuan": "ORANG",
+      "tahun": 2021
+    },
+    {
+      "id": 244,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 16991,
+      "satuan": "ORANG",
+      "tahun": 2022
+    },
+    {
+      "id": 245,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 18666,
+      "satuan": "ORANG",
+      "tahun": 2022
+    },
+    {
+      "id": 246,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 19294,
+      "satuan": "ORANG",
+      "tahun": 2022
+    },
+    {
+      "id": 325,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 9332,
+      "satuan": "ORANG",
+      "tahun": 2023
+    },
+    {
+      "id": 326,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 6231,
+      "satuan": "ORANG",
+      "tahun": 2023
+    },
+    {
+      "id": 327,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 12066,
+      "satuan": "ORANG",
+      "tahun": 2023
+    },
+    {
+      "id": 406,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA GIZI KURANG",
+      "jumlah_balita": 8127,
+      "satuan": "ORANG",
+      "tahun": 2024
+    },
+    {
+      "id": 407,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA PENDEK",
+      "jumlah_balita": 7722,
+      "satuan": "ORANG",
+      "tahun": 2024
+    },
+    {
+      "id": 408,
+      "kode_provinsi": 32,
+      "nama_provinsi": "JAWA BARAT",
+      "kode_kabupaten_kota": 3201,
+      "nama_kabupaten_kota": "KABUPATEN BOGOR",
+      "kategori_gizi_buruk": "BALITA KURUS",
+      "jumlah_balita": 12310,
+      "satuan": "ORANG",
+      "tahun": 2024
+    }
+  ]
+}
