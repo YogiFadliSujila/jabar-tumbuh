@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:47:54.423296+00:00",
+  "generated_at": "2026-12-12T16:08:17.610114+00:00",
   "datasets": [
     {
       "key": "stunting_pct",
@@ -108,6 +108,9 @@
       "negatives": 0,
       "negative_examples": [],
       "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
       "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
@@ -266,44 +269,11 @@
       ],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 322,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2014,
-          "kategori": {},
-          "nilai": 40314.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2014,
-          "kategori": {},
-          "nilai": 25332.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2014,
-          "kategori": {},
-          "nilai": 26687.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2014,
-          "kategori": {},
-          "nilai": 46412.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2014,
-          "kategori": {},
-          "nilai": 14609.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -472,54 +442,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 485,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {
-            "kategori_gizi_buruk": "BALITA GIZI KURANG"
-          },
-          "nilai": 20999.0
-        },
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {
-            "kategori_gizi_buruk": "BALITA PENDEK"
-          },
-          "nilai": 86706.0
-        },
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {
-            "kategori_gizi_buruk": "BALITA KURUS"
-          },
-          "nilai": 16179.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2019,
-          "kategori": {
-            "kategori_gizi_buruk": "BALITA GIZI KURANG"
-          },
-          "nilai": 8016.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2019,
-          "kategori": {
-            "kategori_gizi_buruk": "BALITA PENDEK"
-          },
-          "nilai": 11352.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -657,44 +584,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 185,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 20999.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 8016.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 8553.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 12706.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 7718.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -832,44 +726,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 270,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 126474.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 51056.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 46284.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 79912.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 62514.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -998,41 +859,53 @@
       "negatives": 0,
       "negative_examples": [],
       "over_100": 27,
+      "over_100_target_estimate": 27,
+      "over_100_invalid": 0,
+      "over_100_buckets": {
+        "110-125": 4,
+        "100-110": 21,
+        "125-150": 2
+      },
       "over_100_examples": [
         {
           "kode_kabupaten_kota": 3207,
           "nama_kabupaten_kota": "KABUPATEN CIAMIS",
           "tahun": 2021,
           "kategori": {},
-          "nilai": 110.7
+          "nilai": 110.7,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3208,
           "nama_kabupaten_kota": "KABUPATEN KUNINGAN",
           "tahun": 2021,
           "kategori": {},
-          "nilai": 108.3
+          "nilai": 108.3,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3209,
           "nama_kabupaten_kota": "KABUPATEN CIREBON",
           "tahun": 2021,
           "kategori": {},
-          "nilai": 131.1
+          "nilai": 131.1,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3210,
           "nama_kabupaten_kota": "KABUPATEN MAJALENGKA",
           "tahun": 2021,
           "kategori": {},
-          "nilai": 106.8
+          "nilai": 106.8,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3211,
           "nama_kabupaten_kota": "KABUPATEN SUMEDANG",
           "tahun": 2021,
           "kategori": {},
-          "nilai": 104.4
+          "nilai": 104.4,
+          "flag": "over_100_target_estimate"
         }
       ],
       "incomplete_groups": [],
@@ -1080,7 +953,7 @@
       "region_name_mismatches": {},
       "hash_matches": true,
       "issues": [
-        "27 nilai > 100%",
+        "27 nilai >100% (target_estimate=27, invalid=0)",
         "6 outlier IQR dalam grup tahun/kategori",
         "satuan tidak konsisten dengan value_type: ['ORANG']"
       ]
@@ -1280,54 +1153,11 @@
       ],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 868,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2005,
-          "kategori": {
-            "jenis_tablet": "FE1"
-          },
-          "nilai": 96980.0
-        },
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2005,
-          "kategori": {
-            "jenis_tablet": "FE3"
-          },
-          "nilai": 81201.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2005,
-          "kategori": {
-            "jenis_tablet": "FE1"
-          },
-          "nilai": 53381.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2005,
-          "kategori": {
-            "jenis_tablet": "FE3"
-          },
-          "nilai": 45594.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2005,
-          "kategori": {
-            "jenis_tablet": "FE3"
-          },
-          "nilai": 32784.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [
         {
           "tahun": 2005,
@@ -1621,6 +1451,14 @@
       "negatives": 0,
       "negative_examples": [],
       "over_100": 139,
+      "over_100_target_estimate": 139,
+      "over_100_invalid": 0,
+      "over_100_buckets": {
+        "100-110": 107,
+        "110-125": 16,
+        "125-150": 14,
+        "150-200": 2
+      },
       "over_100_examples": [
         {
           "kode_kabupaten_kota": 3201,
@@ -1629,7 +1467,8 @@
           "kategori": {
             "jenis_kunjungan": "K1"
           },
-          "nilai": 101.0
+          "nilai": 101.0,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3202,
@@ -1638,7 +1477,8 @@
           "kategori": {
             "jenis_kunjungan": "K1"
           },
-          "nilai": 107.2
+          "nilai": 107.2,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3203,
@@ -1647,7 +1487,8 @@
           "kategori": {
             "jenis_kunjungan": "K1"
           },
-          "nilai": 107.8
+          "nilai": 107.8,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3205,
@@ -1656,7 +1497,8 @@
           "kategori": {
             "jenis_kunjungan": "K1"
           },
-          "nilai": 106.9
+          "nilai": 106.9,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3206,
@@ -1665,7 +1507,8 @@
           "kategori": {
             "jenis_kunjungan": "K1"
           },
-          "nilai": 105.3
+          "nilai": 105.3,
+          "flag": "over_100_target_estimate"
         }
       ],
       "incomplete_groups": [],
@@ -1719,7 +1562,7 @@
       "region_name_mismatches": {},
       "hash_matches": true,
       "issues": [
-        "139 nilai > 100%",
+        "139 nilai >100% (target_estimate=139, invalid=0)",
         "26 outlier IQR dalam grup tahun/kategori",
         "grid tidak penuh: 459/567 baris"
       ]
@@ -1803,44 +1646,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 135,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 25659.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 9708.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 9055.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 15878.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 11191.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -1983,34 +1793,46 @@
       "negatives": 0,
       "negative_examples": [],
       "over_100": 4,
+      "over_100_target_estimate": 4,
+      "over_100_invalid": 0,
+      "over_100_buckets": {
+        "110-125": 1,
+        "100-110": 1,
+        "150-200": 1,
+        "125-150": 1
+      },
       "over_100_examples": [
         {
           "kode_kabupaten_kota": 3206,
           "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
           "tahun": 2018,
           "kategori": {},
-          "nilai": 114.95
+          "nilai": 114.95,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3274,
           "nama_kabupaten_kota": "KOTA CIREBON",
           "tahun": 2019,
           "kategori": {},
-          "nilai": 109.66
+          "nilai": 109.66,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3210,
           "nama_kabupaten_kota": "KABUPATEN MAJALENGKA",
           "tahun": 2020,
           "kategori": {},
-          "nilai": 172.32
+          "nilai": 172.32,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3213,
           "nama_kabupaten_kota": "KABUPATEN SUBANG",
           "tahun": 2023,
           "kategori": {},
-          "nilai": 133.6
+          "nilai": 133.6,
+          "flag": "over_100_target_estimate"
         }
       ],
       "incomplete_groups": [],
@@ -2059,7 +1881,7 @@
       "hash_matches": true,
       "issues": [
         "1 nilai nol",
-        "4 nilai > 100%",
+        "4 nilai >100% (target_estimate=4, invalid=0)",
         "11 outlier IQR dalam grup tahun/kategori"
       ]
     },
@@ -2183,6 +2005,9 @@
       "negatives": 0,
       "negative_examples": [],
       "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
       "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
@@ -2294,44 +2119,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 189,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 30630.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 23685.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 18635.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 30540.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 37803.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -2459,44 +2251,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 135,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 116630.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 41442.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 42702.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 73692.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 44877.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -2629,13 +2388,19 @@
       "negatives": 0,
       "negative_examples": [],
       "over_100": 1,
+      "over_100_target_estimate": 1,
+      "over_100_invalid": 0,
+      "over_100_buckets": {
+        "110-125": 1
+      },
       "over_100_examples": [
         {
           "kode_kabupaten_kota": 3207,
           "nama_kabupaten_kota": "KABUPATEN CIAMIS",
           "tahun": 2020,
           "kategori": {},
-          "nilai": 113.22
+          "nilai": 113.22,
+          "flag": "over_100_target_estimate"
         }
       ],
       "incomplete_groups": [],
@@ -2683,7 +2448,7 @@
       "region_name_mismatches": {},
       "hash_matches": true,
       "issues": [
-        "1 nilai > 100%",
+        "1 nilai >100% (target_estimate=1, invalid=0)",
         "10 outlier IQR dalam grup tahun/kategori"
       ]
     },
@@ -2770,44 +2535,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 189,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 48589.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 35307.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 21257.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 25114.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 25711.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -2965,20 +2697,27 @@
       "negatives": 0,
       "negative_examples": [],
       "over_100": 2,
+      "over_100_target_estimate": 2,
+      "over_100_invalid": 0,
+      "over_100_buckets": {
+        "150-200": 2
+      },
       "over_100_examples": [
         {
           "kode_kabupaten_kota": 3272,
           "nama_kabupaten_kota": "KOTA SUKABUMI",
           "tahun": 2019,
           "kategori": {},
-          "nilai": 152.0
+          "nilai": 152.0,
+          "flag": "over_100_target_estimate"
         },
         {
           "kode_kabupaten_kota": 3276,
           "nama_kabupaten_kota": "KOTA DEPOK",
           "tahun": 2019,
           "kategori": {},
-          "nilai": 173.0
+          "nilai": 173.0,
+          "flag": "over_100_target_estimate"
         }
       ],
       "incomplete_groups": [],
@@ -3027,7 +2766,7 @@
       "hash_matches": true,
       "issues": [
         "2 nilai nol",
-        "2 nilai > 100%",
+        "2 nilai >100% (target_estimate=2, invalid=0)",
         "15 outlier IQR dalam grup tahun/kategori"
       ]
     },
@@ -3120,44 +2859,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 10,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 101.0
-        },
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2017,
-          "kategori": {},
-          "nilai": 101.0
-        },
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2018,
-          "kategori": {},
-          "nilai": 101.0
-        },
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 101.0
-        },
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2020,
-          "kategori": {},
-          "nilai": 101.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -3325,44 +3031,11 @@
       ],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 171,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 2529.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 4234.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 2562.0
-        },
-        {
-          "kode_kabupaten_kota": 3206,
-          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 2301.0
-        },
-        {
-          "kode_kabupaten_kota": 3207,
-          "nama_kabupaten_kota": "KABUPATEN CIAMIS",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 1397.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -3501,44 +3174,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 266,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 938.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 984.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 850.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 581.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 607.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -3705,44 +3345,11 @@
       ],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 66,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 114.0
-        },
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2017,
-          "kategori": {},
-          "nilai": 150.0
-        },
-        {
-          "kode_kabupaten_kota": 3275,
-          "nama_kabupaten_kota": "KOTA BEKASI",
-          "tahun": 2017,
-          "kategori": {},
-          "nilai": 110.0
-        },
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2018,
-          "kategori": {},
-          "nilai": 140.0
-        },
-        {
-          "kode_kabupaten_kota": 3209,
-          "nama_kabupaten_kota": "KABUPATEN CIREBON",
-          "tahun": 2018,
-          "kategori": {},
-          "nilai": 180.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -3881,44 +3488,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 269,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 4866.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 3365.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 2857.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 4289.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2016,
-          "kategori": {},
-          "nilai": 4000.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],
@@ -4050,44 +3624,11 @@
       "zero_examples": [],
       "negatives": 0,
       "negative_examples": [],
-      "over_100": 188,
-      "over_100_examples": [
-        {
-          "kode_kabupaten_kota": 3201,
-          "nama_kabupaten_kota": "KABUPATEN BOGOR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 442162.0
-        },
-        {
-          "kode_kabupaten_kota": 3202,
-          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 184865.0
-        },
-        {
-          "kode_kabupaten_kota": 3203,
-          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 179399.0
-        },
-        {
-          "kode_kabupaten_kota": 3204,
-          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 240699.0
-        },
-        {
-          "kode_kabupaten_kota": 3205,
-          "nama_kabupaten_kota": "KABUPATEN GARUT",
-          "tahun": 2019,
-          "kategori": {},
-          "nilai": 194656.0
-        }
-      ],
+      "over_100": 0,
+      "over_100_target_estimate": 0,
+      "over_100_invalid": 0,
+      "over_100_buckets": {},
+      "over_100_examples": [],
       "incomplete_groups": [],
       "duplicates": 0,
       "duplicate_examples": [],

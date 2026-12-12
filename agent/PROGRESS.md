@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Persiapan (tindak lanjut 8 syarat review)**
-- Tugas berikutnya: **T1.10**
+- Tugas berikutnya: **T1.11**
 - Blocker: **T2.1 menunggu proyek Supabase + `DATABASE_URL` dari manusia**
-- Terakhir diverifikasi: 2026-12-12 (T1.9)
+- Terakhir diverifikasi: 2026-12-12 (T1.10)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.10] taksonomi nilai >100% — 2026-12-12
+Selesai: helper `classify_over_100` + tes batas; profil kini memisahkan `over_100_target_estimate` (100–200%) dan `over_100_invalid` (>200%), dengan bucket 100–110/110–125/125–150/150–200/>200 per dataset.
+File diubah: `backend/app/ingestion/quality.py`, `backend/tests/test_quality.py`, `scripts/profile_datasets.py`, `notebooks/profile_datasets.md`, `notebooks/profile_datasets.json`, `docs/02-DATA-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make test` → **13 passed**; profil 22 dataset; semua 173 nilai >100% berada di 100–200 (target-estimate), **0 invalid**; bucket terbesar ANC 100–110 (107) dan 150–200 (2).
+Asumsi/keputusan: ambang 200 dari `Settings.over_100_estimate_max_pct`; label target-estimate adalah screening, bukan klaim validitas. Nilai tidak dipotong.
+Risiko/catatan: dataset tanpa dokumentasi penyebut estimasi (mis. IMD) tetap memakai label target-estimate; verifikasi metodologi sebelum analitik. UI wajib menampilkan catatan.
+Berikutnya: T1.11 — audit & aturan `bad_denominator`.
+
 ### [T1.9] transport pluggable & curl_cffi dev-only — 2026-12-12
 Selesai: klien Galura memakai transport yang dapat di-inject; `curl_cffi` menjadi dependensi dev (`requirements-dev.txt`), produksi hanya `httpx`; fallback `httpx` dengan peringatan; `SYNC_ENABLED=false` dan Render tidak lagi memuat URL/token Galura. Arsitektur/deployment diperbarui: fetch hanya lokal/CI (ADR-008).
 File diubah: `backend/app/ingestion/galura.py`, `backend/tests/test_galura_client.py`, `backend/requirements.in`, `backend/requirements.txt`, `backend/requirements-dev.in`, `backend/requirements-dev.txt`, `backend/app/core/config.py`, `Makefile`, `README.md`, `.env.example`, `render.yaml`, `docs/01-ARCHITECTURE.md`, `docs/04-API-SPEC.md`, `docs/08-DEPLOYMENT.md`, `agent/DECISIONS.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

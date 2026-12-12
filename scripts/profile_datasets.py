@@ -14,6 +14,7 @@ import json
 import logging
 import math
 import statistics
+import sys
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,7 +23,17 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
+
+from app.core.config import get_settings  # noqa: E402
+from app.ingestion.quality import (  # noqa: E402
+    OVER_100_INVALID,
+    OVER_100_TARGET_ESTIMATE,
+    classify_over_100,
+)
+
 logger = logging.getLogger("profile_datasets")
+OVER_100_BUCKETS = ("100-110", "110-125", "125-150", "150-200", ">200")
 
 DIMENSION_FIELDS = {
     "id",
@@ -117,7 +128,24 @@ def key_of(row: dict[str, Any], category_fields: list[str]) -> tuple[Any, ...]:
     )
 
 
-def profile_dataset(dataset: dict[str, Any], record: dict[str, Any]) -> dict[str, Any]:
+def over_100_bucket(value: float) -> str:
+    if value <= 110:
+        return "100-110"
+    if value <= 125:
+        return "110-125"
+    if value <= 150:
+        return "125-150"
+    if value <= 200:
+        return "150-200"
+    return ">200"
+
+
+def profile_dataset(
+    dataset: dict[str, Any],
+    record: dict[str, Any],
+    *,
+    max_estimate_pct: float,
+) -> dict[str, Any]:
     rows: list[dict[str, Any]] = record["data"]
     columns: list[str] = record["columns"]
     value_field, category_fields = infer_fields(columns, dataset)
@@ -128,6 +156,9 @@ def profile_dataset(dataset: dict[str, Any], record: dict[str, Any]) -> dict[str
     zeros = 0
     negatives = 0
     over_100 = 0
+    over_100_target = 0
+    over_100_invalid = 0
+    over_100_buckets: Counter[str] = Counter()
     zero_examples: list[dict[str, Any]] = []
     negative_examples: list[dict[str, Any]] = []
     over_100_examples: list[dict[str, Any]] = []
@@ -181,8 +212,14 @@ def profile_dataset(dataset: dict[str, Any], record: dict[str, Any]) -> dict[str
                         "nilai": number,
                     }
                 )
-        if number > 100:
+        if dataset.get("value_type") == "percent" and number > 100:
             over_100 += 1
+            flag = classify_over_100(number, max_estimate_pct=max_estimate_pct)
+            if flag == OVER_100_TARGET_ESTIMATE:
+                over_100_target += 1
+            elif flag == OVER_100_INVALID:
+                over_100_invalid += 1
+            over_100_buckets[over_100_bucket(number)] += 1
             if len(over_100_examples) < 5:
                 over_100_examples.append(
                     {
@@ -191,6 +228,7 @@ def profile_dataset(dataset: dict[str, Any], record: dict[str, Any]) -> dict[str
                         "tahun": row.get("tahun"),
                         "kategori": {field: row.get(field) for field in category_fields},
                         "nilai": number,
+                        "flag": flag,
                     }
                 )
         values_by_group[(year, *category_values)].append((number, row))
@@ -260,7 +298,10 @@ def profile_dataset(dataset: dict[str, Any], record: dict[str, Any]) -> dict[str
     if negatives:
         issues.append(f"{negatives} nilai negatif")
     if value_type == "percent" and over_100:
-        issues.append(f"{over_100} nilai > 100%")
+        issues.append(
+            f"{over_100} nilai >100% (target_estimate={over_100_target}, "
+            f"invalid={over_100_invalid})"
+        )
     if duplicate_count:
         issues.append(f"{duplicate_count} baris duplikat")
     if outliers:
@@ -317,6 +358,9 @@ def profile_dataset(dataset: dict[str, Any], record: dict[str, Any]) -> dict[str
         "negatives": negatives,
         "negative_examples": negative_examples,
         "over_100": over_100,
+        "over_100_target_estimate": over_100_target,
+        "over_100_invalid": over_100_invalid,
+        "over_100_buckets": dict(over_100_buckets),
         "over_100_examples": over_100_examples,
         "incomplete_groups": incomplete_groups,
         "duplicates": duplicate_count,
@@ -359,13 +403,18 @@ def render_markdown(profiles: list[dict[str, Any]], generated_at: str) -> str:
         "",
         "## Ringkasan",
         "",
-        "| Dataset | Baris | Wilayah | Tahun | Kategori | Field nilai | Nol | >100 "
+        "| Dataset | Baris | Wilayah | Tahun | Kategori | Field nilai | Nol | >100 (T/I) "
         "| Duplikat | Outlier | Satuan |",
         "|---|---:|---:|---|---|---|---:|---:|---:|---:|---|",
     ]
     for profile in profiles:
         categories = ", ".join(profile["category_fields"]) or "—"
-        over_100 = str(profile["over_100"]) if profile["value_type"] == "percent" else "—"
+        over_100 = (
+            f"{profile['over_100']} ({profile['over_100_target_estimate']}/"
+            f"{profile['over_100_invalid']})"
+            if profile["value_type"] == "percent"
+            else "-"
+        )
         lines.append(
             "| {key} | {rows} | {regions}/27 | {years} | {categories} | {field} | "
             "{zeros} | {over_100} | {duplicates} | {outliers} | {satuan} |".format(
@@ -381,6 +430,28 @@ def render_markdown(profiles: list[dict[str, Any]], generated_at: str) -> str:
                 outliers=profile["outliers"],
                 satuan=", ".join(profile["satuan"]),
             )
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Sebaran nilai >100%",
+            "",
+            "| Dataset | Total | 100-110 | 110-125 | 125-150 | 150-200 | >200 | "
+            "Target estimate | Invalid |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for profile in profiles:
+        if profile["value_type"] != "percent" or not profile["over_100"]:
+            continue
+        buckets = profile["over_100_buckets"]
+        lines.append(
+            f"| {profile['key']} | {profile['over_100']} | "
+            f"{buckets.get('100-110', 0)} | {buckets.get('110-125', 0)} | "
+            f"{buckets.get('125-150', 0)} | {buckets.get('150-200', 0)} | "
+            f"{buckets.get('>200', 0)} | {profile['over_100_target_estimate']} | "
+            f"{profile['over_100_invalid']} |"
         )
 
     lines.extend(["", "## Temuan per dataset", ""])
@@ -449,7 +520,13 @@ def main(argv: list[str] | None = None) -> int:
             missing_files.append(dataset["key"])
             continue
         record = json.loads(raw_path.read_text(encoding="utf-8"))
-        profiles.append(profile_dataset(dataset, record))
+        profiles.append(
+            profile_dataset(
+                dataset,
+                record,
+                max_estimate_pct=get_settings().over_100_estimate_max_pct,
+            )
+        )
 
     if missing_files:
         logger.error("Missing raw files: %s", ", ".join(missing_files))
