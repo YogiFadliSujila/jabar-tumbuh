@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Database & Ingestion (T2.1 blocked)**
-- Tugas berikutnya: **T2.8** verifikasi view di DB; **T2.1** buat Supabase
-- Blocker: **T2.1/T2.5/T2.8 integrasi DB menunggu Supabase + `DATABASE_URL`**
-- Terakhir diverifikasi: 2026-12-12 (T2.8 SQL review)
+- Tugas berikutnya: **T2.1** buat proyek Supabase & isi `DATABASE_URL`; lalu verifikasi T2.5/T2.8
+- Blocker: **Supabase + `DATABASE_URL` (manusia)**
+- Terakhir diverifikasi: 2026-12-12 (T2.9)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T2.9] dokumentasi skema — 2026-12-12
+Selesai: `docs/03-DATABASE-SCHEMA.md` diselaraskan: daftar migrasi `0001`–`0003`, seed generated, view turunan, nama flag aktual, aturan unit/tipe dari manifest, alur ingestion, dan catatan koneksi.
+File diubah: `docs/03-DATABASE-SCHEMA.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: review silang dengan `supabase/migrations/`, `normalize.py`, dan `load.py`; tidak ada klaim bahwa migrasi sudah diterapkan.
+Asumsi/keputusan: dokumen menjelaskan niat + kenyataan kode; status penerapan DB tetap tercatat di PROGRESS.
+Risiko/catatan: bila migrasi diubah saat verifikasi DB, perbarui dokumen pada commit yang sama.
+Berikutnya: **T2.1** — manusia membuat Supabase, mengisi `DATABASE_URL`, lalu terapkan migrasi.
+
 ### [T2.8] view indikator turunan (SQL) — 2026-12-12
 Selesai: migrasi `0003_derived_views.sql` berisi 10 view: stunting hitung-ulang, gizi buruk/underweight/diare per penyebut, cakupan Fe, komplikasi per 100, posyandu aktif, BBLR absolut, rasio kapasitas, ketersediaan indikator, dan baris ber-flag. Semua view membawa flags pembilang+penyebut.
 File diubah: `supabase/migrations/0003_derived_views.sql`, `agent/TASKS.md`, `agent/PROGRESS.md`.

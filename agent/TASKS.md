@@ -39,7 +39,7 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T2.6 CLI `python -m app.ingestion.run --all | --dataset <key>`
 - [x] T2.7 Tes: normalisasi, flag, idempotensi, penolakan baris rusak — unit selesai; integrasi Postgres skipped sampai DB
 - [ ] T2.8 View/tabel turunan (rasio, per-1.000, dsb.) sesuai Playbook — **SQL siap; verifikasi DB pending**
-- [ ] T2.9 Dokumentasikan `docs/03-DATABASE-SCHEMA.md` agar sesuai kenyataan
+- [x] T2.9 Dokumentasikan `docs/03-DATABASE-SCHEMA.md` agar sesuai kenyataan
 
 ## Fase 3 — Analitik & Insight
 - [ ] T3.1 Notebook EDA per kelompok (outcome, ibu, bayi, lingkungan, kapasitas)
