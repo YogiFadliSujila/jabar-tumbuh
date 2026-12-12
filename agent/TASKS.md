@@ -42,9 +42,9 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T2.9 Dokumentasikan `docs/03-DATABASE-SCHEMA.md` agar sesuai kenyataan
 
 ## Fase 3 — Analitik & Insight
-- [ ] T3.1 Notebook EDA per kelompok (outcome, ibu, bayi, lingkungan, kapasitas)
-- [ ] T3.2 Hitung indikator turunan & simpan sebagai view/mart
-- [ ] T3.3 Uji tiap hipotesis di Chart Catalog (statistik + uji ketahanan tanpa data ber-flag)
+- [x] T3.1 Notebook EDA per kelompok (outcome, determinan, layanan, kapasitas) — `eda_phase3` + `eda_robustness`
+- [x] T3.2 Hitung indikator turunan & simpan sebagai view/mart
+- [x] T3.3 Uji tiap hipotesis di Chart Catalog (statistik + uji ketahanan tanpa data ber-flag)
 - [ ] T3.4 Isi `INSIGHT_LOG.md` (bukti lengkap) — target ≥ 10 validated
 - [ ] T3.5 Perbarui status tiap chart (approved/rejected + alasan)
 - [ ] T3.6 Modul `analytics/` yang dapat dijalankan ulang + simpan ke `mart.insight`

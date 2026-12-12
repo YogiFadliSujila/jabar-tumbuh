@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **3 — Analitik & Penemuan Insight**
-- Tugas berikutnya: **T3.1** notebook EDA per kelompok
+- Tugas berikutnya: **T3.4/T3.5** (insight log & status chart), lalu T3.6
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (gerbang Fase 2)
+- Terakhir diverifikasi: 2026-12-12 (EDA + robustness)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T3.1–T3.3] EDA & uji ketahanan — 2026-12-12
+Selesai: EDA dari DB (tren, ketimpangan, perubahan, beban, korelasi, layanan, kapasitas, guncangan) + uji ketahanan panel (pooled, within-region, two-way wilayah+tahun). Artefak: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, JSON masing-masing.
+File diubah: `scripts/eda_phase3.py`, `scripts/eda_robustness.py`, `notebooks/eda_phase3.md`, `notebooks/eda_phase3.json`, `notebooks/eda_robustness.md`, `notebooks/eda_robustness.json`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: script berjalan dari DB 6.053 baris; `make lint` bersih; angka kunci: median 7,60→3,58%; CV 0,525→0,744; 2020 +2,54 pp; 21/27 membaik; BBLR two-way 0,030 (p=0,711); sanitasi two-way 0,068 (p=0,246); underweight two-way 0,369.
+Asumsi/keputusan: korelasi panel mengeluarkan flag kualitas inti; korelasi bukan kausal; `number_format_repaired` dianggap nilai valid, bukan error.
+Risiko/catatan: data administratif & ekologis; n=27; beberapa indikator >100% estimasi. Hasil null tetap dicatat.
+Berikutnya: T3.4/T3.5 — insight log & status chart.
+
 ### [T2.1–T2.8] verifikasi database & gerbang Fase 2 — 2026-12-12
 Selesai: Supabase terhubung; migrasi `0001`–`0003` diterapkan (ledger 3); seed 22 dataset + 27 wilayah; sync live pertama 22/22 sukses; **sync kedua 22/22 `skipped`**. Total **6.053 baris**, 0 duplikat kunci alami; setiap dataset cocok `raw.snapshot.total_rows` = `core.observation`. 11 view `mart.*` tereksekusi; tes integrasi Postgres lulus (success→skipped, count). `stunting_pct` dipulihkan ke 297 baris setelah tes.
 File diubah: `agent/TASKS.md`, `agent/PROGRESS.md` (kode sudah di-commit sebelumnya).

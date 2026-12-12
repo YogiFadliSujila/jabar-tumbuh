@@ -1,0 +1,1126 @@
+{
+  "generated_at": "2026-12-12T16:38:19.682756+00:00",
+  "trend": {
+    "yearly": [
+      {
+        "year": 2014,
+        "n": 25,
+        "median": 10.43,
+        "q1": 7.63,
+        "q3": 13.63,
+        "min": 3.17,
+        "max": 23.8,
+        "cv": 0.4342,
+        "gini": 0.2356,
+        "p90_p10": 2.9094
+      },
+      {
+        "year": 2015,
+        "n": 27,
+        "median": 9.72,
+        "q1": 7.53,
+        "q3": 13.46,
+        "min": 2.56,
+        "max": 21.44,
+        "cv": 0.4344,
+        "gini": 0.2392,
+        "p90_p10": 2.879
+      },
+      {
+        "year": 2016,
+        "n": 27,
+        "median": 9.94,
+        "q1": 6.94,
+        "q3": 13.42,
+        "min": 3.38,
+        "max": 23.49,
+        "cv": 0.4262,
+        "gini": 0.2266,
+        "p90_p10": 2.6643
+      },
+      {
+        "year": 2017,
+        "n": 27,
+        "median": 9.39,
+        "q1": 6.17,
+        "q3": 12.885,
+        "min": 1.99,
+        "max": 23.06,
+        "cv": 0.4896,
+        "gini": 0.266,
+        "p90_p10": 3.5229
+      },
+      {
+        "year": 2018,
+        "n": 27,
+        "median": 7.91,
+        "q1": 5.94,
+        "q3": 10.54,
+        "min": 1.08,
+        "max": 20.51,
+        "cv": 0.5447,
+        "gini": 0.2907,
+        "p90_p10": 4.0082
+      },
+      {
+        "year": 2019,
+        "n": 27,
+        "median": 7.6,
+        "q1": 4.7,
+        "q3": 9.185,
+        "min": 2.2,
+        "max": 21.67,
+        "cv": 0.525,
+        "gini": 0.2675,
+        "p90_p10": 3.0902
+      },
+      {
+        "year": 2020,
+        "n": 27,
+        "median": 10.23,
+        "q1": 6.645,
+        "q3": 13.13,
+        "min": 2.54,
+        "max": 18.97,
+        "cv": 0.4183,
+        "gini": 0.2331,
+        "p90_p10": 2.7932
+      },
+      {
+        "year": 2021,
+        "n": 27,
+        "median": 5.9,
+        "q1": 4.505,
+        "q3": 9.475,
+        "min": 2.3,
+        "max": 15.46,
+        "cv": 0.5075,
+        "gini": 0.2774,
+        "p90_p10": 3.5455
+      },
+      {
+        "year": 2022,
+        "n": 27,
+        "median": 4.78,
+        "q1": 3.09,
+        "q3": 8.21,
+        "min": 1.28,
+        "max": 15.11,
+        "cv": 0.6699,
+        "gini": 0.3606,
+        "p90_p10": 6.7598
+      },
+      {
+        "year": 2023,
+        "n": 27,
+        "median": 3.4,
+        "q1": 2.14,
+        "q3": 7.845,
+        "min": 1.29,
+        "max": 12.12,
+        "cv": 0.6457,
+        "gini": 0.3513,
+        "p90_p10": 5.5605
+      },
+      {
+        "year": 2024,
+        "n": 27,
+        "median": 3.58,
+        "q1": 2.405,
+        "q3": 8.085,
+        "min": 1.6,
+        "max": 17.08,
+        "cv": 0.7439,
+        "gini": 0.3851,
+        "p90_p10": 5.6789
+      }
+    ],
+    "weighted": [
+      {
+        "year": 2019,
+        "n": 27,
+        "weighted_mean": 6.9266
+      },
+      {
+        "year": 2020,
+        "n": 27,
+        "weighted_mean": 10.0513
+      },
+      {
+        "year": 2021,
+        "n": 25,
+        "weighted_mean": 6.9056
+      },
+      {
+        "year": 2022,
+        "n": 25,
+        "weighted_mean": 5.7752
+      },
+      {
+        "year": 2023,
+        "n": 27,
+        "weighted_mean": 4.3989
+      },
+      {
+        "year": 2024,
+        "n": 27,
+        "weighted_mean": 5.2466
+      }
+    ]
+  },
+  "changes": {
+    "n": 27,
+    "median_change_pp": -2.17,
+    "improved": 21,
+    "worsened": 6,
+    "best": [
+      {
+        "region_code": 3218,
+        "region_name": "KABUPATEN PANGANDARAN",
+        "pct_2019": 21.67,
+        "pct_2024": 1.95,
+        "change_pp": -19.72
+      },
+      {
+        "region_code": 3212,
+        "region_name": "KABUPATEN INDRAMAYU",
+        "pct_2019": 15.39,
+        "pct_2024": 2.49,
+        "change_pp": -12.9
+      },
+      {
+        "region_code": 3275,
+        "region_name": "KOTA BEKASI",
+        "pct_2019": 10.69,
+        "pct_2024": 2.89,
+        "change_pp": -7.8
+      },
+      {
+        "region_code": 3277,
+        "region_name": "KOTA CIMAHI",
+        "pct_2019": 9.06,
+        "pct_2024": 2.76,
+        "change_pp": -6.3
+      },
+      {
+        "region_code": 3206,
+        "region_name": "KABUPATEN TASIKMALAYA",
+        "pct_2019": 15.06,
+        "pct_2024": 9.2,
+        "change_pp": -5.86
+      },
+      {
+        "region_code": 3207,
+        "region_name": "KABUPATEN CIAMIS",
+        "pct_2019": 7.33,
+        "pct_2024": 2.52,
+        "change_pp": -4.81
+      },
+      {
+        "region_code": 3203,
+        "region_name": "KABUPATEN CIANJUR",
+        "pct_2019": 6.61,
+        "pct_2024": 2.51,
+        "change_pp": -4.1
+      },
+      {
+        "region_code": 3272,
+        "region_name": "KOTA SUKABUMI",
+        "pct_2019": 9.31,
+        "pct_2024": 5.85,
+        "change_pp": -3.46
+      },
+      {
+        "region_code": 3214,
+        "region_name": "KABUPATEN PURWAKARTA",
+        "pct_2019": 4.6,
+        "pct_2024": 1.77,
+        "change_pp": -2.83
+      },
+      {
+        "region_code": 3217,
+        "region_name": "KABUPATEN BANDUNG BARAT",
+        "pct_2019": 7.6,
+        "pct_2024": 4.95,
+        "change_pp": -2.65
+      }
+    ],
+    "worst": [
+      {
+        "region_code": 3205,
+        "region_name": "KABUPATEN GARUT",
+        "pct_2019": 4.8,
+        "pct_2024": 11.67,
+        "change_pp": 6.87
+      },
+      {
+        "region_code": 3278,
+        "region_name": "KOTA TASIKMALAYA",
+        "pct_2019": 10.95,
+        "pct_2024": 17.08,
+        "change_pp": 6.13
+      },
+      {
+        "region_code": 3273,
+        "region_name": "KOTA BANDUNG",
+        "pct_2019": 6.53,
+        "pct_2024": 8.85,
+        "change_pp": 2.32
+      },
+      {
+        "region_code": 3274,
+        "region_name": "KOTA CIREBON",
+        "pct_2019": 11.21,
+        "pct_2024": 13.04,
+        "change_pp": 1.83
+      },
+      {
+        "region_code": 3204,
+        "region_name": "KABUPATEN BANDUNG",
+        "pct_2019": 7.32,
+        "pct_2024": 8.87,
+        "change_pp": 1.55
+      },
+      {
+        "region_code": 3202,
+        "region_name": "KABUPATEN SUKABUMI",
+        "pct_2019": 8.29,
+        "pct_2024": 8.98,
+        "change_pp": 0.69
+      },
+      {
+        "region_code": 3213,
+        "region_name": "KABUPATEN SUBANG",
+        "pct_2019": 2.2,
+        "pct_2024": 1.6,
+        "change_pp": -0.6
+      },
+      {
+        "region_code": 3276,
+        "region_name": "KOTA DEPOK",
+        "pct_2019": 4.55,
+        "pct_2024": 3.58,
+        "change_pp": -0.97
+      },
+      {
+        "region_code": 3211,
+        "region_name": "KABUPATEN SUMEDANG",
+        "pct_2019": 8.77,
+        "pct_2024": 7.32,
+        "change_pp": -1.45
+      },
+      {
+        "region_code": 3279,
+        "region_name": "KOTA BANJAR",
+        "pct_2019": 7.61,
+        "pct_2024": 6.07,
+        "change_pp": -1.54
+      }
+    ],
+    "all": [
+      {
+        "region_code": 3201,
+        "region_name": "KABUPATEN BOGOR",
+        "pct_2019": 4.06,
+        "pct_2024": 1.91,
+        "change_pp": -2.15
+      },
+      {
+        "region_code": 3202,
+        "region_name": "KABUPATEN SUKABUMI",
+        "pct_2019": 8.29,
+        "pct_2024": 8.98,
+        "change_pp": 0.69
+      },
+      {
+        "region_code": 3203,
+        "region_name": "KABUPATEN CIANJUR",
+        "pct_2019": 6.61,
+        "pct_2024": 2.51,
+        "change_pp": -4.1
+      },
+      {
+        "region_code": 3204,
+        "region_name": "KABUPATEN BANDUNG",
+        "pct_2019": 7.32,
+        "pct_2024": 8.87,
+        "change_pp": 1.55
+      },
+      {
+        "region_code": 3205,
+        "region_name": "KABUPATEN GARUT",
+        "pct_2019": 4.8,
+        "pct_2024": 11.67,
+        "change_pp": 6.87
+      },
+      {
+        "region_code": 3206,
+        "region_name": "KABUPATEN TASIKMALAYA",
+        "pct_2019": 15.06,
+        "pct_2024": 9.2,
+        "change_pp": -5.86
+      },
+      {
+        "region_code": 3207,
+        "region_name": "KABUPATEN CIAMIS",
+        "pct_2019": 7.33,
+        "pct_2024": 2.52,
+        "change_pp": -4.81
+      },
+      {
+        "region_code": 3208,
+        "region_name": "KABUPATEN KUNINGAN",
+        "pct_2019": 8.4,
+        "pct_2024": 6.08,
+        "change_pp": -2.32
+      },
+      {
+        "region_code": 3209,
+        "region_name": "KABUPATEN CIREBON",
+        "pct_2019": 7.93,
+        "pct_2024": 5.93,
+        "change_pp": -2.0
+      },
+      {
+        "region_code": 3210,
+        "region_name": "KABUPATEN MAJALENGKA",
+        "pct_2019": 5.27,
+        "pct_2024": 3.1,
+        "change_pp": -2.17
+      },
+      {
+        "region_code": 3211,
+        "region_name": "KABUPATEN SUMEDANG",
+        "pct_2019": 8.77,
+        "pct_2024": 7.32,
+        "change_pp": -1.45
+      },
+      {
+        "region_code": 3212,
+        "region_name": "KABUPATEN INDRAMAYU",
+        "pct_2019": 15.39,
+        "pct_2024": 2.49,
+        "change_pp": -12.9
+      },
+      {
+        "region_code": 3213,
+        "region_name": "KABUPATEN SUBANG",
+        "pct_2019": 2.2,
+        "pct_2024": 1.6,
+        "change_pp": -0.6
+      },
+      {
+        "region_code": 3214,
+        "region_name": "KABUPATEN PURWAKARTA",
+        "pct_2019": 4.6,
+        "pct_2024": 1.77,
+        "change_pp": -2.83
+      },
+      {
+        "region_code": 3215,
+        "region_name": "KABUPATEN KARAWANG",
+        "pct_2019": 4.17,
+        "pct_2024": 1.81,
+        "change_pp": -2.36
+      },
+      {
+        "region_code": 3216,
+        "region_name": "KABUPATEN BEKASI",
+        "pct_2019": 3.42,
+        "pct_2024": 1.7,
+        "change_pp": -1.72
+      },
+      {
+        "region_code": 3217,
+        "region_name": "KABUPATEN BANDUNG BARAT",
+        "pct_2019": 7.6,
+        "pct_2024": 4.95,
+        "change_pp": -2.65
+      },
+      {
+        "region_code": 3218,
+        "region_name": "KABUPATEN PANGANDARAN",
+        "pct_2019": 21.67,
+        "pct_2024": 1.95,
+        "change_pp": -19.72
+      },
+      {
+        "region_code": 3271,
+        "region_name": "KOTA BOGOR",
+        "pct_2019": 4.54,
+        "pct_2024": 2.32,
+        "change_pp": -2.22
+      },
+      {
+        "region_code": 3272,
+        "region_name": "KOTA SUKABUMI",
+        "pct_2019": 9.31,
+        "pct_2024": 5.85,
+        "change_pp": -3.46
+      },
+      {
+        "region_code": 3273,
+        "region_name": "KOTA BANDUNG",
+        "pct_2019": 6.53,
+        "pct_2024": 8.85,
+        "change_pp": 2.32
+      },
+      {
+        "region_code": 3274,
+        "region_name": "KOTA CIREBON",
+        "pct_2019": 11.21,
+        "pct_2024": 13.04,
+        "change_pp": 1.83
+      },
+      {
+        "region_code": 3275,
+        "region_name": "KOTA BEKASI",
+        "pct_2019": 10.69,
+        "pct_2024": 2.89,
+        "change_pp": -7.8
+      },
+      {
+        "region_code": 3276,
+        "region_name": "KOTA DEPOK",
+        "pct_2019": 4.55,
+        "pct_2024": 3.58,
+        "change_pp": -0.97
+      },
+      {
+        "region_code": 3277,
+        "region_name": "KOTA CIMAHI",
+        "pct_2019": 9.06,
+        "pct_2024": 2.76,
+        "change_pp": -6.3
+      },
+      {
+        "region_code": 3278,
+        "region_name": "KOTA TASIKMALAYA",
+        "pct_2019": 10.95,
+        "pct_2024": 17.08,
+        "change_pp": 6.13
+      },
+      {
+        "region_code": 3279,
+        "region_name": "KOTA BANJAR",
+        "pct_2019": 7.61,
+        "pct_2024": 6.07,
+        "change_pp": -1.54
+      }
+    ]
+  },
+  "convergence": {
+    "n": 27,
+    "spearman_rho": -0.3468,
+    "p_value": 0.07639,
+    "slope_pp_per_pp": -0.8034
+  },
+  "correlations": [
+    {
+      "indicator": "sanitasi_layak_pct",
+      "year": 2024,
+      "n": 27,
+      "rho": -0.1668,
+      "p_value": 0.40575,
+      "ci_low": -0.5517,
+      "ci_high": 0.2625
+    },
+    {
+      "indicator": "sanitasi_layak_pct",
+      "year": 2019,
+      "n": 24,
+      "rho": 0.1816,
+      "p_value": 0.395685,
+      "ci_low": -0.3034,
+      "ci_high": 0.5667
+    },
+    {
+      "indicator": "asi_eksklusif_pct",
+      "year": 2024,
+      "n": 27,
+      "rho": -0.1587,
+      "p_value": 0.429066,
+      "ci_low": -0.5344,
+      "ci_high": 0.2642
+    },
+    {
+      "indicator": "asi_eksklusif_pct",
+      "year": 2019,
+      "n": 26,
+      "rho": 0.3149,
+      "p_value": 0.117178,
+      "ci_low": -0.078,
+      "ci_high": 0.7021
+    },
+    {
+      "indicator": "imd_pct",
+      "year": 2024,
+      "n": 27,
+      "rho": -0.1184,
+      "p_value": 0.556281,
+      "ci_low": -0.4929,
+      "ci_high": 0.2562
+    },
+    {
+      "indicator": "imd_pct",
+      "year": 2019,
+      "n": 27,
+      "rho": 0.1191,
+      "p_value": 0.554173,
+      "ci_low": -0.2403,
+      "ci_high": 0.4847
+    },
+    {
+      "indicator": "bblr_pct",
+      "year": 2024,
+      "n": 26,
+      "rho": 0.425,
+      "p_value": 0.030459,
+      "ci_low": 0.0528,
+      "ci_high": 0.6841
+    },
+    {
+      "indicator": "bblr_pct",
+      "year": 2019,
+      "n": 27,
+      "rho": 0.5777,
+      "p_value": 0.001603,
+      "ci_low": 0.2503,
+      "ci_high": 0.8241
+    },
+    {
+      "indicator": "persalinan_fasyankes_pct",
+      "year": 2024,
+      "n": 22,
+      "rho": -0.0819,
+      "p_value": 0.717112,
+      "ci_low": -0.4682,
+      "ci_high": 0.3454
+    },
+    {
+      "indicator": "anc_k4_pct",
+      "year": 2024,
+      "n": 20,
+      "rho": -0.1368,
+      "p_value": 0.565096,
+      "ci_low": -0.5483,
+      "ci_high": 0.3349
+    },
+    {
+      "indicator": "anc_k4_pct",
+      "year": 2019,
+      "n": 21,
+      "rho": -0.2553,
+      "p_value": 0.264068,
+      "ci_low": -0.6559,
+      "ci_high": 0.2187
+    },
+    {
+      "indicator": "underweight_pct",
+      "year": 2024,
+      "n": 23,
+      "rho": 0.8073,
+      "p_value": 3e-06,
+      "ci_low": 0.5423,
+      "ci_high": 0.9085
+    },
+    {
+      "indicator": "underweight_pct",
+      "year": 2019,
+      "n": 27,
+      "rho": 0.5183,
+      "p_value": 0.005612,
+      "ci_low": 0.107,
+      "ci_high": 0.8354
+    },
+    {
+      "indicator": "diare_per_1000",
+      "year": 2024,
+      "n": 27,
+      "rho": 0.0812,
+      "p_value": 0.687234,
+      "ci_low": -0.3776,
+      "ci_high": 0.5034
+    },
+    {
+      "indicator": "diare_per_1000",
+      "year": 2019,
+      "n": 27,
+      "rho": -0.0641,
+      "p_value": 0.750749,
+      "ci_low": -0.4804,
+      "ci_high": 0.3625
+    },
+    {
+      "indicator": "posyandu_active_pct",
+      "year": 2024,
+      "n": 27,
+      "rho": -0.1438,
+      "p_value": 0.474405,
+      "ci_low": -0.4708,
+      "ci_high": 0.2288
+    },
+    {
+      "indicator": "posyandu_active_pct",
+      "year": 2019,
+      "n": 25,
+      "rho": 0.1431,
+      "p_value": 0.49506,
+      "ci_low": -0.2502,
+      "ci_high": 0.5278
+    },
+    {
+      "indicator": "puskesmas_per_10000",
+      "year": 2024,
+      "n": 27,
+      "rho": 0.2045,
+      "p_value": 0.306172,
+      "ci_low": -0.1894,
+      "ci_high": 0.5956
+    },
+    {
+      "indicator": "puskesmas_per_10000",
+      "year": 2019,
+      "n": 27,
+      "rho": 0.4988,
+      "p_value": 0.008091,
+      "ci_low": 0.153,
+      "ci_high": 0.7261
+    },
+    {
+      "indicator": "nakes_gizi_per_10000",
+      "year": 2024,
+      "n": 27,
+      "rho": 0.0641,
+      "p_value": 0.750749,
+      "ci_low": -0.3595,
+      "ci_high": 0.4829
+    },
+    {
+      "indicator": "nakes_gizi_per_10000",
+      "year": 2019,
+      "n": 27,
+      "rho": 0.2271,
+      "p_value": 0.254619,
+      "ci_low": -0.2384,
+      "ci_high": 0.6277
+    },
+    {
+      "indicator": "posyandu_aktif_per_10000",
+      "year": 2024,
+      "n": 27,
+      "rho": 0.1471,
+      "p_value": 0.463963,
+      "ci_low": -0.2746,
+      "ci_high": 0.5342
+    },
+    {
+      "indicator": "posyandu_aktif_per_10000",
+      "year": 2019,
+      "n": 25,
+      "rho": 0.2392,
+      "p_value": 0.24943,
+      "ci_low": -0.1639,
+      "ci_high": 0.6131
+    }
+  ],
+  "burden": {
+    "top_rate": [
+      {
+        "region_code": 3278,
+        "region_name": "KOTA TASIKMALAYA",
+        "pct": 17.08,
+        "stunting_count": 7190.0
+      },
+      {
+        "region_code": 3274,
+        "region_name": "KOTA CIREBON",
+        "pct": 13.04,
+        "stunting_count": 2218.0
+      },
+      {
+        "region_code": 3205,
+        "region_name": "KABUPATEN GARUT",
+        "pct": 11.67,
+        "stunting_count": 21806.0
+      },
+      {
+        "region_code": 3206,
+        "region_name": "KABUPATEN TASIKMALAYA",
+        "pct": 9.2,
+        "stunting_count": 9686.0
+      },
+      {
+        "region_code": 3202,
+        "region_name": "KABUPATEN SUKABUMI",
+        "pct": 8.98,
+        "stunting_count": 17463.0
+      },
+      {
+        "region_code": 3204,
+        "region_name": "KABUPATEN BANDUNG",
+        "pct": 8.87,
+        "stunting_count": 21362.0
+      },
+      {
+        "region_code": 3273,
+        "region_name": "KOTA BANDUNG",
+        "pct": 8.85,
+        "stunting_count": 8172.0
+      },
+      {
+        "region_code": 3211,
+        "region_name": "KABUPATEN SUMEDANG",
+        "pct": 7.32,
+        "stunting_count": 5120.0
+      },
+      {
+        "region_code": 3208,
+        "region_name": "KABUPATEN KUNINGAN",
+        "pct": 6.08,
+        "stunting_count": 4280.0
+      },
+      {
+        "region_code": 3279,
+        "region_name": "KOTA BANJAR",
+        "pct": 6.07,
+        "stunting_count": 715.0
+      }
+    ],
+    "top_burden": [
+      {
+        "region_code": 3205,
+        "region_name": "KABUPATEN GARUT",
+        "pct": 11.67,
+        "stunting_count": 21806.0
+      },
+      {
+        "region_code": 3204,
+        "region_name": "KABUPATEN BANDUNG",
+        "pct": 8.87,
+        "stunting_count": 21362.0
+      },
+      {
+        "region_code": 3202,
+        "region_name": "KABUPATEN SUKABUMI",
+        "pct": 8.98,
+        "stunting_count": 17463.0
+      },
+      {
+        "region_code": 3206,
+        "region_name": "KABUPATEN TASIKMALAYA",
+        "pct": 9.2,
+        "stunting_count": 9686.0
+      },
+      {
+        "region_code": 3209,
+        "region_name": "KABUPATEN CIREBON",
+        "pct": 5.93,
+        "stunting_count": 8910.0
+      },
+      {
+        "region_code": 3273,
+        "region_name": "KOTA BANDUNG",
+        "pct": 8.85,
+        "stunting_count": 8172.0
+      },
+      {
+        "region_code": 3201,
+        "region_name": "KABUPATEN BOGOR",
+        "pct": 1.91,
+        "stunting_count": 7722.0
+      },
+      {
+        "region_code": 3278,
+        "region_name": "KOTA TASIKMALAYA",
+        "pct": 17.08,
+        "stunting_count": 7190.0
+      },
+      {
+        "region_code": 3217,
+        "region_name": "KABUPATEN BANDUNG BARAT",
+        "pct": 4.95,
+        "stunting_count": 5827.0
+      },
+      {
+        "region_code": 3211,
+        "region_name": "KABUPATEN SUMEDANG",
+        "pct": 7.32,
+        "stunting_count": 5120.0
+      }
+    ],
+    "overlap_top5": [
+      "KABUPATEN GARUT",
+      "KABUPATEN SUKABUMI",
+      "KABUPATEN TASIKMALAYA"
+    ]
+  },
+  "services": {
+    "cascade_2024": {
+      "n_2024": 19,
+      "median_k1": 85.51,
+      "median_k4": 85.36,
+      "median_k6": 82.3,
+      "median_gap_k1_k4": 1.72,
+      "median_gap_k4_k6": 3.36,
+      "largest_k1_k4": [
+        {
+          "region_name": "KOTA CIREBON",
+          "K1": 78.53,
+          "K4": 73.31,
+          "gap_k1_k4": 5.219999999999999
+        },
+        {
+          "region_name": "KABUPATEN PANGANDARAN",
+          "K1": 78.58,
+          "K4": 73.77,
+          "gap_k1_k4": 4.810000000000002
+        },
+        {
+          "region_name": "KOTA BANJAR",
+          "K1": 76.47,
+          "K4": 72.63,
+          "gap_k1_k4": 3.8400000000000034
+        },
+        {
+          "region_name": "KOTA TASIKMALAYA",
+          "K1": 88.17,
+          "K4": 84.85,
+          "gap_k1_k4": 3.3200000000000074
+        },
+        {
+          "region_name": "KABUPATEN SUBANG",
+          "K1": 94.74,
+          "K4": 91.68,
+          "gap_k1_k4": 3.059999999999988
+        },
+        {
+          "region_name": "KABUPATEN KARAWANG",
+          "K1": 87.65,
+          "K4": 85.08,
+          "gap_k1_k4": 2.5700000000000074
+        },
+        {
+          "region_name": "KABUPATEN CIANJUR",
+          "K1": 96.14,
+          "K4": 93.68,
+          "gap_k1_k4": 2.4599999999999937
+        },
+        {
+          "region_name": "KABUPATEN CIREBON",
+          "K1": 98.61,
+          "K4": 96.21,
+          "gap_k1_k4": 2.4000000000000057
+        }
+      ]
+    },
+    "fe_2018": {
+      "n": 27,
+      "median_fe1": 100.6739,
+      "median_fe3": 94.9064,
+      "median_gap": 7.4786,
+      "largest_gap": [
+        {
+          "region_name": "KABUPATEN PANGANDARAN",
+          "FE1": 110.203766594628,
+          "FE3": 91.6640938561284,
+          "gap_fe1_fe3": 18.53967273849959
+        },
+        {
+          "region_name": "KABUPATEN INDRAMAYU",
+          "FE1": 131.968472379935,
+          "FE3": 118.759601897001,
+          "gap_fe1_fe3": 13.208870482934003
+        },
+        {
+          "region_name": "KABUPATEN CIANJUR",
+          "FE1": 102.384399216555,
+          "FE3": 90.5667205995061,
+          "gap_fe1_fe3": 11.817678617048898
+        },
+        {
+          "region_name": "KOTA BANJAR",
+          "FE1": 112.198888202594,
+          "FE3": 100.586781964175,
+          "gap_fe1_fe3": 11.612106238419003
+        },
+        {
+          "region_name": "KABUPATEN CIAMIS",
+          "FE1": 95.3019271948608,
+          "FE3": 84.3597430406852,
+          "gap_fe1_fe3": 10.942184154175592
+        },
+        {
+          "region_name": "KABUPATEN BANDUNG BARAT",
+          "FE1": 98.6970213503597,
+          "FE3": 88.2876375928119,
+          "gap_fe1_fe3": 10.4093837575478
+        },
+        {
+          "region_name": "KABUPATEN KUNINGAN",
+          "FE1": 106.364661268833,
+          "FE3": 96.4845751767961,
+          "gap_fe1_fe3": 9.880086092036905
+        },
+        {
+          "region_name": "KABUPATEN BANDUNG",
+          "FE1": 92.6355323318093,
+          "FE3": 82.9284529970356,
+          "gap_fe1_fe3": 9.707079334773695
+        }
+      ]
+    }
+  },
+  "capacity": {
+    "bidan_per_1000_ibu_hamil": [
+      {
+        "region_name": "KABUPATEN BANDUNG",
+        "ratio": 23.841712658852
+      },
+      {
+        "region_name": "KABUPATEN BOGOR",
+        "ratio": 28.292197410078
+      },
+      {
+        "region_name": "KABUPATEN SUKABUMI",
+        "ratio": 34.2724185637027
+      },
+      {
+        "region_name": "KABUPATEN BANDUNG BARAT",
+        "ratio": 34.9194861588565
+      },
+      {
+        "region_name": "KABUPATEN GARUT",
+        "ratio": 36.6613801497437
+      },
+      {
+        "region_name": "KABUPATEN CIAMIS",
+        "ratio": 38.8950170255623
+      },
+      {
+        "region_name": "KOTA BANDUNG",
+        "ratio": 39.8771381666049
+      },
+      {
+        "region_name": "KABUPATEN TASIKMALAYA",
+        "ratio": 41.271697648652
+      }
+    ],
+    "nakes_gizi_per_10000_balita": [
+      {
+        "region_name": "KABUPATEN CIANJUR",
+        "ratio": 4.45324435979474
+      },
+      {
+        "region_name": "KABUPATEN SUKABUMI",
+        "ratio": 5.5823709852039
+      },
+      {
+        "region_name": "KABUPATEN GARUT",
+        "ratio": 6.01167036191359
+      },
+      {
+        "region_name": "KABUPATEN BANDUNG",
+        "ratio": 6.27230269793777
+      },
+      {
+        "region_name": "KABUPATEN BOGOR",
+        "ratio": 7.34825167068741
+      },
+      {
+        "region_name": "KABUPATEN TASIKMALAYA",
+        "ratio": 7.79223247460397
+      },
+      {
+        "region_name": "KABUPATEN BANDUNG BARAT",
+        "ratio": 8.05667180852632
+      },
+      {
+        "region_name": "KABUPATEN INDRAMAYU",
+        "ratio": 10.1313499725858
+      }
+    ],
+    "posyandu_aktif_per_10000_balita": [
+      {
+        "region_name": "KOTA DEPOK",
+        "ratio": 129.38478143551
+      },
+      {
+        "region_name": "KOTA BEKASI",
+        "ratio": 133.761737442118
+      },
+      {
+        "region_name": "KABUPATEN KARAWANG",
+        "ratio": 152.002189646283
+      },
+      {
+        "region_name": "KOTA BOGOR",
+        "ratio": 152.549737732394
+      },
+      {
+        "region_name": "KABUPATEN BEKASI",
+        "ratio": 155.552680939137
+      },
+      {
+        "region_name": "KOTA CIMAHI",
+        "ratio": 157.61285386381
+      },
+      {
+        "region_name": "KABUPATEN BOGOR",
+        "ratio": 174.070376840529
+      },
+      {
+        "region_name": "KOTA BANJAR",
+        "ratio": 174.976641467765
+      }
+    ],
+    "puskesmas_per_10000_balita": [
+      {
+        "region_name": "KABUPATEN BANDUNG",
+        "ratio": 2.62758626535231
+      },
+      {
+        "region_name": "KABUPATEN BEKASI",
+        "ratio": 2.74885195006791
+      },
+      {
+        "region_name": "KABUPATEN BANDUNG BARAT",
+        "ratio": 3.14406704722978
+      },
+      {
+        "region_name": "KABUPATEN KARAWANG",
+        "ratio": 3.18262541135433
+      },
+      {
+        "region_name": "KABUPATEN CIANJUR",
+        "ratio": 3.22003822939004
+      },
+      {
+        "region_name": "KABUPATEN SUKABUMI",
+        "ratio": 3.27047997112956
+      },
+      {
+        "region_name": "KABUPATEN BOGOR",
+        "ratio": 3.50081801292183
+      },
+      {
+        "region_name": "KABUPATEN GARUT",
+        "ratio": 3.69524691970835
+      }
+    ]
+  },
+  "shock": {
+    "n": 27,
+    "median_change_pp": 2.54,
+    "worsened": 19,
+    "improved": 8,
+    "change_2021": -2.11
+  },
+  "flags": {
+    "bad_denominator": 2,
+    "denominator_volatility": 7,
+    "number_format_repaired": 4,
+    "over_100_target_estimate": 173,
+    "suspect_zero": 27
+  }
+}
