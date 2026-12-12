@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **2 — Database & Ingestion (T2.1 blocked)**
-- Tugas berikutnya: **T2.1** isi `.env` lalu `make migrate`; verifikasi T2.5/T2.8
-- Blocker: **Supabase + `DATABASE_URL` (manusia)**
-- Terakhir diverifikasi: 2026-12-12 (runner migrasi)
+- Fase aktif: **3 — Analitik & Penemuan Insight**
+- Tugas berikutnya: **T3.1** notebook EDA per kelompok
+- Blocker: —
+- Terakhir diverifikasi: 2026-12-12 (gerbang Fase 2)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T2.1–T2.8] verifikasi database & gerbang Fase 2 — 2026-12-12
+Selesai: Supabase terhubung; migrasi `0001`–`0003` diterapkan (ledger 3); seed 22 dataset + 27 wilayah; sync live pertama 22/22 sukses; **sync kedua 22/22 `skipped`**. Total **6.053 baris**, 0 duplikat kunci alami; setiap dataset cocok `raw.snapshot.total_rows` = `core.observation`. 11 view `mart.*` tereksekusi; tes integrasi Postgres lulus (success→skipped, count). `stunting_pct` dipulihkan ke 297 baris setelah tes.
+File diubah: `agent/TASKS.md`, `agent/PROGRESS.md` (kode sudah di-commit sebelumnya).
+Verifikasi: `make migrate` → 0001/0002/0003; `make sync` dua kali (run 1–22 sukses, run 23–44 skipped); `TEST_DATABASE_URL=... pytest tests/test_ingestion_db.py` → 1 passed; query view: stunting 162, gizi 486, underweight 189, diare 189, Fe 297, komplikasi 135, posyandu 189, BBLR 135, kapasitas 837, ketersediaan 189, flags 211.
+Asumsi/keputusan: sync memakai koneksi pooler Supabase; `TEST_DATABASE_URL` memakai DB dev yang sama (hati-hati: tes menghapus/mengembalikan `stunting_pct`). `curl_cffi` hanya venv lokal.
+Risiko/catatan: free tier Supabase bisa pause; RLS aktif tanpa policy publik; jangan jalankan tes integrasi di produksi. `mart.v_stunting_recompute` memuat 162 pasangan termasuk 2 penyebut buruk (flag), bukan 160.
+Berikutnya: **T3.1** — EDA outcome/stunting.
+
 ### [T2.1-prep] runner migrasi & ledger — 2026-12-12
 Selesai: tabel `meta.schema_migration` di `0001`; runner `scripts/apply_migrations.py` + `make migrate`; splitter SQL aman untuk string/komentar; urutan migrasi diuji. Runner membaca `DATABASE_URL`, tidak pernah mencetak DSN.
 File diubah: `supabase/migrations/0001_init.sql`, `backend/app/db/migrations.py`, `scripts/apply_migrations.py`, `backend/tests/test_migrations.py`, `Makefile`, `README.md`, `docs/03-DATABASE-SCHEMA.md`, `docs/08-DEPLOYMENT.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

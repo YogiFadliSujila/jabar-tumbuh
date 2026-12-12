@@ -28,17 +28,17 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T1.14 Tahan fitur unduh CSV sampai ketentuan penggunaan diperiksa manusia
 
 ## Fase 2 — Database & Ingestion
-- [ ] T2.1 Buat proyek Supabase (manusia) & isi `DATABASE_URL`; jalankan `0001_init.sql` — **runner siap; menunggu kredensial**
+- [x] T2.1 Buat proyek Supabase (manusia) & isi `DATABASE_URL`; jalankan `0001_init.sql`
 - [x] T2.2 Migrasi seed `meta.dataset` (dari `config/datasets.yaml`) dan `core.region`
 - [x] T2.3 Modul `ingestion/fetch.py` (semua halaman, hash sumber)
 - [x] T2.4 `ingestion/normalize.py` (string→numeric, kategori, kode wilayah) + flag kualitas
   - Wajib: desimal koma/dot berbasis `value_type`; kasus ambigu diuji; nilai tak terurai = gagal keras.
   - Unit/tipe dari `config/datasets.yaml`, bukan kolom `satuan` API (tes persalinan = persen).
   - Flag `over_100_target_estimate`/`over_100_invalid` + `bad_denominator`/`denominator_volatility`; propagasi ke indikator turunan.
-- [ ] T2.5 `ingestion/load.py` upsert idempoten + `meta.sync_run` — **kode selesai; integrasi DB menunggu T2.1**
+- [x] T2.5 `ingestion/load.py` upsert idempoten + `meta.sync_run` — terverifikasi terhadap Postgres
 - [x] T2.6 CLI `python -m app.ingestion.run --all | --dataset <key>`
 - [x] T2.7 Tes: normalisasi, flag, idempotensi, penolakan baris rusak — unit selesai; integrasi Postgres skipped sampai DB
-- [ ] T2.8 View/tabel turunan (rasio, per-1.000, dsb.) sesuai Playbook — **SQL siap; verifikasi DB pending**
+- [x] T2.8 View/tabel turunan (rasio, per-1.000, dsb.) sesuai Playbook — terverifikasi di Postgres
 - [x] T2.9 Dokumentasikan `docs/03-DATABASE-SCHEMA.md` agar sesuai kenyataan
 
 ## Fase 3 — Analitik & Insight
