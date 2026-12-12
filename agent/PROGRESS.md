@@ -3,15 +3,24 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **1 — Penemuan & Profil Data**
-- Tugas berikutnya: **T1.3**
+- Tugas berikutnya: **T1.4**
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T1.2)
+- Terakhir diverifikasi: 2026-12-12 (T1.3)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.3] profil kualitas 22 dataset — 2026-12-12
+Selesai: `scripts/profile_datasets.py` menghitung baris, kelengkapan wilayah/tahun/kategori, tipe & nilai non-numerik, nol, >100%, negatif, duplikat, outlier IQR, konsistensi `satuan`, dan hash; laporan Markdown + JSON.
+File diubah: `scripts/profile_datasets.py`, `notebooks/profile_datasets.md`, `notebooks/profile_datasets.json`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: script → **22 dataset, 6.053 baris**; semua dataset 27/27 wilayah; **0 duplikat**; `make lint` bersih.
+Temuan utama: (1) nilai >100% pada `anc_visit_pct` 139, `persalinan_fasyankes_pct` 27, `asi_eksklusif_pct` 4, `sanitasi_layak_pct` 2, `imd_pct` 1; (2) nol pada `stunting_pct` 2 (2014, resmi = data tidak tersedia), `bblr_pct` 8 (mayoritas 2023), `posyandu_aktif_count` 7, `nakes_gizi_count` 4; (3) kategori tidak lengkap: K6 ANC hanya 2022-2025 dan K4 tidak ada 2025; FE1 hanya 2005-2018, FE3 2005-2023, 2005-2012 hanya 25-26 wilayah; (4) `persalinan_fasyankes_pct` memakai `satuan=ORANG` meski nilai persen; (5) 80 nilai ANC dan 24 nilai sanitasi memakai desimal koma (sudah dinormalisasi di parser profil).
+Asumsi/keputusan: outlier = di luar 1,5×IQR per grup tahun+kategori; outlier count besar (Bogor/Bandung) sebagian karena ukuran populasi, bukan otomatis error; cakupan grid memakai 27 wilayah × tahun × kategori.
+Risiko/catatan: angka >100% harus ditampilkan dengan catatan penyebut estimasi; flag kualitas wajib masuk model data Fase 2.
+Berikutnya: T1.4 — verifikasi schema & perbarui `config/datasets.yaml`.
+
 ### [T1.2] unduh 22 dataset penuh — 2026-12-12
 Selesai: script `download_datasets.py` (fetch semua halaman, hash SHA-256, metadata, manifest ringkasan); `GaluraClient.fetch_dataset()` mengembalikan data + kolom + filter. Seluruh 22 dataset terunduh ke `data/raw/` (git-ignored).
 File diubah: `scripts/download_datasets.py`, `backend/app/ingestion/galura.py`, `backend/tests/test_galura_client.py`, `Makefile`, `.github/workflows/ci.yml`, `agent/TASKS.md`, `agent/PROGRESS.md`.

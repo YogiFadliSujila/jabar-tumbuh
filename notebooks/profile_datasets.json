@@ -1,0 +1,4140 @@
+{
+  "generated_at": "2026-12-12T15:47:54.423296+00:00",
+  "datasets": [
+    {
+      "key": "stunting_pct",
+      "title": "Persentase Balita Stunting per Kabupaten/Kota",
+      "group": "outcome",
+      "role": "outcome",
+      "value_type": "percent",
+      "value_field": "persentase_balita_stunting",
+      "category_fields": [],
+      "rows": 297,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "persentase_balita_stunting",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "year_counts": {
+        "2014": 27,
+        "2015": 27,
+        "2016": 27,
+        "2017": 27,
+        "2018": 27,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 297,
+      "coverage_pct": 100.0,
+      "numeric": 297,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 0.0,
+      "max": 23.8,
+      "median": 7.83,
+      "zeros": 2,
+      "zero_examples": [
+        {
+          "kode_kabupaten_kota": 3211,
+          "nama_kabupaten_kota": "KABUPATEN SUMEDANG",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3212,
+          "nama_kabupaten_kota": "KABUPATEN INDRAMAYU",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 0.0
+        }
+      ],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 0,
+      "over_100_examples": [],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 8,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3206,
+          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 23.8,
+          "batas": [
+            -1.815,
+            22.545
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3212,
+          "nama_kabupaten_kota": "KABUPATEN INDRAMAYU",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 23.49,
+          "batas": [
+            -2.78,
+            23.14
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3212,
+          "nama_kabupaten_kota": "KABUPATEN INDRAMAYU",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 23.06,
+          "batas": [
+            -3.9025,
+            22.9575
+          ]
+        }
+      ],
+      "satuan": [
+        "PERSEN"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "2 nilai nol",
+        "8 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "stunting_count",
+      "title": "Jumlah Balita Stunting per Kabupaten/Kota",
+      "group": "outcome",
+      "role": "outcome",
+      "value_type": "count",
+      "value_field": "jumlah_balita_stunting",
+      "category_fields": [],
+      "rows": 324,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_balita_stunting",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2014": 27,
+        "2015": 27,
+        "2016": 27,
+        "2017": 27,
+        "2018": 27,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 324,
+      "coverage_pct": 100.0,
+      "numeric": 324,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 0.0,
+      "max": 46412.0,
+      "median": 6073.0,
+      "zeros": 2,
+      "zero_examples": [
+        {
+          "kode_kabupaten_kota": 3211,
+          "nama_kabupaten_kota": "KABUPATEN SUMEDANG",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3212,
+          "nama_kabupaten_kota": "KABUPATEN INDRAMAYU",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 0.0
+        }
+      ],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 322,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 40314.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 25332.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 26687.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 46412.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 14609.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 19,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 21131.0,
+          "batas": [
+            -6055.5,
+            20480.5
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3212,
+          "nama_kabupaten_kota": "KABUPATEN INDRAMAYU",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 25558.0,
+          "batas": [
+            -6055.5,
+            20480.5
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 34020.0,
+          "batas": [
+            -9785.25,
+            27860.75
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "2 nilai nol",
+        "19 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "gizi_buruk_by_category",
+      "title": "Jumlah Balita per Kategori Gizi Buruk",
+      "group": "outcome",
+      "role": "outcome",
+      "value_type": "count",
+      "value_field": "jumlah_balita",
+      "category_fields": [
+        "kategori_gizi_buruk"
+      ],
+      "rows": 486,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "kategori_gizi_buruk",
+        "jumlah_balita",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "year_counts": {
+        "2019": 81,
+        "2020": 81,
+        "2021": 81,
+        "2022": 81,
+        "2023": 81,
+        "2024": 81
+      },
+      "year_gaps": [],
+      "categories_by_year": {
+        "2019": [
+          "kategori_gizi_buruk=BALITA GIZI KURANG",
+          "kategori_gizi_buruk=BALITA KURUS",
+          "kategori_gizi_buruk=BALITA PENDEK"
+        ],
+        "2020": [
+          "kategori_gizi_buruk=BALITA GIZI KURANG",
+          "kategori_gizi_buruk=BALITA KURUS",
+          "kategori_gizi_buruk=BALITA PENDEK"
+        ],
+        "2021": [
+          "kategori_gizi_buruk=BALITA GIZI KURANG",
+          "kategori_gizi_buruk=BALITA KURUS",
+          "kategori_gizi_buruk=BALITA PENDEK"
+        ],
+        "2022": [
+          "kategori_gizi_buruk=BALITA GIZI KURANG",
+          "kategori_gizi_buruk=BALITA KURUS",
+          "kategori_gizi_buruk=BALITA PENDEK"
+        ],
+        "2023": [
+          "kategori_gizi_buruk=BALITA GIZI KURANG",
+          "kategori_gizi_buruk=BALITA KURUS",
+          "kategori_gizi_buruk=BALITA PENDEK"
+        ],
+        "2024": [
+          "kategori_gizi_buruk=BALITA GIZI KURANG",
+          "kategori_gizi_buruk=BALITA KURUS",
+          "kategori_gizi_buruk=BALITA PENDEK"
+        ]
+      },
+      "categories": [
+        "kategori_gizi_buruk=BALITA GIZI KURANG",
+        "kategori_gizi_buruk=BALITA KURUS",
+        "kategori_gizi_buruk=BALITA PENDEK"
+      ],
+      "expected_grid": 486,
+      "coverage_pct": 100.0,
+      "numeric": 486,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 39.0,
+      "max": 86706.0,
+      "median": 3986.5,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 485,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {
+            "kategori_gizi_buruk": "BALITA GIZI KURANG"
+          },
+          "nilai": 20999.0
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {
+            "kategori_gizi_buruk": "BALITA PENDEK"
+          },
+          "nilai": 86706.0
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {
+            "kategori_gizi_buruk": "BALITA KURUS"
+          },
+          "nilai": 16179.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {
+            "kategori_gizi_buruk": "BALITA GIZI KURANG"
+          },
+          "nilai": 8016.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {
+            "kategori_gizi_buruk": "BALITA PENDEK"
+          },
+          "nilai": 11352.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 36,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {
+            "kategori_gizi_buruk": "BALITA GIZI KURANG"
+          },
+          "nilai": 20999.0,
+          "batas": [
+            -4031.25,
+            15198.75
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {
+            "kategori_gizi_buruk": "BALITA PENDEK"
+          },
+          "nilai": 86706.0,
+          "batas": [
+            -7369.0,
+            19839.0
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3212,
+          "nama_kabupaten_kota": "KABUPATEN INDRAMAYU",
+          "tahun": 2019,
+          "kategori": {
+            "kategori_gizi_buruk": "BALITA PENDEK"
+          },
+          "nilai": 20255.0,
+          "batas": [
+            -7369.0,
+            19839.0
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "36 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "underweight_bbu_count",
+      "title": "Jumlah Balita Kurang Gizi (BB/U) per Kabupaten/Kota",
+      "group": "outcome",
+      "role": "outcome",
+      "value_type": "count",
+      "value_field": "jumlah_balita",
+      "category_fields": [],
+      "rows": 189,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_balita",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 189,
+      "coverage_pct": 100.0,
+      "numeric": 189,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 5.845,
+      "max": 21322.0,
+      "median": 5022.0,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 185,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 20999.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 8016.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 8553.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 12706.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 7718.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 13,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 20999.0,
+          "batas": [
+            -4031.25,
+            15198.75
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 21322.0,
+          "batas": [
+            -5434.5,
+            16913.5
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 18913.0,
+          "batas": [
+            -4198.25,
+            14815.75
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "13 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "ibu_hamil_count",
+      "title": "Jumlah Ibu Hamil per Kabupaten/Kota",
+      "group": "maternal",
+      "role": "denominator",
+      "value_type": "count",
+      "value_field": "jumlah_ibu_hamil",
+      "category_fields": [],
+      "rows": 270,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_ibu_hamil",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2016": 27,
+        "2017": 27,
+        "2018": 27,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 270,
+      "coverage_pct": 100.0,
+      "numeric": 270,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 2951.0,
+      "max": 128743.0,
+      "median": 29601.5,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 270,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 126474.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 51056.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 46284.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 79912.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 62514.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 11,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 126474.0,
+          "batas": [
+            -23098.0,
+            92006.0
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 127203.0,
+          "batas": [
+            -20990.25,
+            87643.75
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 127781.0,
+          "batas": [
+            -24363.25,
+            92798.75
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "11 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "persalinan_fasyankes_pct",
+      "title": "Persentase Persalinan di Fasyankes per Kabupaten/Kota",
+      "group": "maternal",
+      "role": "service",
+      "value_type": "percent",
+      "value_field": "persentase_ibu_bersalin_di_fasyankes",
+      "category_fields": [],
+      "rows": 135,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "persentase_ibu_bersalin_di_fasyankes",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 135,
+      "coverage_pct": 100.0,
+      "numeric": 135,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 58.24,
+      "max": 142.7,
+      "median": 96.1,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 27,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3207,
+          "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 110.7
+        },
+        {
+          "kode_kabupaten_kota": 3208,
+          "nama_kabupaten_kota": "KABUPATEN KUNINGAN",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 108.3
+        },
+        {
+          "kode_kabupaten_kota": 3209,
+          "nama_kabupaten_kota": "KABUPATEN CIREBON",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 131.1
+        },
+        {
+          "kode_kabupaten_kota": 3210,
+          "nama_kabupaten_kota": "KABUPATEN MAJALENGKA",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 106.8
+        },
+        {
+          "kode_kabupaten_kota": 3211,
+          "nama_kabupaten_kota": "KABUPATEN SUMEDANG",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 104.4
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 6,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3209,
+          "nama_kabupaten_kota": "KABUPATEN CIREBON",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 131.1,
+          "batas": [
+            81.175,
+            119.375
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3213,
+          "nama_kabupaten_kota": "KABUPATEN SUBANG",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 142.7,
+          "batas": [
+            81.175,
+            119.375
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2022,
+          "kategori": {},
+          "nilai": 84.2,
+          "batas": [
+            84.375,
+            109.375
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "27 nilai > 100%",
+        "6 outlier IQR dalam grup tahun/kategori",
+        "satuan tidak konsisten dengan value_type: ['ORANG']"
+      ]
+    },
+    {
+      "key": "tablet_fe_by_type",
+      "title": "Jumlah Ibu Hamil Mendapat Tablet Zat Besi per Jenis Tablet",
+      "group": "maternal",
+      "role": "service",
+      "value_type": "count",
+      "value_field": "jumlah_bumil",
+      "category_fields": [
+        "jenis_tablet"
+      ],
+      "rows": 869,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jenis_tablet",
+        "jumlah_bumil",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "year_counts": {
+        "2005": 50,
+        "2006": 50,
+        "2007": 50,
+        "2008": 52,
+        "2009": 52,
+        "2010": 52,
+        "2011": 52,
+        "2012": 52,
+        "2013": 54,
+        "2014": 54,
+        "2015": 54,
+        "2016": 54,
+        "2017": 54,
+        "2018": 54,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {
+        "2005": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2006": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2007": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2008": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2009": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2010": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2011": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2012": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2013": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2014": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2015": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2016": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2017": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2018": [
+          "jenis_tablet=FE1",
+          "jenis_tablet=FE3"
+        ],
+        "2019": [
+          "jenis_tablet=FE3"
+        ],
+        "2020": [
+          "jenis_tablet=FE3"
+        ],
+        "2021": [
+          "jenis_tablet=FE3"
+        ],
+        "2022": [
+          "jenis_tablet=FE3"
+        ],
+        "2023": [
+          "jenis_tablet=FE3"
+        ]
+      },
+      "categories": [
+        "jenis_tablet=FE1",
+        "jenis_tablet=FE3"
+      ],
+      "expected_grid": 1026,
+      "coverage_pct": 84.7,
+      "numeric": 869,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 0.0,
+      "max": 126503.0,
+      "median": 32089.0,
+      "zeros": 1,
+      "zero_examples": [
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "nilai": 0.0
+        }
+      ],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 868,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "nilai": 96980.0
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "nilai": 81201.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "nilai": 53381.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "nilai": 45594.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "nilai": 32784.0
+        }
+      ],
+      "incomplete_groups": [
+        {
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "wilayah": 25
+        },
+        {
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "wilayah": 25
+        },
+        {
+          "tahun": 2006,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "wilayah": 25
+        },
+        {
+          "tahun": 2006,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "wilayah": 25
+        },
+        {
+          "tahun": 2007,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "wilayah": 25
+        },
+        {
+          "tahun": 2007,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "wilayah": 25
+        },
+        {
+          "tahun": 2008,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "wilayah": 26
+        },
+        {
+          "tahun": 2008,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "wilayah": 26
+        },
+        {
+          "tahun": 2009,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "wilayah": 26
+        },
+        {
+          "tahun": 2009,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "wilayah": 26
+        },
+        {
+          "tahun": 2010,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "wilayah": 26
+        },
+        {
+          "tahun": 2010,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "wilayah": 26
+        },
+        {
+          "tahun": 2011,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "wilayah": 26
+        },
+        {
+          "tahun": 2011,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "wilayah": 26
+        },
+        {
+          "tahun": 2012,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "wilayah": 26
+        },
+        {
+          "tahun": 2012,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "wilayah": 26
+        }
+      ],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 32,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "nilai": 96980.0,
+          "batas": [
+            -18204.0,
+            72956.0
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE1"
+          },
+          "nilai": 86879.0,
+          "batas": [
+            -18204.0,
+            72956.0
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2005,
+          "kategori": {
+            "jenis_tablet": "FE3"
+          },
+          "nilai": 81201.0,
+          "batas": [
+            -15525.5,
+            70286.5
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "1 nilai nol",
+        "32 outlier IQR dalam grup tahun/kategori",
+        "grid tidak penuh: 869/1026 baris",
+        "16 grup tahun/kategori dengan <27 wilayah"
+      ]
+    },
+    {
+      "key": "anc_visit_pct",
+      "title": "Persentase Pelayanan Kesehatan Ibu Hamil per Jenis Kunjungan",
+      "group": "maternal",
+      "role": "service",
+      "value_type": "percent",
+      "value_field": "persentase_kunjungan",
+      "category_fields": [
+        "jenis_kunjungan"
+      ],
+      "rows": 459,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jenis_kunjungan",
+        "persentase_kunjungan",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2019": 54,
+        "2020": 54,
+        "2021": 54,
+        "2022": 81,
+        "2023": 81,
+        "2024": 81,
+        "2025": 54
+      },
+      "year_gaps": [],
+      "categories_by_year": {
+        "2019": [
+          "jenis_kunjungan=K1",
+          "jenis_kunjungan=K4"
+        ],
+        "2020": [
+          "jenis_kunjungan=K1",
+          "jenis_kunjungan=K4"
+        ],
+        "2021": [
+          "jenis_kunjungan=K1",
+          "jenis_kunjungan=K4"
+        ],
+        "2022": [
+          "jenis_kunjungan=K1",
+          "jenis_kunjungan=K4",
+          "jenis_kunjungan=K6"
+        ],
+        "2023": [
+          "jenis_kunjungan=K1",
+          "jenis_kunjungan=K4",
+          "jenis_kunjungan=K6"
+        ],
+        "2024": [
+          "jenis_kunjungan=K1",
+          "jenis_kunjungan=K4",
+          "jenis_kunjungan=K6"
+        ],
+        "2025": [
+          "jenis_kunjungan=K1",
+          "jenis_kunjungan=K6"
+        ]
+      },
+      "categories": [
+        "jenis_kunjungan=K1",
+        "jenis_kunjungan=K4",
+        "jenis_kunjungan=K6"
+      ],
+      "expected_grid": 567,
+      "coverage_pct": 81.0,
+      "numeric": 459,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 59.8,
+      "max": 189.9,
+      "median": 96.7,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 139,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {
+            "jenis_kunjungan": "K1"
+          },
+          "nilai": 101.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {
+            "jenis_kunjungan": "K1"
+          },
+          "nilai": 107.2
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2019,
+          "kategori": {
+            "jenis_kunjungan": "K1"
+          },
+          "nilai": 107.8
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2019,
+          "kategori": {
+            "jenis_kunjungan": "K1"
+          },
+          "nilai": 106.9
+        },
+        {
+          "kode_kabupaten_kota": 3206,
+          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+          "tahun": 2019,
+          "kategori": {
+            "jenis_kunjungan": "K1"
+          },
+          "nilai": 105.3
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 26,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3209,
+          "nama_kabupaten_kota": "KABUPATEN CIREBON",
+          "tahun": 2019,
+          "kategori": {
+            "jenis_kunjungan": "K1"
+          },
+          "nilai": 132.6,
+          "batas": [
+            90.75,
+            117.55
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3212,
+          "nama_kabupaten_kota": "KABUPATEN INDRAMAYU",
+          "tahun": 2019,
+          "kategori": {
+            "jenis_kunjungan": "K1"
+          },
+          "nilai": 131.3,
+          "batas": [
+            90.75,
+            117.55
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3213,
+          "nama_kabupaten_kota": "KABUPATEN SUBANG",
+          "tahun": 2019,
+          "kategori": {
+            "jenis_kunjungan": "K1"
+          },
+          "nilai": 128.9,
+          "batas": [
+            90.75,
+            117.55
+          ]
+        }
+      ],
+      "satuan": [
+        "PERSEN"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "139 nilai > 100%",
+        "26 outlier IQR dalam grup tahun/kategori",
+        "grid tidak penuh: 459/567 baris"
+      ]
+    },
+    {
+      "key": "komplikasi_ibu_hamil_est",
+      "title": "Perkiraan Ibu Hamil dengan Komplikasi per Kabupaten/Kota",
+      "group": "maternal",
+      "role": "determinant",
+      "value_type": "count",
+      "value_field": "jumlah_perkiraan_bumil",
+      "category_fields": [],
+      "rows": 135,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_perkiraan_bumil",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "year_counts": {
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 135,
+      "coverage_pct": 100.0,
+      "numeric": 135,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 590.0,
+      "max": 25749.0,
+      "median": 5889.0,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 135,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 25659.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 9708.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 9055.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 15878.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 11191.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 6,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 25659.0,
+          "batas": [
+            -4493.5,
+            17658.5
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 25749.0,
+          "batas": [
+            -4469.25,
+            17428.75
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 24103.0,
+          "batas": [
+            -5005.25,
+            17664.75
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "6 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "asi_eksklusif_pct",
+      "title": "Persentase ASI Eksklusif Bayi 6 Bulan per Kabupaten/Kota",
+      "group": "infant",
+      "role": "determinant",
+      "value_type": "percent",
+      "value_field": "persentase_pemberian_asi",
+      "category_fields": [],
+      "rows": 216,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "persentase_pemberian_asi",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2018": 27,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 216,
+      "coverage_pct": 100.0,
+      "numeric": 216,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 0.0,
+      "max": 172.32,
+      "median": 72.7,
+      "zeros": 1,
+      "zero_examples": [
+        {
+          "kode_kabupaten_kota": 3208,
+          "nama_kabupaten_kota": "KABUPATEN KUNINGAN",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 0.0
+        }
+      ],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 4,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3206,
+          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 114.95
+        },
+        {
+          "kode_kabupaten_kota": 3274,
+          "nama_kabupaten_kota": "KOTA CIREBON",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 109.66
+        },
+        {
+          "kode_kabupaten_kota": 3210,
+          "nama_kabupaten_kota": "KABUPATEN MAJALENGKA",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 172.32
+        },
+        {
+          "kode_kabupaten_kota": 3213,
+          "nama_kabupaten_kota": "KABUPATEN SUBANG",
+          "tahun": 2023,
+          "kategori": {},
+          "nilai": 133.6
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 11,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3206,
+          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 114.95,
+          "batas": [
+            -14.555,
+            102.605
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3274,
+          "nama_kabupaten_kota": "KOTA CIREBON",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 109.66,
+          "batas": [
+            29.9575,
+            101.4175
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3207,
+          "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 98.82,
+          "batas": [
+            42.7325,
+            96.8725
+          ]
+        }
+      ],
+      "satuan": [
+        "PERSEN"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "1 nilai nol",
+        "4 nilai > 100%",
+        "11 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "bblr_pct",
+      "title": "Persentase BBLR per Kabupaten/Kota",
+      "group": "infant",
+      "role": "determinant",
+      "value_type": "percent",
+      "value_field": "persentase_bblr",
+      "category_fields": [],
+      "rows": 189,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "persentase_bblr",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 189,
+      "coverage_pct": 100.0,
+      "numeric": 189,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 0.0,
+      "max": 21.0,
+      "median": 3.1,
+      "zeros": 8,
+      "zero_examples": [
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2023,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3206,
+          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+          "tahun": 2023,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3207,
+          "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+          "tahun": 2023,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3213,
+          "nama_kabupaten_kota": "KABUPATEN SUBANG",
+          "tahun": 2023,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3217,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG BARAT",
+          "tahun": 2023,
+          "kategori": {},
+          "nilai": 0.0
+        }
+      ],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 0,
+      "over_100_examples": [],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 1,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3279,
+          "nama_kabupaten_kota": "KOTA BANJAR",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 21.0,
+          "batas": [
+            -1.225,
+            6.975
+          ]
+        }
+      ],
+      "satuan": [
+        "PERSEN"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "8 nilai nol",
+        "1 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "asi_eksklusif_count",
+      "title": "Jumlah Bayi di Bawah 6 Bulan Penerima ASI Eksklusif per Kabupaten/Kota",
+      "group": "infant",
+      "role": "determinant",
+      "value_type": "count",
+      "value_field": "jumlah_bayi",
+      "category_fields": [],
+      "rows": 189,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_bayi",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 189,
+      "coverage_pct": 100.0,
+      "numeric": 189,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 714.0,
+      "max": 257952.0,
+      "median": 9488.0,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 189,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 30630.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 23685.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 18635.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 30540.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 37803.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 8,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 59040.0,
+          "batas": [
+            -13142.25,
+            34171.75
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 35113.0,
+          "batas": [
+            -13142.25,
+            34171.75
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 40368.0,
+          "batas": [
+            -13142.25,
+            34171.75
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "8 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "bayi_lahir_count",
+      "title": "Jumlah Bayi Baru Lahir per Kabupaten/Kota",
+      "group": "infant",
+      "role": "denominator",
+      "value_type": "count",
+      "value_field": "jumlah_bayi",
+      "category_fields": [],
+      "rows": 135,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_bayi",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "year_counts": {
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 135,
+      "coverage_pct": 100.0,
+      "numeric": 135,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 2727.0,
+      "max": 139565.0,
+      "median": 26472.0,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 135,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 116630.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 41442.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 42702.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 73692.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 44877.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 6,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 116630.0,
+          "batas": [
+            -18588.5,
+            80399.5
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3216,
+          "nama_kabupaten_kota": "KABUPATEN BEKASI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 95546.0,
+          "batas": [
+            -18588.5,
+            80399.5
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 117040.0,
+          "batas": [
+            -22833.5,
+            85174.5
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "6 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "imd_pct",
+      "title": "Persentase Bayi Menerima Inisiasi Menyusui Dini per Kabupaten/Kota",
+      "group": "infant",
+      "role": "determinant",
+      "value_type": "percent",
+      "value_field": "persentase_imd",
+      "category_fields": [],
+      "rows": 189,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "persentase_imd",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 189,
+      "coverage_pct": 100.0,
+      "numeric": 189,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 15.02,
+      "max": 113.22,
+      "median": 87.27,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 1,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3207,
+          "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 113.22
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 10,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3206,
+          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 44.53,
+          "batas": [
+            62.135,
+            109.135
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3216,
+          "nama_kabupaten_kota": "KABUPATEN BEKASI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 54.18,
+          "batas": [
+            62.135,
+            109.135
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3207,
+          "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 113.22,
+          "batas": [
+            67.345,
+            103.625
+          ]
+        }
+      ],
+      "satuan": [
+        "PERSEN"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "1 nilai > 100%",
+        "10 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "diare_balita_count",
+      "title": "Jumlah Kasus Diare Balita yang Dilayani per Kabupaten/Kota",
+      "group": "environment",
+      "role": "determinant",
+      "value_type": "count",
+      "value_field": "jumlah_kasus",
+      "category_fields": [],
+      "rows": 189,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_kasus",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 189,
+      "coverage_pct": 100.0,
+      "numeric": 189,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 651.0,
+      "max": 48589.0,
+      "median": 6549.0,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 189,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 48589.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 35307.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 21257.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 25114.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 25711.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 14,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 48589.0,
+          "batas": [
+            -12448.75,
+            41189.25
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 27155.0,
+          "batas": [
+            -9699.0,
+            26561.0
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 34601.0,
+          "batas": [
+            -9699.0,
+            26561.0
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "14 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "sanitasi_layak_pct",
+      "title": "Persentase Keluarga dengan Akses Sanitasi Layak per Kabupaten/Kota",
+      "group": "environment",
+      "role": "determinant",
+      "value_type": "percent",
+      "value_field": "persentase_sanitasi_layak",
+      "category_fields": [],
+      "rows": 324,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "persentase_sanitasi_layak",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2014": 27,
+        "2015": 27,
+        "2016": 27,
+        "2017": 27,
+        "2018": 27,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 324,
+      "coverage_pct": 100.0,
+      "numeric": 324,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 0.0,
+      "max": 173.0,
+      "median": 80.955,
+      "zeros": 2,
+      "zero_examples": [
+        {
+          "kode_kabupaten_kota": 3278,
+          "nama_kabupaten_kota": "KOTA TASIKMALAYA",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 0.0
+        }
+      ],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 2,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3272,
+          "nama_kabupaten_kota": "KOTA SUKABUMI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 152.0
+        },
+        {
+          "kode_kabupaten_kota": 3276,
+          "nama_kabupaten_kota": "KOTA DEPOK",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 173.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 15,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 6.85,
+          "batas": [
+            9.7575,
+            110.6975
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3272,
+          "nama_kabupaten_kota": "KOTA SUKABUMI",
+          "tahun": 2014,
+          "kategori": {},
+          "nilai": 8.19,
+          "batas": [
+            9.7575,
+            110.6975
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3209,
+          "nama_kabupaten_kota": "KABUPATEN CIREBON",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 24.82,
+          "batas": [
+            25.9625,
+            116.6225
+          ]
+        }
+      ],
+      "satuan": [
+        "PERSEN"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "2 nilai nol",
+        "2 nilai > 100%",
+        "15 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "puskesmas_count",
+      "title": "Jumlah Puskesmas per Kabupaten/Kota",
+      "group": "capacity",
+      "role": "capacity",
+      "value_type": "count",
+      "value_field": "jumlah_puskesmas",
+      "category_fields": [],
+      "rows": 270,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_puskesmas",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2016": 27,
+        "2017": 27,
+        "2018": 27,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 270,
+      "coverage_pct": 100.0,
+      "numeric": 270,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 10.0,
+      "max": 101.0,
+      "median": 37.0,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 10,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 101.0
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 101.0
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 101.0
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 101.0
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 101.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 10,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 101.0,
+          "batas": [
+            -16.75,
+            89.25
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 101.0,
+          "batas": [
+            -16.75,
+            89.25
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 101.0,
+          "batas": [
+            -19.25,
+            94.75
+          ]
+        }
+      ],
+      "satuan": [
+        "UNIT"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "10 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "posyandu_aktif_count",
+      "title": "Jumlah Posyandu Aktif per Kabupaten/Kota",
+      "group": "capacity",
+      "role": "capacity",
+      "value_type": "count",
+      "value_field": "jumlah_posyandu_aktif",
+      "category_fields": [],
+      "rows": 189,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_posyandu_aktif",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 189,
+      "coverage_pct": 100.0,
+      "numeric": 189,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 0.0,
+      "max": 5022.0,
+      "median": 1346.0,
+      "zeros": 7,
+      "zero_examples": [
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3274,
+          "nama_kabupaten_kota": "KOTA CIREBON",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2025,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3210,
+          "nama_kabupaten_kota": "KABUPATEN MAJALENGKA",
+          "tahun": 2025,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3271,
+          "nama_kabupaten_kota": "KOTA BOGOR",
+          "tahun": 2025,
+          "kategori": {},
+          "nilai": 0.0
+        }
+      ],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 171,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 2529.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 4234.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 2562.0
+        },
+        {
+          "kode_kabupaten_kota": 3206,
+          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 2301.0
+        },
+        {
+          "kode_kabupaten_kota": 3207,
+          "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 1397.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 8,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 4234.0,
+          "batas": [
+            -1155.75,
+            2898.25
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 4976.0,
+          "batas": [
+            -1279.75,
+            4782.25
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 4238.0,
+          "batas": [
+            -978.5,
+            3421.5
+          ]
+        }
+      ],
+      "satuan": [
+        "UNIT"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "7 nilai nol",
+        "8 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "bidan_count",
+      "title": "Jumlah Tenaga Kebidanan per Kabupaten/Kota",
+      "group": "capacity",
+      "role": "capacity",
+      "value_type": "count",
+      "value_field": "jumlah_bidan",
+      "category_fields": [],
+      "rows": 270,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_bidan",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2016": 27,
+        "2017": 27,
+        "2018": 27,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 270,
+      "coverage_pct": 100.0,
+      "numeric": 270,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 57.0,
+      "max": 3061.0,
+      "median": 834.0,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 266,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 938.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 984.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 850.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 581.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 607.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 4,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 1696.0,
+          "batas": [
+            -282.0,
+            1378.0
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3209,
+          "nama_kabupaten_kota": "KABUPATEN CIREBON",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 1493.0,
+          "batas": [
+            -282.0,
+            1378.0
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3215,
+          "nama_kabupaten_kota": "KABUPATEN KARAWANG",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 1385.0,
+          "batas": [
+            -282.0,
+            1378.0
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "4 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "nakes_gizi_count",
+      "title": "Jumlah Tenaga Kesehatan Gizi per Kabupaten/Kota",
+      "group": "capacity",
+      "role": "capacity",
+      "value_type": "count",
+      "value_field": "jumlah_nakes_gizi",
+      "category_fields": [],
+      "rows": 270,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_nakes_gizi",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2016": 27,
+        "2017": 27,
+        "2018": 27,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 270,
+      "coverage_pct": 100.0,
+      "numeric": 270,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 0.0,
+      "max": 333.0,
+      "median": 67.0,
+      "zeros": 4,
+      "zero_examples": [
+        {
+          "kode_kabupaten_kota": 3218,
+          "nama_kabupaten_kota": "KABUPATEN PANGANDARAN",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3273,
+          "nama_kabupaten_kota": "KOTA BANDUNG",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3278,
+          "nama_kabupaten_kota": "KOTA TASIKMALAYA",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 0.0
+        },
+        {
+          "kode_kabupaten_kota": 3206,
+          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+          "tahun": 2021,
+          "kategori": {},
+          "nilai": 0.0
+        }
+      ],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 66,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 114.0
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 150.0
+        },
+        {
+          "kode_kabupaten_kota": 3275,
+          "nama_kabupaten_kota": "KOTA BEKASI",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 110.0
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 140.0
+        },
+        {
+          "kode_kabupaten_kota": 3209,
+          "nama_kabupaten_kota": "KABUPATEN CIREBON",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 180.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 13,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 150.0,
+          "batas": [
+            -16.75,
+            109.25
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3275,
+          "nama_kabupaten_kota": "KOTA BEKASI",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 110.0,
+          "batas": [
+            -16.75,
+            109.25
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 140.0,
+          "batas": [
+            -36.0,
+            116.0
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "4 nilai nol",
+        "13 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "posyandu_count",
+      "title": "Jumlah Posyandu per Kabupaten/Kota",
+      "group": "capacity",
+      "role": "capacity",
+      "value_type": "count",
+      "value_field": "jumlah_posyandu",
+      "category_fields": [],
+      "rows": 270,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_posyandu",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2016": 27,
+        "2017": 27,
+        "2018": 27,
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 270,
+      "coverage_pct": 100.0,
+      "numeric": 270,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 3.0,
+      "max": 5175.0,
+      "median": 1674.0,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 269,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 4866.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 3365.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 2857.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 4289.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 4000.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 10,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2016,
+          "kategori": {},
+          "nilai": 4866.0,
+          "batas": [
+            -1240.0,
+            4724.0
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2017,
+          "kategori": {},
+          "nilai": 4898.0,
+          "batas": [
+            -1218.25,
+            4679.75
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2018,
+          "kategori": {},
+          "nilai": 4927.0,
+          "batas": [
+            -1151.5,
+            4656.5
+          ]
+        }
+      ],
+      "satuan": [
+        "UNIT"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "10 outlier IQR dalam grup tahun/kategori"
+      ]
+    },
+    {
+      "key": "balita_ditimbang_count",
+      "title": "Jumlah Balita Ditimbang per Kabupaten/Kota",
+      "group": "outcome",
+      "role": "denominator",
+      "value_type": "count",
+      "value_field": "jumlah_balita",
+      "category_fields": [],
+      "rows": 189,
+      "columns": [
+        "id",
+        "kode_provinsi",
+        "nama_provinsi",
+        "kode_kabupaten_kota",
+        "nama_kabupaten_kota",
+        "jumlah_balita",
+        "satuan",
+        "tahun"
+      ],
+      "regions": 27,
+      "region_codes": [
+        "3201",
+        "3202",
+        "3203",
+        "3204",
+        "3205",
+        "3206",
+        "3207",
+        "3208",
+        "3209",
+        "3210",
+        "3211",
+        "3212",
+        "3213",
+        "3214",
+        "3215",
+        "3216",
+        "3217",
+        "3218",
+        "3271",
+        "3272",
+        "3273",
+        "3274",
+        "3275",
+        "3276",
+        "3277",
+        "3278",
+        "3279"
+      ],
+      "missing_regions": [],
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "year_counts": {
+        "2019": 27,
+        "2020": 27,
+        "2021": 27,
+        "2022": 27,
+        "2023": 27,
+        "2024": 27,
+        "2025": 27
+      },
+      "year_gaps": [],
+      "categories_by_year": {},
+      "categories": [],
+      "expected_grid": 189,
+      "coverage_pct": 100.0,
+      "numeric": 189,
+      "missing": 0,
+      "non_numeric": {},
+      "min": 62.0,
+      "max": 442162.0,
+      "median": 81670.0,
+      "zeros": 0,
+      "zero_examples": [],
+      "negatives": 0,
+      "negative_examples": [],
+      "over_100": 188,
+      "over_100_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 442162.0
+        },
+        {
+          "kode_kabupaten_kota": 3202,
+          "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 184865.0
+        },
+        {
+          "kode_kabupaten_kota": 3203,
+          "nama_kabupaten_kota": "KABUPATEN CIANJUR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 179399.0
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 240699.0
+        },
+        {
+          "kode_kabupaten_kota": 3205,
+          "nama_kabupaten_kota": "KABUPATEN GARUT",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 194656.0
+        }
+      ],
+      "incomplete_groups": [],
+      "duplicates": 0,
+      "duplicate_examples": [],
+      "outliers": 8,
+      "outlier_examples": [
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2019,
+          "kategori": {},
+          "nilai": 442162.0,
+          "batas": [
+            -71677.75,
+            305928.25
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3201,
+          "nama_kabupaten_kota": "KABUPATEN BOGOR",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 344637.0,
+          "batas": [
+            -73025.0,
+            238339.0
+          ]
+        },
+        {
+          "kode_kabupaten_kota": 3204,
+          "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+          "tahun": 2020,
+          "kategori": {},
+          "nilai": 240699.0,
+          "batas": [
+            -73025.0,
+            238339.0
+          ]
+        }
+      ],
+      "satuan": [
+        "ORANG"
+      ],
+      "region_name_mismatches": {},
+      "hash_matches": true,
+      "issues": [
+        "8 outlier IQR dalam grup tahun/kategori"
+      ]
+    }
+  ]
+}
