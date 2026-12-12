@@ -2,6 +2,8 @@
 
 OVER_100_TARGET_ESTIMATE = "over_100_target_estimate"
 OVER_100_INVALID = "over_100_invalid"
+BAD_DENOMINATOR = "bad_denominator"
+DENOMINATOR_VOLATILITY = "denominator_volatility"
 
 
 def classify_over_100(value: float | None, *, max_estimate_pct: float) -> str | None:
@@ -17,4 +19,37 @@ def classify_over_100(value: float | None, *, max_estimate_pct: float) -> str | 
         return OVER_100_INVALID
     if value > 100:
         return OVER_100_TARGET_ESTIMATE
+    return None
+
+
+def classify_denominator(
+    value: float | None,
+    region_median: float | None,
+    *,
+    min_ratio: float,
+    min_absolute: float | None = None,
+) -> str | None:
+    """Flag a denominator that is missing, non-positive, or implausibly small."""
+    if value is None or value <= 0:
+        return BAD_DENOMINATOR
+    if min_absolute is not None and value < min_absolute:
+        return BAD_DENOMINATOR
+    if region_median and region_median > 0 and value < min_ratio * region_median:
+        return BAD_DENOMINATOR
+    return None
+
+
+def classify_denominator_change(
+    previous: float | None,
+    current: float | None,
+    *,
+    min_ratio: float,
+    max_ratio: float,
+) -> str | None:
+    """Flag extreme year-over-year denominator swings for review."""
+    if previous is None or current is None or previous <= 0 or current <= 0:
+        return None
+    ratio = current / previous
+    if ratio < min_ratio or ratio > max_ratio:
+        return DENOMINATOR_VOLATILITY
     return None

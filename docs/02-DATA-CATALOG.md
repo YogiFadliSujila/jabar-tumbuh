@@ -59,8 +59,20 @@ Hanya **2 dari 22** API yang diperiksa: `stunting_pct` dan `anc_visit_pct`. Sisa
 
 > **Peringatan penyebut:** `balita_ditimbang_count` adalah partisipasi penimbangan, **bukan** populasi balita. Selalu beri catatan. Bila ada sumber populasi resmi lain, usulkan lewat `DECISIONS.md` (jangan ditambahkan diam-diam).
 
-### Uji konsistensi stunting (2026-12-12)
-Rumus: `stunting_count / balita_ditimbang_count × 100` vs `stunting_pct` pada wilayah+tahun yang sama. Skrip: `scripts/check_stunting_consistency.py`; laporan: `notebooks/consistency_stunting.md`.
+### Aturan flag penyebut (2026-12-12)
+Berlaku untuk `balita_ditimbang_count`, `ibu_hamil_count`, `bayi_lahir_count` (ADR-010):
+- `bad_denominator`: nilai hilang/non-positif, <1% median wilayah, atau <1.000 untuk balita ditimbang. Baris dipertahankan, tidak dihapus.
+- `denominator_volatility`: perubahan tahun-ke-tahun <0,25× atau >4× (turun >75% / naik >300%). Ini sinyal review, bukan vonis error.
+- Kedua flag dipropagasikan ke **semua indikator turunan** yang memakai penyebut tersebut: stunting hitung-ulang, gizi buruk/underweight/diare per penyebut, cakupan Fe, komplikasi per ibu hamil, BBLR absolut, rasio kapasitas. Baris turunan ber-flag tidak masuk analitik default.
+
+Hasil audit (`scripts/audit_denominators.py`, `notebooks/denominator_audit.md`):
+| Dataset | bad_denominator | denominator_volatility | Temuan |
+|---|---:|---:|---|
+| balita_ditimbang_count | 2 | 4 | Kuningan 62 & Cirebon 142 (2021); recovery 2022 ikut ter-flag |
+| ibu_hamil_count | 0 | 0 | tidak ada anomali dengan aturan ini |
+| bayi_lahir_count | 0 | 3 | Tasikmalaya 2021→2022 (29.183→6.270→26.472); Indramayu 2020→2021 (28.749→6.769) |
+
+### Uji konsistensi stunting (2026-12-12)Rumus: `stunting_count / balita_ditimbang_count × 100` vs `stunting_pct` pada wilayah+tahun yang sama. Skrip: `scripts/check_stunting_consistency.py`; laporan: `notebooks/consistency_stunting.md`.
 
 - 162 pasangan tersedia untuk irisan **2019–2024**; 2 pasangan dikecualikan karena penyebut tidak masuk akal: **Kuningan 2021 = 62** dan **Cirebon 2021 = 142** balita ditimbang (nilai lain minimal 6.615). Nilai ini wajib ber-flag kualitas.
 - n=160: median resmi **6,42%**, median hitung-ulang **7,05%**, selisih median **−0,44 pp**, MAE **1,15 pp**, maks |selisih| **10,58 pp**; Pearson **r=0,941**; 137/160 (85,6%) dalam ±2 pp.

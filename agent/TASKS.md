@@ -22,7 +22,7 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 ### Tindak lanjut STOP & REVIEW 1 (disetujui 2026-12-12)
 - [x] T1.9 Klien Galura pluggable; `curl_cffi` hanya dev; Render tidak fetch
 - [x] T1.10 Pisahkan `over_100_target_estimate` vs `over_100_invalid` + sebaran per dataset
-- [ ] T1.11 Audit & aturan `bad_denominator` (balita ditimbang, ibu hamil, bayi lahir) + propagasi
+- [x] T1.11 Audit & aturan `bad_denominator` (balita ditimbang, ibu hamil, bayi lahir) + propagasi
 - [ ] T1.12 Lengkapi konsistensi stunting: MAE, P90, max |selisih|, daftar wilayah-tahun menyimpang
 - [ ] T1.13 Matriks ketersediaan indikator × tahun; perbarui status C15/C16
 - [ ] T1.14 Tahan fitur unduh CSV sampai ketentuan penggunaan diperiksa manusia

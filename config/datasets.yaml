@@ -79,7 +79,7 @@ datasets:
     schema_verified: true
     value_field: jumlah_ibu_hamil
     years: [2016, 2025]
-    notes: "VERIFIED 2026-12-12. value_field=jumlah_ibu_hamil; 270 baris = 27 x 10 tahun. Denominator untuk indikator ibu hamil."
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_ibu_hamil; 270 baris = 27 x 10 tahun. Denominator untuk indikator ibu hamil. Audit denominator 2026-12-12: tidak ada flag."
   - seq: 6
     key: persalinan_fasyankes_pct
     title: "Persentase Persalinan di Fasyankes per Kabupaten/Kota"
@@ -201,7 +201,7 @@ datasets:
     schema_verified: true
     value_field: jumlah_bayi
     years: [2019, 2023]
-    notes: "VERIFIED 2026-12-12. value_field=jumlah_bayi; 135 baris = 27 x 5 tahun. Denominator BBLR/IMD."
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_bayi; 135 baris = 27 x 5 tahun. Denominator BBLR/IMD. Audit 2026-12-12: 3 flag denominator_volatility (Tasikmalaya 2021-2023, Indramayu 2020-2021); lihat notebooks/denominator_audit.md."
   - seq: 14
     key: imd_pct
     title: "Persentase Bayi Menerima Inisiasi Menyusui Dini per Kabupaten/Kota"
@@ -336,4 +336,4 @@ datasets:
     schema_verified: true
     value_field: jumlah_balita
     years: [2019, 2025]
-    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita; 189 baris = 27 x 7 tahun. Proxy partisipasi penimbangan, BUKAN populasi balita. Dua nilai 2021 tidak masuk akal (Kuningan=62, Cirebon=142) -> flag kualitas; lihat uji konsistensi di docs/02."
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita; 189 baris = 27 x 7 tahun. Proxy partisipasi penimbangan, BUKAN populasi balita. Dua nilai 2021 tidak masuk akal (Kuningan=62, Cirebon=142) -> bad_denominator + denominator_volatility; lihat notebooks/denominator_audit.md."

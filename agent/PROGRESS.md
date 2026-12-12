@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Persiapan (tindak lanjut 8 syarat review)**
-- Tugas berikutnya: **T1.11**
+- Tugas berikutnya: **T1.12**
 - Blocker: **T2.1 menunggu proyek Supabase + `DATABASE_URL` dari manusia**
-- Terakhir diverifikasi: 2026-12-12 (T1.10)
+- Terakhir diverifikasi: 2026-12-12 (T1.11)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.11] audit & aturan `bad_denominator` — 2026-12-12
+Selesai: helper `classify_denominator`/`classify_denominator_change` + tes batas; audit tiga penyebut; tabel propagasi ke indikator turunan; artefak Markdown/JSON.
+File diubah: `backend/app/ingestion/quality.py`, `backend/tests/test_quality.py`, `scripts/audit_denominators.py`, `notebooks/denominator_audit.md`, `notebooks/denominator_audit.json`, `docs/02-DATA-CATALOG.md`, `config/datasets.yaml`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make test` → **15 passed**; audit → `balita_ditimbang` 2 `bad_denominator` + 4 `denominator_volatility`; `ibu_hamil` 0/0; `bayi_lahir` 0 `bad_denominator` + 3 volatility (Tasikmalaya 2021-2023, Indramayu 2020-2021).
+Asumsi/keputusan: <1% median wilayah + <1.000 khusus balita; YoY <0,25x/>4x; nilai tidak dihapus. Propagasi daftar turunan didokumentasikan; implementasi flag turunan di T2.4.
+Risiko/catatan: flag volatility pada tahun pemulihan (2022/2023) ikut muncul — sengaja, untuk review; jangan otomatis membuang dua tahun tersebut.
+Berikutnya: T1.12 — lengkapi laporan konsistensi stunting.
+
 ### [T1.10] taksonomi nilai >100% — 2026-12-12
 Selesai: helper `classify_over_100` + tes batas; profil kini memisahkan `over_100_target_estimate` (100–200%) dan `over_100_invalid` (>200%), dengan bucket 100–110/110–125/125–150/150–200/>200 per dataset.
 File diubah: `backend/app/ingestion/quality.py`, `backend/tests/test_quality.py`, `scripts/profile_datasets.py`, `notebooks/profile_datasets.md`, `notebooks/profile_datasets.json`, `docs/02-DATA-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
