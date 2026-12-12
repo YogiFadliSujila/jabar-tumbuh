@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **0 — Bootstrap**
-- Tugas berikutnya: **T0.2**
+- Tugas berikutnya: **T0.3**
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T0.1)
+- Terakhir diverifikasi: 2026-12-12 (T0.2)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T0.2] venv backend & lock dependensi — 2026-12-12
+Selesai: venv `backend/.venv` (Python 3.12.1) dibuat; dependensi dari `requirements.in` dipasang dan dikunci ke `backend/requirements.txt` via pip-tools 7.7.0.
+File diubah: `backend/requirements.txt` (baru), `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `pip-compile` sukses; `pip install -r requirements.txt` sukses; `pip check` → "No broken requirements found"; import smoke test → fastapi 0.168.0, pydantic 2.14.4, sqlalchemy 2.1.10.
+Asumsi/keputusan: versi diambil dari resolusi indeks saat instalasi (bukan ditebak) lalu dikunci; `.venv` tetap di-ignore.
+Risiko/catatan: Makefile masih memakai aktivasi venv POSIX; di Windows target `make` belum bisa jalan (ditangani T0.4). Resolusi memilih pandas 3.x dan SQLAlchemy 2.1.x — perlu dijaga saat upgrade.
+Berikutnya: T0.3 — `app/main.py` minimal + `/health` + tes.
+
 ### [T0.1] bootstrap repo & commit awal template — 2026-12-12
 Selesai: repo Git pada branch `main` diinisialisasi; seluruh template di-commit; `.env` dan snapshot `data/raw/*` dipastikan ter-ignore.
 File diubah: `agent/TASKS.md` (centang T0.1), `agent/PROGRESS.md` (status + laporan).
