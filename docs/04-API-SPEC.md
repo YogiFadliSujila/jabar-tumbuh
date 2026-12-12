@@ -24,7 +24,7 @@ Error seragam: `{"error": {"code": "invalid_param", "message": "...", "details":
 ## Endpoint
 **Operasional**
 - `GET /health` → `{status:"ok"}` (ringan, tanpa DB).
-- `POST /api/v1/admin/sync?dataset=<key|all>` → **hanya development**; header `X-Admin-Token`; nonaktif di produksi (`SYNC_ENABLED=false`). Menjalankan sinkronisasi; membalas `sync_run` id. Produksi: sync dijalankan di lokal/CI (ADR-008).
+- `POST /api/v1/admin/sync?dataset=<key|all>` → **hanya development**; header `X-Admin-Token`. Di produksi/`SYNC_ENABLED=false` → 403; bila diaktifkan → 501 dengan instruksi menjalankan CLI. API **tidak pernah** fetch Galura (ADR-008).
 
 **Metadata**
 - `GET /api/v1/meta/datasets` → 22 indikator (key, judul, kelompok, peran, unit, arah, ketersediaan tahun).
@@ -40,13 +40,16 @@ Error seragam: `{"error": {"code": "invalid_param", "message": "...", "details":
 
 **Analitik** (dibuat sesuai chart *approved*; contoh)
 - `GET /api/v1/analytics/inequality?indicator=` → per tahun: rentang, CV, Gini, rasio P90/P10.
-- `GET /api/v1/analytics/convergence?indicator=&from=&to=` → level awal vs perubahan per wilayah + kemiringan & CI.
-- `GET /api/v1/analytics/correlation?x=&y=&year=|pooled` → rho Spearman, CI bootstrap, n, titik per wilayah.
+- `GET /api/v1/analytics/convergence?indicator=&from=&to=` → level awal vs perubahan per wilayah + kemiringan & CI. *(belum diimplementasikan; chart C05 rejected)*
+- `GET /api/v1/analytics/correlation?x=&y=&year=|pooled` → rho Spearman, CI bootstrap, n, titik per wilayah. *(belum diimplementasikan; chart C13 rejected)*
 - `GET /api/v1/analytics/burden-vs-rate?year=` → persen & jumlah stunting per wilayah (bubble).
-- `GET /api/v1/analytics/typology` → klaster wilayah + profil terstandardisasi.
+- `GET /api/v1/analytics/typology` → klaster wilayah + profil terstandardisasi. *(belum; C09 rejected)*
 - `GET /api/v1/analytics/service-cascade?year=` → K1/K4/K6 + selisih.
-- `GET /api/v1/analytics/capacity-ratio?year=` → rasio kapasitas per beban.
+- `GET /api/v1/analytics/fe-coverage?year=` → cakupan FE1/FE3 per wilayah (C16).
+- `GET /api/v1/analytics/yearly-change?from=&to=` → perubahan stunting per wilayah (C03).
+- `GET /api/v1/analytics/capacity-ratio?year=` → rasio kapasitas per beban. *(belum; C19 rejected)*
 - `GET /api/v1/analytics/consistency/stunting` → resmi vs hitung-ulang + selisih.
+- `GET /api/v1/data-quality` → ringkasan flag per dataset (bukan di bawah `/analytics`).
 
 **Insight & kualitas**
 - `GET /api/v1/insights?status=validated` · `GET /api/v1/insights/{id}`
@@ -60,3 +63,11 @@ Error seragam: `{"error": {"code": "invalid_param", "message": "...", "details":
 - Jangan pernah mengembalikan kredensial/DSN dalam error. Log struktural (JSON) dengan id permintaan.
 - Waktu respons target: P95 < 500 ms untuk cache hit di produksi (di luar cold start).
 - Tes kontrak: tiap endpoint punya tes status, bentuk respons, dan kasus parameter salah.
+
+## Catatan implementasi Fase 4 (2026-12-12)
+- Semua endpoint baca memakai amplop `data`+`meta`; `meta.data_version` = id sync sukses terakhir, `meta.cache.hit` diisi.
+- Cache memori default (`CACHE_BACKEND=memory`), Redis opsional; kunci `v1:{path}?{query terurut}:{data_version}`, TTL `CACHE_TTL_SECONDS`; respons menyertakan `ETag`, `X-Cache`, `Cache-Control`.
+- Rate limit default 120/menit per IP (slowapi); CORS hanya origin di `CORS_ALLOW_ORIGINS`.
+- Error seragam `{"error":{code,message,details}}` (404/422/429/500).
+- Endpoint analitik hanya untuk chart approved; endpoint untuk chart rejected (convergence, correlation, typology, capacity) tidak dibuat. `mart.v_capacity_ratios` tetap tersedia untuk eksplorasi SQL.
+- OpenAPI: `make openapi` → `backend/openapi.json`; tes kontrak memakai database tersinkron (`DATABASE_URL`/`TEST_DATABASE_URL`), skip di CI tanpa DB.

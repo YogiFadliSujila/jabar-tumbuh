@@ -1,0 +1,389 @@
+"""Read-only database queries for the API."""
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+import numpy as np
+from sqlalchemy import text
+
+from app.db.database import get_engine
+
+SEVERE_FLAGS = (
+    "suspect_zero",
+    "negative",
+    "bad_denominator",
+    "denominator_volatility",
+    "over_100_invalid",
+)
+FLAG_SQL = (
+    "array['suspect_zero','negative','bad_denominator','denominator_volatility','over_100_invalid']"
+)
+
+
+def _rows(query: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    with get_engine().connect() as connection:
+        result = connection.execute(text(query), params or {})
+        return [dict(row) for row in result.mappings()]
+
+
+def data_version() -> int:
+    rows = _rows(
+        "select coalesce(max(id), 0) as version from meta.sync_run where status = 'success'"
+    )
+    return int(rows[0]["version"])
+
+
+def list_datasets() -> list[dict[str, Any]]:
+    return _rows(
+        """
+        select d.key, d.seq, d.slug, d.title, d.grp as "group", d.role, d.value_type,
+               d.direction, d.unit, d.api_url, d.page_url, d.value_field,
+               d.category_field, d.schema_verified, d.notes,
+               a.year_min, a.year_max, a.rows
+        from meta.dataset d
+        left join (
+          select dataset_key, min(year) year_min, max(year) year_max, count(*) rows
+          from core.observation group by dataset_key
+        ) a on a.dataset_key = d.key
+        order by d.seq
+        """
+    )
+
+
+def get_indicator(key: str) -> dict[str, Any] | None:
+    rows = _rows("select * from meta.dataset where key = :key", {"key": key})
+    return rows[0] if rows else None
+
+
+def list_regions() -> list[dict[str, Any]]:
+    return _rows(
+        "select kode_kabupaten_kota as code, kode_provinsi as province_code, "
+        "nama as name, tipe as type from core.region order by kode_kabupaten_kota"
+    )
+
+
+def list_years(indicator: str) -> list[int]:
+    rows = _rows(
+        "select distinct year from core.observation where dataset_key = :key order by year",
+        {"key": indicator},
+    )
+    return [int(row["year"]) for row in rows]
+
+
+def last_sync() -> dict[str, Any] | None:
+    rows = _rows(
+        """
+        select id, dataset_key, started_at, finished_at, status, pages_fetched,
+               rows_fetched, rows_upserted, source_hash, error
+        from meta.sync_run
+        order by started_at desc, id desc limit 1
+        """
+    )
+    return rows[0] if rows else None
+
+
+def observations(
+    indicator: str,
+    *,
+    year: int | None = None,
+    region: int | None = None,
+    category: str | None = None,
+    include_flagged: bool = False,
+    page: int = 1,
+    per_page: int = 100,
+) -> dict[str, Any]:
+    conditions = ["dataset_key = :indicator"]
+    params: dict[str, Any] = {"indicator": indicator}
+    if year is not None:
+        conditions.append("year = :year")
+        params["year"] = year
+    if region is not None:
+        conditions.append("region_code = :region")
+        params["region"] = region
+    if category is not None:
+        conditions.append("category = :category")
+        params["category"] = category
+    if not include_flagged:
+        conditions.append(f"not (flags && {FLAG_SQL})")
+    where = " and ".join(conditions)
+    total_rows = _rows(f"select count(*) as n from core.observation where {where}", params)
+    total = int(total_rows[0]["n"])
+    params.update({"limit": per_page, "offset": (page - 1) * per_page})
+    rows = _rows(
+        f"""
+        select id, region_code, year, category, value::float8 as value, unit, flags,
+               source_row_id
+        from core.observation
+        where {where}
+        order by region_code, year, category
+        limit :limit offset :offset
+        """,
+        params,
+    )
+    return {"rows": rows, "total": total, "page": page, "per_page": per_page}
+
+
+def summary(indicator: str, *, year: int | None = None) -> dict[str, Any]:
+    conditions = ["dataset_key = :indicator"]
+    params: dict[str, Any] = {"indicator": indicator}
+    if year is not None:
+        conditions.append("year = :year")
+        params["year"] = year
+    rows = _rows(
+        "select year, value::float8 value, flags from core.observation "
+        "where " + " and ".join(conditions),
+        params,
+    )
+    values = [row["value"] for row in rows if row["value"] is not None]
+    flags: dict[str, int] = {}
+    for row in rows:
+        for flag in row["flags"] or []:
+            flags[flag] = flags.get(flag, 0) + 1
+    if not values:
+        return {"n": 0, "flags": flags}
+    weighted = None
+    if indicator == "stunting_pct" and year is not None:
+        weighted_rows = _rows(
+            "select sum(reported_pct * weighed) / nullif(sum(weighed),0) as weighted "
+            "from mart.v_stunting_recompute where year = :year "
+            "and not (flags && " + FLAG_SQL + ")",
+            {"year": year},
+        )
+        weighted = weighted_rows[0]["weighted"]
+    return {
+        "n": len(values),
+        "min": round(float(min(values)), 4),
+        "median": round(float(np.median(values)), 4),
+        "max": round(float(max(values)), 4),
+        "mean": round(float(np.mean(values)), 4),
+        "weighted_mean": round(float(weighted), 4) if weighted is not None else None,
+        "flags": flags,
+    }
+
+
+def trend(indicator: str, *, region: int | None = None) -> list[dict[str, Any]]:
+    conditions = ["dataset_key = :indicator"]
+    params: dict[str, Any] = {"indicator": indicator}
+    if region is not None:
+        conditions.append("region_code = :region")
+        params["region"] = region
+    rows = _rows(
+        "select year, value::float8 value from core.observation where "
+        + " and ".join(conditions)
+        + " order by year",
+        params,
+    )
+    by_year: dict[int, list[float]] = {}
+    for row in rows:
+        by_year.setdefault(int(row["year"]), []).append(row["value"])
+    result = []
+    for year, values in sorted(by_year.items()):
+        result.append(
+            {
+                "year": year,
+                "n": len(values),
+                "median": round(float(np.median(values)), 4),
+                "q1": round(float(np.percentile(values, 25)), 4),
+                "q3": round(float(np.percentile(values, 75)), 4),
+            }
+        )
+    return result
+
+
+def weighted_stunting_trend(*, region: int | None = None) -> list[dict[str, Any]]:
+    conditions = ["not (flags && " + FLAG_SQL + ")"]
+    params: dict[str, Any] = {}
+    if region is not None:
+        conditions.append("region_code = :region")
+        params["region"] = region
+    return _rows(
+        "select year, count(*) as n, "
+        "sum(reported_pct * weighed) / nullif(sum(weighed), 0) as weighted_mean "
+        "from mart.v_stunting_recompute where "
+        + " and ".join(conditions)
+        + " group by year order by year",
+        params,
+    )
+
+
+def map_values(indicator: str, year: int) -> list[dict[str, Any]]:
+    return _rows(
+        """
+        select o.region_code, r.nama as region_name, o.value::float8 as value,
+               o.flags
+        from core.observation o
+        join core.region r on r.kode_kabupaten_kota = o.region_code
+        where o.dataset_key = :indicator and o.year = :year and o.category = ''
+        order by o.value desc nulls last
+        """,
+        {"indicator": indicator, "year": year},
+    )
+
+
+def _gini(values: list[float]) -> float:
+    ordered = sorted(value for value in values if value >= 0)
+    if not ordered or sum(ordered) == 0:
+        return math.nan
+    n = len(ordered)
+    cumulative = sum((index + 1) * value for index, value in enumerate(ordered))
+    return (2 * cumulative) / (n * sum(ordered)) - (n + 1) / n
+
+
+def inequality(indicator: str) -> list[dict[str, Any]]:
+    rows = _rows(
+        "select year, value::float8 value from core.observation "
+        "where dataset_key = :indicator and not (flags && " + FLAG_SQL + ")",
+        {"indicator": indicator},
+    )
+    by_year: dict[int, list[float]] = {}
+    for row in rows:
+        by_year.setdefault(int(row["year"]), []).append(row["value"])
+    result = []
+    for year, values in sorted(by_year.items()):
+        p10, p90 = np.percentile(values, [10, 90])
+        result.append(
+            {
+                "year": year,
+                "n": len(values),
+                "median": round(float(np.median(values)), 4),
+                "range": round(float(max(values) - min(values)), 4),
+                "cv": round(float(np.std(values, ddof=1) / np.mean(values)), 4),
+                "gini": round(_gini(values), 4),
+                "p90_p10": round(float(p90 / p10), 4) if p10 else None,
+            }
+        )
+    return result
+
+
+def burden_vs_rate(year: int) -> list[dict[str, Any]]:
+    return _rows(
+        """
+        select p.region_code, r.nama as region_name, p.value::float8 as pct,
+               c.value::float8 as stunting_count
+        from core.observation p
+        join core.observation c
+          on c.dataset_key = 'stunting_count' and c.region_code = p.region_code
+         and c.year = p.year and c.category = ''
+        join core.region r on r.kode_kabupaten_kota = p.region_code
+        where p.dataset_key = 'stunting_pct' and p.year = :year and p.category = ''
+        order by p.value desc
+        """,
+        {"year": year},
+    )
+
+
+def consistency_stunting() -> dict[str, Any]:
+    rows = _rows(
+        "select region_code, region_name, year, reported_pct::float8 reported_pct, "
+        "computed_pct::float8 computed_pct, diff_pp::float8 diff_pp, flags "
+        "from mart.v_stunting_recompute order by year, region_code"
+    )
+    deviations = [row for row in rows if abs(row["diff_pp"] or 0) > 2]
+    values = [row["diff_pp"] for row in rows if row["diff_pp"] is not None]
+    return {
+        "n": len(rows),
+        "mean_diff_pp": round(float(np.mean(values)), 4) if values else None,
+        "mae_pp": round(float(np.mean(np.abs(values))), 4) if values else None,
+        "p90_abs_diff_pp": round(float(np.percentile(np.abs(values), 90)), 4) if values else None,
+        "max_abs_diff_pp": round(float(np.max(np.abs(values))), 4) if values else None,
+        "within_2pp": sum(abs(value) <= 2 for value in values),
+        "deviations": deviations,
+        "points": rows,
+    }
+
+
+def service_cascade(year: int) -> list[dict[str, Any]]:
+    rows = _rows(
+        "select region_code, category, value::float8 value from core.observation "
+        "where dataset_key = 'anc_visit_pct' and year = :year",
+        {"year": year},
+    )
+    names = {region["code"]: region["name"] for region in list_regions()}
+    pivot: dict[int, dict[str, float]] = {}
+    for row in rows:
+        pivot.setdefault(int(row["region_code"]), {})[row["category"]] = row["value"]
+    result = []
+    for region_code, values in pivot.items():
+        k1, k4, k6 = values.get("K1"), values.get("K4"), values.get("K6")
+        result.append(
+            {
+                "region_code": region_code,
+                "region_name": names.get(region_code),
+                "K1": k1,
+                "K4": k4,
+                "K6": k6,
+                "gap_k1_k4": round(k1 - k4, 4) if k1 is not None and k4 is not None else None,
+                "gap_k4_k6": round(k4 - k6, 4) if k4 is not None and k6 is not None else None,
+            }
+        )
+    return result
+
+
+def fe_coverage(year: int) -> list[dict[str, Any]]:
+    return _rows(
+        "select region_code, region_name, tablet_type, coverage_pct::float8 coverage, flags "
+        "from mart.v_fe_coverage where year = :year order by region_code, tablet_type",
+        {"year": year},
+    )
+
+
+def yearly_change(from_year: int, to_year: int) -> list[dict[str, Any]]:
+    return _rows(
+        """
+        select a.region_code, r.nama as region_name,
+               a.value::float8 as from_pct, b.value::float8 as to_pct,
+               (b.value - a.value)::float8 as change_pp
+        from core.observation a
+        join core.observation b
+          on b.dataset_key = 'stunting_pct' and b.region_code = a.region_code
+         and b.category = '' and b.year = :to_year
+        join core.region r on r.kode_kabupaten_kota = a.region_code
+        where a.dataset_key = 'stunting_pct' and a.category = '' and a.year = :from_year
+        order by change_pp
+        """,
+        {"from_year": from_year, "to_year": to_year},
+    )
+
+
+def year_options() -> dict[str, list[int]]:
+    rows = _rows(
+        "select dataset_key, array_agg(distinct year order by year) as years "
+        "from core.observation group by dataset_key"
+    )
+    return {row["dataset_key"]: [int(year) for year in row["years"]] for row in rows}
+
+
+def quality_summary() -> list[dict[str, Any]]:
+    return _rows(
+        """
+        select dataset_key, flag, count(*) as rows
+        from core.observation, unnest(flags) as flag
+        group by dataset_key, flag
+        order by dataset_key, flag
+        """
+    )
+
+
+def insights(status: str | None = None) -> list[dict[str, Any]]:
+    if status:
+        return _rows(
+            "select id, title, statement, evidence, method, n_obs, confidence, "
+            "chart_id, status, data_version, computed_at from mart.insight "
+            "where status = :status order by id",
+            {"status": status},
+        )
+    return _rows(
+        "select id, title, statement, evidence, method, n_obs, confidence, "
+        "chart_id, status, data_version, computed_at from mart.insight order by id"
+    )
+
+
+def insight(insight_id: str) -> dict[str, Any] | None:
+    rows = _rows(
+        "select id, title, statement, evidence, method, n_obs, confidence, "
+        "chart_id, status, data_version, computed_at from mart.insight where id = :id",
+        {"id": insight_id},
+    )
+    return rows[0] if rows else None

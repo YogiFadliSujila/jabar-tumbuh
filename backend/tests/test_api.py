@@ -1,0 +1,122 @@
+"""Contract tests for the read API (requires a synced test/dev database)."""
+
+import os
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.core.config import get_settings
+from app.main import app
+
+DATABASE_AVAILABLE = bool(get_settings().database_url) and (
+    bool(os.environ.get("TEST_DATABASE_URL")) or bool(get_settings().database_url)
+)
+pytestmark = pytest.mark.skipif(
+    not DATABASE_AVAILABLE,
+    reason="set DATABASE_URL (or TEST_DATABASE_URL) with a synced database",
+)
+
+client = TestClient(app)
+
+
+def test_meta_endpoints() -> None:
+    datasets = client.get("/api/v1/meta/datasets")
+    regions = client.get("/api/v1/meta/regions")
+    years = client.get("/api/v1/meta/years?indicator=stunting_pct")
+
+    assert datasets.status_code == 200
+    assert datasets.json()["meta"]["n"] == 22
+    assert regions.status_code == 200
+    assert regions.json()["meta"]["n"] == 27
+    assert years.status_code == 200
+    assert 2014 in years.json()["data"]
+
+
+def test_indicator_endpoints_and_cache() -> None:
+    path = "/api/v1/indicators/stunting_pct/summary?year=2024"
+    first = client.get(path)
+    second = client.get(path)
+
+    assert first.status_code == 200
+    assert first.headers["x-cache"] == "MISS"
+    assert first.json()["meta"]["n"] == 27
+    assert second.status_code == 200
+    assert second.headers["x-cache"] == "HIT"
+    assert second.json()["meta"]["cache"]["hit"] is True
+    assert second.headers.get("etag")
+
+
+def test_map_and_trend() -> None:
+    map_response = client.get("/api/v1/indicators/stunting_pct/map?year=2024")
+    trend_response = client.get("/api/v1/indicators/stunting_pct/trend")
+
+    assert map_response.status_code == 200
+    assert len(map_response.json()["data"]) == 27
+    assert trend_response.status_code == 200
+    assert len(trend_response.json()["data"]) == 11
+
+
+def test_observations_pagination_and_filters() -> None:
+    response = client.get("/api/v1/observations?indicator=stunting_pct&year=2024&per_page=5&page=2")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert len(body["data"]) == 5
+    assert body["meta"]["pagination"]["page"] == 2
+    assert body["meta"]["n"] == 27
+
+
+def test_analytics_endpoints() -> None:
+    paths = [
+        "/api/v1/analytics/inequality?indicator=stunting_pct",
+        "/api/v1/analytics/burden-vs-rate?year=2024",
+        "/api/v1/analytics/consistency/stunting",
+        "/api/v1/analytics/service-cascade?year=2024",
+        "/api/v1/analytics/fe-coverage?year=2018",
+        "/api/v1/analytics/yearly-change?from=2019&to=2024",
+        "/api/v1/data-quality",
+    ]
+    for path in paths:
+        response = client.get(path)
+        assert response.status_code == 200, path
+        assert "data" in response.json()
+
+
+def test_insights() -> None:
+    listing = client.get("/api/v1/insights?status=validated")
+    detail = client.get("/api/v1/insights/INS-001")
+
+    assert listing.status_code == 200
+    assert listing.json()["meta"]["n"] == 13
+    assert detail.status_code == 200
+    assert detail.json()["data"]["id"] == "INS-001"
+
+
+def test_unknown_indicator_and_invalid_param() -> None:
+    unknown = client.get("/api/v1/indicators/tidak_ada/summary")
+    invalid = client.get("/api/v1/observations?indicator=stunting_pct&page=0")
+
+    assert unknown.status_code == 404
+    assert unknown.json()["error"]["code"] == "http_error"
+    assert invalid.status_code == 422
+    assert invalid.json()["error"]["code"] == "invalid_param"
+
+
+def test_admin_sync_is_disabled() -> None:
+    response = client.post("/api/v1/admin/sync")
+
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "http_error"
+
+
+def test_cors_preflight() -> None:
+    response = client.options(
+        "/api/v1/meta/datasets",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"

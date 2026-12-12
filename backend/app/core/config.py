@@ -17,6 +17,12 @@ class Settings(BaseSettings):
     app_env: str = "development"
     sync_enabled: bool = False
     database_url: str | None = None
+    cache_backend: str = "memory"
+    redis_url: str | None = None
+    cache_ttl_seconds: int = 86400
+    cors_allow_origins: str = "http://localhost:5173"
+    admin_token: str | None = None
+    rate_limit: str = "120/minute"
     galura_base_url: str = "https://galura.jabarprov.go.id/api/bigdata"
     galura_timeout_seconds: float = 30.0
     galura_per_page: int = 100

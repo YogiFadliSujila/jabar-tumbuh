@@ -51,13 +51,13 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [ ] **STOP & REVIEW 2** — menunggu persetujuan manusia atas insight & daftar chart final
 
 ## Fase 4 — API
-- [ ] T4.1 Lapisan cache (`memory`, `redis`) + kunci ber-`data_version`
-- [ ] T4.2 Endpoint meta (`datasets`, `indicators`, `regions`, `years`)
-- [ ] T4.3 Endpoint indikator (`summary`, `trend`, `map`, `observations`)
-- [ ] T4.4 Endpoint analitik sesuai chart *approved*
-- [ ] T4.5 `insights`, `data-quality`, `admin/sync` (token); admin/sync nonaktif di produksi (`SYNC_ENABLED=false`, ADR-008)
-- [ ] T4.6 CORS allowlist, rate limit, penanganan error seragam
-- [ ] T4.7 Tes kontrak + ekspor `openapi.json`
+- [x] T4.1 Lapisan cache (`memory`, `redis`) + kunci ber-`data_version`
+- [x] T4.2 Endpoint meta (`datasets`, `indicators`, `regions`, `years`)
+- [x] T4.3 Endpoint indikator (`summary`, `trend`, `map`, `observations`)
+- [x] T4.4 Endpoint analitik sesuai chart *approved*
+- [x] T4.5 `insights`, `data-quality`, `admin/sync` (token); admin/sync nonaktif di produksi (`SYNC_ENABLED=false`, ADR-008)
+- [x] T4.6 CORS allowlist, rate limit, penanganan error seragam
+- [x] T4.7 Tes kontrak + ekspor `openapi.json`
 
 ## Fase 5 — Frontend
 - [ ] T5.1 Scaffold Vite + React + TS (CLI resmi); Tailwind; ESLint

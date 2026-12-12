@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3 — Analitik & Penemuan Insight (STOP & REVIEW 2)**
-- Tugas berikutnya: **menunggu persetujuan manusia** sebelum Fase 4
-- Blocker: **gerbang STOP & REVIEW 2**
-- Terakhir diverifikasi: 2026-12-12 (T3.6)
+- Fase aktif: **4 — API (gerbang terpenuhi)**
+- Tugas berikutnya: **T5.1** — scaffold frontend Vite + React + TS
+- Blocker: —
+- Terakhir diverifikasi: 2026-12-12 (T4.7)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T4.1–T4.7] API baca, cache, kontrak — 2026-12-12
+Selesai: router meta, indikator, analitik (approved), insights, data-quality, admin guard; amplop `data`+`meta`; cache memori/Redis dengan kunci `data_version`; ETag/X-Cache; CORS allowlist; rate limit slowapi; error seragam; OpenAPI diekspor.
+File diubah: `backend/app/api/*`, `backend/app/cache/__init__.py`, `backend/app/db/queries.py`, `backend/app/main.py`, `backend/app/schemas/api.py`, `backend/tests/test_api.py`, `backend/tests/test_cache.py`, `backend/tests/test_openapi.py`, `backend/openapi.json`, `Makefile`, `docs/04-API-SPEC.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make lint` bersih; `make test` → **52 passed, 1 skipped** (tes integrasi Postgres butuh env); manual semua endpoint approved → 200; panggilan kedua `X-Cache: HIT`; `admin/sync` → 403; OpenAPI memuat endpoint.
+Asumsi/keputusan: endpoint hanya untuk chart approved; C05/C09/C13/C19 tidak dibuat. `admin/sync` sengaja tidak fetch (403/501) sesuai ADR-008. `summary` weighted hanya stunting_pct + tahun.
+Risiko/catatan: tes kontrak bergantung DB dan skip di CI tanpa DB; rate limit belum punya tes otomatis; OpenAPI perlu diekspor ulang bila route berubah (`make openapi`).
+Berikutnya: T5.1 — scaffold frontend.
+
 ### [T3.6] modul analytics & mart.insight — 2026-12-12
 Selesai: `app.analytics.insights` menghitung 13 insight tervalidasi dari DB dan meng-upsert ke `mart.insight` (id, judul, statement, evidence JSON, metode, n, confidence, chart, data_version). CLI `python -m app.analytics.insights`.
 File diubah: `backend/app/analytics/__init__.py`, `backend/app/analytics/insights.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.

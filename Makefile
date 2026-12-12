@@ -1,4 +1,4 @@
-.PHONY: setup setup-dev api web test lint fmt sync lock migrate
+.PHONY: setup setup-dev api web test lint fmt sync lock migrate openapi
 
 ifeq ($(OS),Windows_NT)
 VENV_PY := .venv\Scripts\python.exe
@@ -50,3 +50,6 @@ sync:         ## local/CI only: pull Galura into Supabase (requires make setup-d
 
 migrate:      ## apply supabase/migrations using DATABASE_URL from .env
 	cd backend && $(VENV_PY) ../scripts/apply_migrations.py
+
+openapi:      ## export OpenAPI schema to backend/openapi.json
+	cd backend && $(VENV_PY) ../scripts/export_openapi.py
