@@ -28,7 +28,7 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T1.14 Tahan fitur unduh CSV sampai ketentuan penggunaan diperiksa manusia
 
 ## Fase 2 — Database & Ingestion
-- [ ] T2.1 Buat proyek Supabase (manusia) & isi `DATABASE_URL`; jalankan `0001_init.sql`
+- [ ] T2.1 Buat proyek Supabase (manusia) & isi `DATABASE_URL`; jalankan `0001_init.sql` — **runner siap; menunggu kredensial**
 - [x] T2.2 Migrasi seed `meta.dataset` (dari `config/datasets.yaml`) dan `core.region`
 - [x] T2.3 Modul `ingestion/fetch.py` (semua halaman, hash sumber)
 - [x] T2.4 `ingestion/normalize.py` (string→numeric, kategori, kode wilayah) + flag kualitas

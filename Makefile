@@ -1,4 +1,4 @@
-.PHONY: setup setup-dev api web test lint fmt sync lock
+.PHONY: setup setup-dev api web test lint fmt sync lock migrate
 
 ifeq ($(OS),Windows_NT)
 VENV_PY := .venv\Scripts\python.exe
@@ -47,3 +47,6 @@ lock:         ## rebuild both lock files (requires pip-tools in the venv)
 
 sync:         ## local/CI only: pull Galura into Supabase (requires make setup-dev)
 	cd backend && $(VENV_PY) -m app.ingestion.run --all
+
+migrate:      ## apply supabase/migrations using DATABASE_URL from .env
+	cd backend && $(VENV_PY) ../scripts/apply_migrations.py

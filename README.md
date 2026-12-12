@@ -30,6 +30,7 @@ make api                # http://localhost:8000/health
 make test
 make lint
 make lock               # regenerasi requirements.txt + requirements-dev.txt
+make migrate            # terapkan migrasi SQL (butuh DATABASE_URL)
 ```
 
 Makefile memilih executable venv sesuai OS: `backend\.venv\Scripts\python.exe` di Windows,

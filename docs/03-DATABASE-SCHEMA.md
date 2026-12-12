@@ -11,10 +11,12 @@ Sumber kebenaran: seluruh file di `supabase/migrations/` (urut `000N_*.sql`). Do
 
 `0002` dihasilkan oleh `scripts/generate_seed_sql.py` dari `config/datasets.yaml` + `config/regions.yaml`; jangan edit manual. Verifikasi dengan `--check`.
 
+Penerapan: `make migrate` atau `python scripts/apply_migrations.py` (membaca `DATABASE_URL`, mencatat file di `meta.schema_migration`). Alternatif: jalankan ketiga file lewat SQL editor Supabase secara berurutan.
+
 ## Skema
 | Skema | Isi | Alasan |
 |---|---|---|
-| `meta` | `dataset` (katalog 22 indikator), `sync_run` (jejak sinkronisasi) | metadata & audit |
+| `meta` | `dataset` (katalog 22 indikator), `sync_run` (jejak sinkronisasi), `schema_migration` (migrasi diterapkan) | metadata & audit |
 | `raw` | `snapshot` (jsonb + hash) | pemrosesan ulang tanpa memanggil Galura |
 | `core` | `region`, `observation` (long), `v_observation_clean` | model analitik |
 | `mart` | `insight`, `analytic_result`, view turunan | hasil pra-hitung & analitik |

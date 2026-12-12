@@ -37,6 +37,12 @@ create table if not exists meta.sync_run (
 );
 create index if not exists ix_sync_run_dataset on meta.sync_run (dataset_key, started_at desc);
 
+-- Jejak migrasi yang sudah diterapkan oleh scripts/apply_migrations.py.
+create table if not exists meta.schema_migration (
+  filename    text primary key,
+  applied_at  timestamptz not null default now()
+);
+
 -- ===== raw: salinan mentah sebelum transformasi =====
 create table if not exists raw.snapshot (
   id          bigserial primary key,
@@ -104,6 +110,7 @@ create table if not exists mart.analytic_result (
 -- ===== keamanan: RLS aktif; tidak ada policy publik. Backend memakai kredensial DB sisi-server. =====
 alter table meta.dataset         enable row level security;
 alter table meta.sync_run        enable row level security;
+alter table meta.schema_migration enable row level security;
 alter table raw.snapshot         enable row level security;
 alter table core.region          enable row level security;
 alter table core.observation     enable row level security;

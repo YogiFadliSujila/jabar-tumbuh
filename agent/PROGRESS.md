@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Database & Ingestion (T2.1 blocked)**
-- Tugas berikutnya: **T2.1** buat proyek Supabase & isi `DATABASE_URL`; lalu verifikasi T2.5/T2.8
+- Tugas berikutnya: **T2.1** isi `.env` lalu `make migrate`; verifikasi T2.5/T2.8
 - Blocker: **Supabase + `DATABASE_URL` (manusia)**
-- Terakhir diverifikasi: 2026-12-12 (T2.9)
+- Terakhir diverifikasi: 2026-12-12 (runner migrasi)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T2.1-prep] runner migrasi & ledger — 2026-12-12
+Selesai: tabel `meta.schema_migration` di `0001`; runner `scripts/apply_migrations.py` + `make migrate`; splitter SQL aman untuk string/komentar; urutan migrasi diuji. Runner membaca `DATABASE_URL`, tidak pernah mencetak DSN.
+File diubah: `supabase/migrations/0001_init.sql`, `backend/app/db/migrations.py`, `scripts/apply_migrations.py`, `backend/tests/test_migrations.py`, `Makefile`, `README.md`, `docs/03-DATABASE-SCHEMA.md`, `docs/08-DEPLOYMENT.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make lint` bersih; `make test` → **40 passed, 1 skipped**; tanpa `.env`, runner `--dry-run` → exit 2 dengan pesan jelas; urutan file `0001`–`0003`.
+Asumsi/keputusan: migrasi dicatat per file; 0001 boleh dijalankan ulang (idempotent) bila ledger belum ada. Runner memakai psycopg langsung, bukan SQLAlchemy, untuk eksekusi statement.
+Risiko/catatan: belum ada koneksi DB; sintaks SQL/role Supabase belum teruji. `meta.schema_migration` memakai RLS tanpa policy; role `postgres` (owner) bypass.
+Berikutnya: manusia membuat Supabase + mengisi `.env`; lalu `make migrate` dan verifikasi.
+
 ### [T2.9] dokumentasi skema — 2026-12-12
 Selesai: `docs/03-DATABASE-SCHEMA.md` diselaraskan: daftar migrasi `0001`–`0003`, seed generated, view turunan, nama flag aktual, aturan unit/tipe dari manifest, alur ingestion, dan catatan koneksi.
 File diubah: `docs/03-DATABASE-SCHEMA.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

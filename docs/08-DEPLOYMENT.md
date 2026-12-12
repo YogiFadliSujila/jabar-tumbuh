@@ -6,7 +6,7 @@ Urutan: **Supabase → Render → Vercel → sambungkan CORS → sync pertama �
 
 ## 1. Supabase (DB)
 1. Buat proyek; catat password DB (simpan di password manager).
-2. Jalankan migrasi dari `supabase/migrations/` (SQL editor atau Supabase CLI). Verifikasi tabel & RLS aktif.
+2. Jalankan migrasi: `make migrate` (atau `python scripts/apply_migrations.py`) dari mesin lokal dengan `DATABASE_URL` Supabase. Runner mencatat file di `meta.schema_migration`. Alternatif: SQL editor dengan urutan `0001`→`0002`→`0003`. Verifikasi tabel & RLS aktif.
 3. Ambil connection string; pilih direct/pooler sesuai kebutuhan Render (cek IPv4/IPv6). Isi `DATABASE_URL` di Render — **jangan** di repo.
 4. Jangan pernah menaruh kunci `service_role` di frontend atau repo.
 
