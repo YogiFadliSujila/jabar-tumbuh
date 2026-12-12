@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **6 — Integrasi & QA (selesai)**
-- Tugas berikutnya: **T7.1/T7.2** — deploy butuh akun Render/Vercel (manusia)
-- Blocker: **kredensial/akun Render, Vercel, Supabase produksi**
-- Terakhir diverifikasi: 2026-12-13 (T6.1–T6.3)
+- Fase aktif: **7 — Deploy (menunggu URL manusia)**
+- Tugas berikutnya: **T7.1/T7.2** — Render & Vercel; lalu smoke test
+- Blocker: **URL/akun deploy dari manusia**
+- Terakhir diverifikasi: 2026-12-13 (smoke test siap)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T7-prep] smoke test produksi — 2026-12-13
+Selesai: `scripts/smoke_test.py` memeriksa `/health`, 22 dataset, 27 wilayah, 13 insight, data-quality, cache HIT, CORS preflight terhadap URL web, HTML frontend, dan tidak ada referensi Galura di HTML.
+File diubah: `scripts/smoke_test.py`, `agent/PROGRESS.md`.
+Verifikasi: lint bersih; belum dijalankan karena URL deploy belum ada.
+Asumsi/keputusan: CORS diuji dengan `Origin` web produksi; jika Vercel preview berbeda, tambahkan ke `CORS_ALLOW_ORIGINS`.
+Risiko/catatan: smoke test HTTP tidak menggantikan audit visual browser; jalankan juga Playwright/QA manual setelah live.
+Berikutnya: manusia deploy Render/Vercel dan memberi URL; jalankan smoke test + STOP 4.
+
 ### [T6.1–T6.3] e2e, performa, aksesibilitas, keamanan — 2026-12-13
 Selesai: Playwright 9 tes (8 halaman + peta + filter Explorer); lazy-load halaman; ECharts dipisah; benchmark API; Lighthouse; audit dependensi; security headers Vercel; robots.txt.
 File diubah: `frontend/playwright.config.ts`, `frontend/e2e/dashboard.spec.ts`, `frontend/package.json`, `frontend/src/App.tsx`, `frontend/public/robots.txt`, `frontend/vercel.json`, `backend/app/core/config.py`, `backend/app/db/queries.py`, `docs/04-API-SPEC.md`, `docs/09-QUALITY-AND-TESTING.md`, `scripts/bench_api.py`, `notebooks/perf_api.md/json`, `agent/TASKS.md`, `agent/PROGRESS.md`.
