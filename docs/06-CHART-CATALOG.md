@@ -44,8 +44,8 @@ Pie/donut banyak irisan · 3D · gauge/speedometer · koroplet hitungan mentah �
 | C12 | Segitiga sanitasi–diare–stunting | Scatter berfaset / matriks kecil | diare per 1.000, sanitasi, stunting | diare memediasi? (hanya asosiasi) | candidate |
 | C13 | Indikator mana yang paling terkait stunting (terkontrol tahun)? | Bar rho terurut + CI (tanpa matriks penuh) | semua determinan | peringkat kekuatan asosiasi | candidate |
 | C14 | Apakah determinan tahun t−1 mendahului stunting t? | Garis/scatter berlag | determinan, stunting | korelasi berlag > serentak? | candidate |
-| C15 | Di mana layanan ibu hamil "bocor"? | Slope/bar K1→K4(→K6) per wilayah | anc_visit_pct | selisih K1−K4 besar di wilayah tertentu; catat >100% | candidate |
-| C16 | Cakupan tablet Fe per jenis | Bar terurut/dumbbell antar-jenis | tablet_fe_by_type, ibu_hamil_count | kesenjangan antar-jenis tablet | candidate |
+| C15 | Di mana layanan ibu hamil "bocor"? | Slope/bar K1→K4(→K6) per wilayah | anc_visit_pct | selisih K1−K4 besar di wilayah tertentu; catat >100% | candidate (2022–2024) |
+| C16 | Cakupan tablet Fe per jenis | Bar terurut/dumbbell antar-jenis | tablet_fe_by_type, ibu_hamil_count | kesenjangan antar-jenis tablet | candidate (2013–2018) |
 | C17 | Persalinan fasyankes vs BBLR/komplikasi | Scatter | persalinan_fasyankes_pct, bblr_pct, komplikasi | asosiasi | candidate |
 | C18 | Seberapa aktif posyandu? | Bar % aktif + hubungannya ke stunting | posyandu_aktif/posyandu | % aktif rendah berasosiasi dengan stunting tinggi? | candidate |
 | C19 | Kapasitas sebanding beban? | Kuadran: beban (x) vs kapasitas per 10rb balita (y) | puskesmas/posyandu/nakes, balita | wilayah beban tinggi–kapasitas rendah | candidate |
@@ -54,6 +54,10 @@ Pie/donut banyak irisan · 3D · gauge/speedometer · koroplet hitungan mentah �
 | C22 | Ringkasan insight | Kartu insight (bukan chart) | mart.insight | — | candidate |
 
 Tambahkan kandidat baru di bawah tabel ini dengan format sama. Jika sebuah kandidat gagal, **jangan dihapus**: ubah status ke `rejected` + alasan (itu pengetahuan juga).
+
+**Catatan ketersediaan (2026-12-12, `notebooks/availability_matrix.md`):**
+- C15 hanya boleh memakai **2022–2024** karena K1+K4+K6 lengkap per wilayah hanya pada tahun itu; 2025 tidak punya K4, 2019–2021 tidak punya K6. Nilai >100% wajib memakai flag `over_100_target_estimate`.
+- C16 hanya boleh membandingkan FE1 vs FE3 pada **2013–2018** (keduanya lengkap 27 wilayah); 2005–2012 hanya 25–26 wilayah, FE1 berhenti 2018. Unit mengikuti config (`orang`), bukan kolom `satuan` API.
 
 ## Spesifikasi chart (isi saat `approved`)
 ```

@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Persiapan (tindak lanjut 8 syarat review)**
-- Tugas berikutnya: **T1.13**
+- Tugas berikutnya: **T1.14**
 - Blocker: **T2.1 menunggu proyek Supabase + `DATABASE_URL` dari manusia**
-- Terakhir diverifikasi: 2026-12-12 (T1.12)
+- Terakhir diverifikasi: 2026-12-12 (T1.13)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.13] matriks ketersediaan & status C15/C16 — 2026-12-12
+Selesai: script matriks indikator × tahun (2005–2025) dengan penanda sel tidak lengkap; jendela chart dihitung. C15 K1/K4/K6 lengkap hanya **2022–2024**; C16 FE1/FE3 lengkap 27 wilayah hanya **2013–2018**. Status kandidat C15/C16 diperbarui + catatan ketersediaan.
+File diubah: `scripts/availability_matrix.py`, `notebooks/availability_matrix.md`, `notebooks/availability_matrix.json`, `docs/02-DATA-CATALOG.md`, `docs/06-CHART-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: script → 22 dataset × 21 tahun; C15 2022,2023,2024; C16 2013–2018; `make lint` bersih.
+Asumsi/keputusan: `*` = baris <27×kategori; kategori global per dataset, sehingga tahun dengan kategori belum lengkap ikut ditandai. C15/C16 tetap `candidate` tetapi dibatasi jendelanya; belum divalidasi.
+Risiko/catatan: chart C15 perlu penanganan >100% dan flag; C16 tidak boleh memakai 2005–2012 tanpa catatan 25–26 wilayah.
+Berikutnya: T1.14 — tahan CSV sampai review ToS.
+
 ### [T1.12] lengkapi laporan konsistensi stunting — 2026-12-12
 Selesai: menambahkan P90 |selisih|, daftar lengkap 23 wilayah-tahun dengan |selisih| > 2 pp, dan ambang deviasi terdokumentasi ke laporan/JSON; bagian “selisih terbesar” diganti daftar menyimpang.
 File diubah: `scripts/check_stunting_consistency.py`, `notebooks/consistency_stunting.md`, `notebooks/consistency_stunting.json`, `docs/02-DATA-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
