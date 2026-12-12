@@ -12,7 +12,7 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T1.1 Klien HTTP Galura (httpx, timeout, retry) + temukan parameter paginasi
 - [x] T1.2 Unduh 22 dataset penuh ke `data/raw/<key>.json`
 - [x] T1.3 `scripts/profile_datasets.py`: baris, wilayah, tahun, tipe nilai, nol, >100, duplikat, outlier
-- [ ] T1.4 Verifikasi 20 dataset yang belum `schema_verified`; perbarui `config/datasets.yaml`
+- [x] T1.4 Verifikasi 20 dataset yang belum `schema_verified`; perbarui `config/datasets.yaml`
 - [ ] T1.5 Tulis hasil profil ke `docs/02-DATA-CATALOG.md` §Hasil profil + daftar masalah kualitas
 - [ ] T1.6 Cek konsistensi: `stunting_pct` vs `stunting_count / balita_ditimbang_count`
 - [ ] T1.7 Catat lisensi/syarat penggunaan tiap dataset

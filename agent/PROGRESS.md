@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **1 — Penemuan & Profil Data**
-- Tugas berikutnya: **T1.4**
+- Tugas berikutnya: **T1.5**
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T1.3)
+- Terakhir diverifikasi: 2026-12-12 (T1.4)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.4] verifikasi schema 22 dataset — 2026-12-12
+Selesai: seluruh 22 dataset diverifikasi terhadap respons asli; `config/datasets.yaml` kini memuat `value_field`, `category_field` (untuk 3 dataset), rentang `years`, dan `schema_verified: true` untuk semuanya; catatan tiap dataset diperbarui dengan temuan profil.
+File diubah: `config/datasets.yaml`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: validasi otomatis terhadap `data/raw/*.json` + `notebooks/profile_datasets.json` → **errors: none**, 22/22 verified, tidak ada dataset hilang; `value_field`/`category_field` ada di kolom asli; rentang tahun cocok dengan profil.
+Asumsi/keputusan: `years` ditulis sebagai `[tahun_awal, tahun_akhir]`; kategori hanya diisi bila API benar-benar memiliki kolom kategori. `persalinan_fasyankes_pct` tetap `value_type: percent` meski kolom `satuan` API salah (ORANG).
+Risiko/catatan: nilai `satuan` API tidak selalu dapat dipercaya (mis. persalinan); unit UI harus mengikuti `config/datasets.yaml`, bukan kolom satuan mentah. Dataset dengan kategori tidak lengkap (ANC, tablet Fe) perlu penanganan khusus di analitik.
+Berikutnya: T1.5 — tulis hasil profil ke `docs/02-DATA-CATALOG.md`.
+
 ### [T1.3] profil kualitas 22 dataset — 2026-12-12
 Selesai: `scripts/profile_datasets.py` menghitung baris, kelengkapan wilayah/tahun/kategori, tipe & nilai non-numerik, nol, >100%, negatif, duplikat, outlier IQR, konsistensi `satuan`, dan hash; laporan Markdown + JSON.
 File diubah: `scripts/profile_datasets.py`, `notebooks/profile_datasets.md`, `notebooks/profile_datasets.json`, `agent/TASKS.md`, `agent/PROGRESS.md`.

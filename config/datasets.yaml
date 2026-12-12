@@ -18,7 +18,7 @@ datasets:
     schema_verified: true
     value_field: persentase_balita_stunting
     years: [2014, 2024]
-    notes: "VERIFIED. value_field=persentase_balita_stunting (string). 297 baris = 27 wilayah x 11 tahun (2014-2024). Ada nilai '0' mencurigakan (Sumedang & Indramayu 2014) dan lonjakan antartahun yang tajam."
+    notes: "VERIFIED 2026-12-12. value_field=persentase_balita_stunting (campuran string/angka); 297 baris = 27 x 11 tahun (2014-2024). Metadata resmi: nilai 0 = data tidak tersedia; ada 2 nol (Sumedang & Indramayu 2014). 8 outlier IQR (mis. Tasikmalaya 2014=23,8)."
   - seq: 2
     key: stunting_count
     title: "Jumlah Balita Stunting per Kabupaten/Kota"
@@ -30,8 +30,10 @@ datasets:
     unit: balita
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-balita-stunting-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-balita-stunting-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Pembilang untuk hitung ulang persentase stunting; denominator kandidat = balita_ditimbang_count. Verifikasi definisi."
+    schema_verified: true
+    value_field: jumlah_balita_stunting
+    years: [2014, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita_stunting; 324 baris = 27 wilayah x 12 tahun (2014-2025); 2 nilai nol. Tahun 2025 belum punya pasangan stunting_pct (berakhir 2024)."
   - seq: 3
     key: gizi_buruk_by_category
     title: "Jumlah Balita per Kategori Gizi Buruk"
@@ -43,8 +45,11 @@ datasets:
     unit: balita
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-balita-berdasarkan-kategori-balita-gizi-buruk-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-balita-berdasarkan-kategori-balita-gizi-buruk-di-jawa-barat
-    schema_verified: false
-    notes: "Ada dimensi kategori (kemungkinan status gizi buruk/jenis). Temukan nama kolom kategori di Fase 1."
+    schema_verified: true
+    value_field: jumlah_balita
+    category_field: kategori_gizi_buruk
+    years: [2019, 2024]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita; category_field=kategori_gizi_buruk (3 kategori: BALITA GIZI KURANG, BALITA KURUS, BALITA PENDEK); 486 baris = 27 x 6 tahun x 3 kategori."
   - seq: 4
     key: underweight_bbu_count
     title: "Jumlah Balita Kurang Gizi (BB/U) per Kabupaten/Kota"
@@ -56,8 +61,10 @@ datasets:
     unit: balita
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-balita-kurang-gizi-dengan-indeks-bbu-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-balita-kurang-gizi-dengan-indeks-bbu-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Indeks BB/U (underweight). Bukan stunting (TB/U); jangan dicampur."
+    schema_verified: true
+    value_field: jumlah_balita
+    years: [2019, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita; 189 baris = 27 x 7 tahun. Indeks BB/U (underweight), bukan TB/U (stunting)."
   - seq: 5
     key: ibu_hamil_count
     title: "Jumlah Ibu Hamil per Kabupaten/Kota"
@@ -69,8 +76,10 @@ datasets:
     unit: orang
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-ibu-hamil-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-ibu-hamil-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Denominator untuk indikator ibu hamil (tablet Fe, komplikasi)."
+    schema_verified: true
+    value_field: jumlah_ibu_hamil
+    years: [2016, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_ibu_hamil; 270 baris = 27 x 10 tahun. Denominator untuk indikator ibu hamil."
   - seq: 6
     key: persalinan_fasyankes_pct
     title: "Persentase Persalinan di Fasyankes per Kabupaten/Kota"
@@ -82,8 +91,10 @@ datasets:
     unit: persen
     page_url: https://galura.jabarprov.go.id/dataset/persentase-ibu-bersalin-dengan-persalinan-di-fasyankes-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/persentase-ibu-bersalin-dengan-persalinan-di-fasyankes-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Cek kemungkinan nilai >100%."
+    schema_verified: true
+    value_field: persentase_ibu_bersalin_di_fasyankes
+    years: [2021, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=persentase_ibu_bersalin_di_fasyankes; 135 baris = 27 x 5 tahun; 27 nilai >100% (maks 142,7). Kolom satuan API tertulis ORANG meski nilainya persen - jangan dipakai sebagai unit."
   - seq: 7
     key: tablet_fe_by_type
     title: "Jumlah Ibu Hamil Mendapat Tablet Zat Besi per Jenis Tablet"
@@ -95,8 +106,11 @@ datasets:
     unit: orang
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-ibu-hamil-mendapatkan-tablet-zat-besi-berdasarkan-jenis-tablet-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-ibu-hamil-mendapatkan-tablet-zat-besi-berdasarkan-jenis-tablet-di-jawa-barat
-    schema_verified: false
-    notes: "Ada dimensi jenis tablet (kolom kategori belum diverifikasi). Cakupan = jumlah / ibu_hamil_count."
+    schema_verified: true
+    value_field: jumlah_bumil
+    category_field: jenis_tablet
+    years: [2005, 2023]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_bumil; category_field=jenis_tablet (FE1, FE3); 869 baris. FE1 hanya 2005-2018; FE3 2005-2023; 2005-2012 hanya 25-26 wilayah; 1 nilai nol."
   - seq: 8
     key: anc_visit_pct
     title: "Persentase Pelayanan Kesehatan Ibu Hamil per Jenis Kunjungan"
@@ -112,7 +126,7 @@ datasets:
     value_field: persentase_kunjungan
     category_field: jenis_kunjungan
     years: [2019, 2025]
-    notes: "VERIFIED. category_field=jenis_kunjungan (K1,K4,K6); value_field=persentase_kunjungan; tahun 2019-2025; ADA nilai >100% (mis. 138.3) karena sasaran berupa estimasi. K6 tidak muncul di halaman pertama (kemungkinan hanya tahun tertentu)."
+    notes: "VERIFIED 2026-12-12. value_field=persentase_kunjungan; category_field=jenis_kunjungan; 459 baris (2019-2025); 139 nilai >100% (maks 189,9) karena sasaran estimasi; 80 nilai memakai desimal koma. K1 tersedia 2019-2025, K4 2019-2024, K6 hanya 2022-2025."
   - seq: 9
     key: komplikasi_ibu_hamil_est
     title: "Perkiraan Ibu Hamil dengan Komplikasi per Kabupaten/Kota"
@@ -124,8 +138,10 @@ datasets:
     unit: orang
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-perkiraan-ibu-hamil-dengan-komplikasi-bidan-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-perkiraan-ibu-hamil-dengan-komplikasi-bidan-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Angka PERKIRAAN (estimasi), bukan kejadian aktual. Normalisasi terhadap ibu_hamil_count."
+    schema_verified: true
+    value_field: jumlah_perkiraan_bumil
+    years: [2019, 2023]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_perkiraan_bumil; 135 baris = 27 x 5 tahun. Angka PERKIRAAN (estimasi), bukan kejadian aktual; normalisasi terhadap ibu_hamil_count."
   - seq: 10
     key: asi_eksklusif_pct
     title: "Persentase ASI Eksklusif Bayi 6 Bulan per Kabupaten/Kota"
@@ -137,8 +153,10 @@ datasets:
     unit: persen
     page_url: https://galura.jabarprov.go.id/dataset/persentase-pemberian-air-susu-ibu-asi-eksklusif-pada-bayi-6-bulan-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/persentase-pemberian-air-susu-ibu-asi-eksklusif-pada-bayi-6-bulan-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Bandingkan dengan asi_eksklusif_count untuk uji konsistensi."
+    schema_verified: true
+    value_field: persentase_pemberian_asi
+    years: [2018, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=persentase_pemberian_asi; 216 baris = 27 x 8 tahun; 4 nilai >100% (maks 172,32); 1 nilai nol. Satuan API ORANG."
   - seq: 11
     key: bblr_pct
     title: "Persentase BBLR per Kabupaten/Kota"
@@ -150,8 +168,10 @@ datasets:
     unit: persen
     page_url: https://galura.jabarprov.go.id/dataset/persentase-bayi-berat-badan-lahir-rendah-bblr-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/persentase-bayi-berat-badan-lahir-rendah-bblr-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Absolut BBLR ~ persen x bayi_lahir_count (turunan)."
+    schema_verified: true
+    value_field: persentase_bblr
+    years: [2019, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=persentase_bblr; 189 baris = 27 x 7 tahun; 8 nilai nol (mayoritas 2023) -> suspect_zero; maksimum 21% (Kota Banjar 2021). Absolut BBLR ~ persen x bayi_lahir_count."
   - seq: 12
     key: asi_eksklusif_count
     title: "Jumlah Bayi di Bawah 6 Bulan Penerima ASI Eksklusif per Kabupaten/Kota"
@@ -163,8 +183,10 @@ datasets:
     unit: bayi
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-bayi-usia-dibawah-6-bulan-penerima-asi-eksklusif-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-bayi-usia-dibawah-6-bulan-penerima-asi-eksklusif-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Pembilang ASI eksklusif; denominator bayi <6 bulan tidak tersedia di daftar."
+    schema_verified: true
+    value_field: jumlah_bayi
+    years: [2019, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_bayi; 189 baris = 27 x 7 tahun. Pembanding asi_eksklusif_pct; denominator bayi <6 bulan tidak tersedia."
   - seq: 13
     key: bayi_lahir_count
     title: "Jumlah Bayi Baru Lahir per Kabupaten/Kota"
@@ -176,8 +198,10 @@ datasets:
     unit: bayi
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-bayi-baru-lahir-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-bayi-baru-lahir-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Denominator BBLR / IMD."
+    schema_verified: true
+    value_field: jumlah_bayi
+    years: [2019, 2023]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_bayi; 135 baris = 27 x 5 tahun. Denominator BBLR/IMD."
   - seq: 14
     key: imd_pct
     title: "Persentase Bayi Menerima Inisiasi Menyusui Dini per Kabupaten/Kota"
@@ -189,8 +213,10 @@ datasets:
     unit: persen
     page_url: https://galura.jabarprov.go.id/dataset/persentase-bayi-menerima-inisiasi-menyusui-dini-imd-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/persentase-bayi-menerima-inisiasi-menyusui-dini-imd-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "IMD = inisiasi menyusui dini."
+    schema_verified: true
+    value_field: persentase_imd
+    years: [2019, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=persentase_imd; 189 baris = 27 x 7 tahun; 1 nilai >100% (maks 113,22). IMD = inisiasi menyusui dini."
   - seq: 15
     key: diare_balita_count
     title: "Jumlah Kasus Diare Balita yang Dilayani per Kabupaten/Kota"
@@ -202,8 +228,10 @@ datasets:
     unit: kasus
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-kasus-diare-pada-balita-yang-dilayani-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-kasus-diare-pada-balita-yang-dilayani-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Gunakan per 1.000 balita ditimbang (turunan); hitungan mentah bias terhadap ukuran populasi."
+    schema_verified: true
+    value_field: jumlah_kasus
+    years: [2019, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_kasus; 189 baris = 27 x 7 tahun. Gunakan per 1.000 balita ditimbang (turunan); hitungan mentah bias populasi."
   - seq: 16
     key: sanitasi_layak_pct
     title: "Persentase Keluarga dengan Akses Sanitasi Layak per Kabupaten/Kota"
@@ -215,8 +243,10 @@ datasets:
     unit: persen
     page_url: https://galura.jabarprov.go.id/dataset/persentase-keluarga-dengan-akses-sanitasi-layak-jamban-sehat-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/persentase-keluarga-dengan-akses-sanitasi-layak-jamban-sehat-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Kandidat determinan kuat (WASH). Cek definisi 'layak'."
+    schema_verified: true
+    value_field: persentase_sanitasi_layak
+    years: [2014, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=persentase_sanitasi_layak; 324 baris = 27 x 12 tahun; 2 nilai nol, 2 nilai >100% (maks 173), 24 nilai memakai desimal koma. Satuan API PERSEN."
   - seq: 17
     key: puskesmas_count
     title: "Jumlah Puskesmas per Kabupaten/Kota"
@@ -228,8 +258,10 @@ datasets:
     unit: unit
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-puskesmas-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-puskesmas-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Kapasitas fasilitas. Normalisasi per 10.000 balita/penduduk sasaran."
+    schema_verified: true
+    value_field: jumlah_puskesmas
+    years: [2016, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_puskesmas; 270 baris = 27 x 10 tahun. Kapasitas fasilitas; normalisasi per 10.000 balita/penduduk sasaran."
   - seq: 18
     key: posyandu_aktif_count
     title: "Jumlah Posyandu Aktif per Kabupaten/Kota"
@@ -241,8 +273,10 @@ datasets:
     unit: unit
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-posyandu-aktif-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-posyandu-aktif-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Rasio aktif = posyandu_aktif_count / posyandu_count."
+    schema_verified: true
+    value_field: jumlah_posyandu_aktif
+    years: [2019, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_posyandu_aktif; 189 baris = 27 x 7 tahun; 7 nilai nol (2019 dan 2025) -> suspect_zero. Rasio aktif = posyandu_aktif_count / posyandu_count."
   - seq: 19
     key: bidan_count
     title: "Jumlah Tenaga Kebidanan per Kabupaten/Kota"
@@ -254,8 +288,10 @@ datasets:
     unit: orang
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-tenaga-kebidanan-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-tenaga-kebidanan-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Tenaga kebidanan. Normalisasi per 1.000 ibu hamil."
+    schema_verified: true
+    value_field: jumlah_bidan
+    years: [2016, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_bidan; 270 baris = 27 x 10 tahun. Normalisasi per 1.000 ibu hamil."
   - seq: 20
     key: nakes_gizi_count
     title: "Jumlah Tenaga Kesehatan Gizi per Kabupaten/Kota"
@@ -267,8 +303,10 @@ datasets:
     unit: orang
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-tenaga-kesehatan-gizi-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-tenaga-kesehatan-gizi-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Tenaga gizi. Normalisasi per 10.000 balita."
+    schema_verified: true
+    value_field: jumlah_nakes_gizi
+    years: [2016, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_nakes_gizi; 270 baris = 27 x 10 tahun; 4 nilai nol -> suspect_zero. Normalisasi per 10.000 balita."
   - seq: 21
     key: posyandu_count
     title: "Jumlah Posyandu per Kabupaten/Kota"
@@ -280,8 +318,10 @@ datasets:
     unit: unit
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-pos-pelayanan-terpadu-posyandu-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-pos-pelayanan-terpadu-posyandu-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Total posyandu (denominator untuk persen aktif). Bedakan dari baris 18."
+    schema_verified: true
+    value_field: jumlah_posyandu
+    years: [2016, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_posyandu; 270 baris = 27 x 10 tahun. Total posyandu (denominator persen aktif); bedakan dari posyandu_aktif_count."
   - seq: 22
     key: balita_ditimbang_count
     title: "Jumlah Balita Ditimbang per Kabupaten/Kota"
@@ -293,5 +333,7 @@ datasets:
     unit: balita
     page_url: https://galura.jabarprov.go.id/dataset/jumlah-balita-ditimbang-berdasarkan-kabupatenkota-di-jawa-barat
     api_url: https://galura.jabarprov.go.id/api/bigdata/jumlah-balita-ditimbang-berdasarkan-kabupatenkota-di-jawa-barat
-    schema_verified: false
-    notes: "Proxy partisipasi penimbangan, BUKAN populasi balita. Jangan dipakai sebagai penduduk sasaran tanpa caveat."
+    schema_verified: true
+    value_field: jumlah_balita
+    years: [2019, 2025]
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita; 189 baris = 27 x 7 tahun. Proxy partisipasi penimbangan, BUKAN populasi balita."
