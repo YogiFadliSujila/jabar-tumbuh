@@ -280,17 +280,22 @@ def consistency_stunting() -> dict[str, Any]:
         "computed_pct::float8 computed_pct, diff_pp::float8 diff_pp, flags "
         "from mart.v_stunting_recompute order by year, region_code"
     )
-    deviations = [row for row in rows if abs(row["diff_pp"] or 0) > 2]
-    values = [row["diff_pp"] for row in rows if row["diff_pp"] is not None]
+    bad_flags = {"bad_denominator"}
+    valid = [row for row in rows if not (set(row.get("flags") or []) & bad_flags)]
+    excluded = [row for row in rows if set(row.get("flags") or []) & bad_flags]
+    deviations = [row for row in valid if abs(row["diff_pp"] or 0) > 2]
+    values = [row["diff_pp"] for row in valid if row["diff_pp"] is not None]
     return {
-        "n": len(rows),
+        "n": len(valid),
+        "total_pairs": len(rows),
+        "excluded": excluded,
         "mean_diff_pp": round(float(np.mean(values)), 4) if values else None,
         "mae_pp": round(float(np.mean(np.abs(values))), 4) if values else None,
         "p90_abs_diff_pp": round(float(np.percentile(np.abs(values), 90)), 4) if values else None,
         "max_abs_diff_pp": round(float(np.max(np.abs(values))), 4) if values else None,
         "within_2pp": sum(abs(value) <= 2 for value in values),
         "deviations": deviations,
-        "points": rows,
+        "points": valid,
     }
 
 

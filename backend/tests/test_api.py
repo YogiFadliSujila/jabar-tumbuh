@@ -102,6 +102,17 @@ def test_unknown_indicator_and_invalid_param() -> None:
     assert invalid.json()["error"]["code"] == "invalid_param"
 
 
+def test_consistency_excludes_bad_denominators() -> None:
+    response = client.get("/api/v1/analytics/consistency/stunting?test=1")
+
+    assert response.status_code == 200
+    data = response.json()["data"]
+    assert data["n"] == 160
+    assert data["total_pairs"] == 162
+    assert len(data["excluded"]) == 2
+    assert data["mae_pp"] < 2
+
+
 def test_admin_sync_is_disabled() -> None:
     response = client.post("/api/v1/admin/sync")
 
