@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **1 — Penemuan & Profil Data (STOP & REVIEW 1)**
-- Tugas berikutnya: **menunggu persetujuan manusia** sebelum Fase 2 (T2.1)
-- Blocker: **gerbang STOP & REVIEW 1**
-- Terakhir diverifikasi: 2026-12-12 (T1.8)
+- Fase aktif: **2 — Persiapan (tindak lanjut 8 syarat review)**
+- Tugas berikutnya: **T1.10**
+- Blocker: **T2.1 menunggu proyek Supabase + `DATABASE_URL` dari manusia**
+- Terakhir diverifikasi: 2026-12-12 (T1.9)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.9] transport pluggable & curl_cffi dev-only — 2026-12-12
+Selesai: klien Galura memakai transport yang dapat di-inject; `curl_cffi` menjadi dependensi dev (`requirements-dev.txt`), produksi hanya `httpx`; fallback `httpx` dengan peringatan; `SYNC_ENABLED=false` dan Render tidak lagi memuat URL/token Galura. Arsitektur/deployment diperbarui: fetch hanya lokal/CI (ADR-008).
+File diubah: `backend/app/ingestion/galura.py`, `backend/tests/test_galura_client.py`, `backend/requirements.in`, `backend/requirements.txt`, `backend/requirements-dev.in`, `backend/requirements-dev.txt`, `backend/app/core/config.py`, `Makefile`, `README.md`, `.env.example`, `render.yaml`, `docs/01-ARCHITECTURE.md`, `docs/04-API-SPEC.md`, `docs/08-DEPLOYMENT.md`, `agent/DECISIONS.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make lint` bersih; `make test` → **12 passed**; simulasi `curl_cffi` tidak tersedia → `create_http_session()` mengembalikan `HttpxSession` (peringatan tercetak); `requirements.txt` tidak memuat `curl-cffi` (dev lock memuat 0.17.1).
+Asumsi/keputusan: Render read-only; job sync lokal/CI memakai `make setup-dev`; admin sync produksi ditunda/nonaktif sampai T4.5.
+Risiko/catatan: fallback `httpx` kemungkinan tetap 403 karena Cloudflare — hanya untuk import/tes, bukan pengganti `curl_cffi`. Runner sync membutuhkan akses jaringan + DB.
+Berikutnya: T1.10 — taksonomi nilai >100%.
+
 ### [T1.8] fixture 22 dataset — 2026-12-12
 Selesai: 22 fixture JSON (maks 30 baris/dataset) di `backend/tests/fixtures/`, mempertahankan kolom asli dan menyertakan contoh kualitas (nol, >100%, desimal koma, penyebut 2021 ekstrem); tes bentuk fixture ditambahkan.
 File diubah: `scripts/make_fixtures.py`, `backend/tests/fixtures/*.json` (22 file), `backend/tests/test_fixtures.py`, `docs/02-DATA-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

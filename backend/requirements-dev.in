@@ -1,0 +1,5 @@
+# DEVELOPMENT ONLY — jangan dipasang di Render (ADR-008).
+# curl_cffi diperlukan untuk fetch Galura dari mesin lokal/CI karena Cloudflare.
+-r requirements.in
+curl_cffi
+pip-tools

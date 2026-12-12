@@ -4,7 +4,8 @@ from typing import Any
 
 import pytest
 
-from app.ingestion.galura import GaluraAPIError, GaluraClient
+from app.ingestion import galura
+from app.ingestion.galura import GaluraAPIError, GaluraClient, HttpTransportError
 
 
 class FakeResponse:
@@ -35,6 +36,23 @@ class FakeSession:
         if not self._responses:
             raise AssertionError("unexpected request")
         return self._responses.pop(0)
+
+
+class FlakySession:
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def get(
+        self,
+        url: str,
+        *,
+        params: dict[str, int | str] | None = None,
+        timeout: float,
+    ) -> FakeResponse:
+        self.calls += 1
+        if self.calls == 1:
+            raise HttpTransportError("connection reset")
+        return FakeResponse(200, make_payload([{"id": 1}]))
 
 
 def make_payload(
@@ -162,6 +180,25 @@ def test_transient_error_is_retried() -> None:
 
     assert payload["data"] == [{"id": 1}]
     assert len(session.calls) == 2
+
+
+def test_transport_error_is_retried() -> None:
+    session = FlakySession()
+    client = make_client(session, max_retries=2)
+
+    payload = client.fetch_page("dataset-slug")
+
+    assert payload["data"] == [{"id": 1}]
+    assert session.calls == 2
+
+
+def test_create_session_falls_back_to_httpx(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail() -> None:
+        raise ImportError("curl_cffi unavailable")
+
+    monkeypatch.setattr(galura, "CurlCffiSession", fail)
+
+    assert isinstance(galura.create_http_session(), galura.HttpxSession)
 
 
 def test_invalid_page_rejected() -> None:

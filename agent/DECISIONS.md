@@ -30,6 +30,21 @@ Konteks: Ketentuan Penggunaan Galura (4 Mei 2026) membatasi penggunaan pada non-
 Keputusan: data hanya dipakai untuk dashboard non-komersial, dengan atribusi "Sumber: Galura Jabar (Pemerintah Provinsi Jawa Barat)" + tanggal sinkronisasi, rate limit sopan, dan tanpa menjual/mensublisensikan data mentah. Bila tujuan berubah menjadi komersial atau publik luas, minta izin Diskominfo Jabar (`data@jabarprov.go.id`) lebih dulu.
 Konsekuensi: risiko kepatuhan ditanggung pemilik proyek; halaman Metodologi wajib mencantumkan syarat ini; tinjau ulang sebelum deploy publik.
 
+## ADR-008 · 2026-12-12 · diterima — Render read-only; sync Galura di luar Render
+Konteks: review gerbang meminta fetch Galura tidak dijalankan dari Render; Cloudflare menolak `httpx`, sedangkan `curl_cffi` hanya alat lokal.
+Keputusan: `curl_cffi` dipindah ke `requirements-dev.in` (tidak ada di `requirements.txt` produksi). Klien memakai transport pluggable (`CurlCffiSession` untuk lokal/CI, `HttpxSession` fallback) dan session dapat di-inject untuk tes. Render hanya menjalankan API baca; `SYNC_ENABLED=false` default, endpoint admin sync nonaktif di produksi. Sync dijalankan lokal/CI dengan `make setup-dev` + `make sync`.
+Konsekuensi: image Render tanpa dependensi browser; job sync butuh akses DB dari runner; dokumentasi deploy/arsitektur diperbarui. Jika `curl_cffi` tidak terpasang, klien lokal memberi peringatan dan fallback ke `httpx` (kemungkinan 403).
+
+## ADR-009 · 2026-12-12 · diterima — Taksonomi nilai persen >100
+Konteks: 139 nilai ANC, 27 persalinan, 4 ASI, 2 sanitasi, 1 IMD melebihi 100%; sebagian karena sasaran/penyebut estimasi, sebagian mungkin error.
+Keputusan: nilai persen `100 < v <= 200` diberi flag `over_100_target_estimate` (plausibel sebagai estimasi sasaran, tetap ditampilkan dengan catatan); `v > 200` atau `v < 0` diberi `over_100_invalid`. Tidak ada pemotongan nilai. Ambang 200 adalah aturan screening yang dapat diubah di `backend/app/core/config.py`, bukan definisi klinis. Sebaran per dataset dilaporkan di `notebooks/profile_datasets.md`.
+Konsekuensi: flag lama `over_100` tidak dipakai lagi; analitik default harus menyatakan kebijakan terhadap kedua flag; UI wajib menampilkan catatan penyebut estimasi.
+
+## ADR-010 · 2026-12-12 · diterima — Deteksi & propagasi `bad_denominator`
+Konteks: dua nilai `balita_ditimbang_count` 2021 tidak masuk akal (Kuningan 62, Cirebon 142); `bayi_lahir_count` memiliki perubahan tahunan ekstrem; `ibu_hamil_count` bersih.
+Keputusan: `bad_denominator` untuk nilai non-positif, hilang, atau <1% median wilayah (khusus balita ditimbang: <1.000); `denominator_volatility` untuk perubahan tahunan <0,25× atau >4× (turun >75% / naik >300%). Keduanya dipropagasikan ke setiap indikator turunan yang memakai penyebut tersebut; baris tidak dihapus. Audit: `notebooks/denominator_audit.md`.
+Konsekuensi: rasio turunan dari baris ber-flag tidak masuk analitik default; visualisasi yang memakai baris tersebut wajib menampilkan penanda. Ambang dapat diubah lewat config dan harus diuji.
+
 ## Template ADR baru
 ```
 ## ADR-00N · tanggal · status — judul

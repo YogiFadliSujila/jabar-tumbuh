@@ -1,9 +1,9 @@
-"""Galura Jabar API client.
+"""Galura Jabar API client with pluggable transports.
 
 The public portal sits behind Cloudflare and rejects the TLS fingerprint of
-plain ``httpx``/``requests`` clients. ``curl_cffi`` impersonates a recent
-Chrome build so the public API can be consumed with the same access a browser
-has. See ADR-006 for the trade-off and rate-limit policy.
+plain ``httpx`` clients. Local ingestion uses ``curl_cffi`` (an optional
+development dependency) to impersonate a recent Chrome build; Render never
+fetches Galura (ADR-008). See ADR-006 for the trade-off and rate-limit policy.
 """
 
 from __future__ import annotations
@@ -12,13 +12,21 @@ import logging
 import time
 from typing import Any, Protocol
 
-from curl_cffi import requests
-
 from app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
 
 JsonObject = dict[str, Any]
+
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "id-ID,id;q=0.9,en;q=0.8",
+    "Referer": "https://galura.jabarprov.go.id/",
+}
 
 
 class GaluraError(RuntimeError):
@@ -31,6 +39,10 @@ class GaluraAPIError(GaluraError):
 
 class GaluraTransientError(GaluraError):
     """A retryable transport or server error."""
+
+
+class HttpTransportError(GaluraError):
+    """The transport failed before an HTTP response was available."""
 
 
 class HttpResponse(Protocol):
@@ -52,6 +64,66 @@ class HttpSession(Protocol):
         params: dict[str, int | str] | None = None,
         timeout: float,
     ) -> HttpResponse: ...
+
+
+class CurlCffiSession:
+    """Browser-impersonating transport; curl_cffi is a dev-only dependency."""
+
+    def __init__(self) -> None:
+        from curl_cffi import requests as curl_requests
+
+        self._session = curl_requests.Session(impersonate="chrome")
+        self._request_error = curl_requests.exceptions.RequestException
+
+    def get(
+        self,
+        url: str,
+        *,
+        params: dict[str, int | str] | None = None,
+        timeout: float,
+    ) -> HttpResponse:
+        try:
+            return self._session.get(url, params=params, timeout=timeout)
+        except self._request_error as exc:
+            raise HttpTransportError(str(exc)) from exc
+
+
+class HttpxSession:
+    """Fallback transport; likely blocked by Cloudflare, but importable in prod."""
+
+    def __init__(self, timeout_seconds: float = 30.0) -> None:
+        import httpx
+
+        self._httpx = httpx
+        self._client = httpx.Client(
+            timeout=timeout_seconds,
+            follow_redirects=True,
+            headers=BROWSER_HEADERS,
+        )
+
+    def get(
+        self,
+        url: str,
+        *,
+        params: dict[str, int | str] | None = None,
+        timeout: float,
+    ) -> HttpResponse:
+        try:
+            return self._client.get(url, params=params, timeout=timeout)
+        except self._httpx.HTTPError as exc:
+            raise HttpTransportError(str(exc)) from exc
+
+
+def create_http_session() -> HttpSession:
+    """Prefer curl_cffi; fall back to httpx when the dev dependency is absent."""
+    try:
+        return CurlCffiSession()
+    except ImportError:
+        logger.warning(
+            "curl_cffi is not installed; falling back to httpx. "
+            "Install backend/requirements-dev.txt for local ingestion (ADR-008)."
+        )
+        return HttpxSession()
 
 
 class GaluraClient:
@@ -95,7 +167,7 @@ class GaluraClient:
             raise ValueError("per_page must be >= 1")
         if self._max_retries < 1:
             raise ValueError("max_retries must be >= 1")
-        self._session: HttpSession = session or requests.Session(impersonate="chrome")
+        self._session: HttpSession = session or create_http_session()
         self._last_request_at: float | None = None
 
     def fetch_page(self, api_url: str, page: int = 1) -> JsonObject:
@@ -164,7 +236,7 @@ class GaluraClient:
             self._throttle()
             try:
                 response = self._session.get(url, params=params, timeout=self._timeout)
-            except requests.exceptions.RequestException as exc:
+            except HttpTransportError as exc:
                 last_error = exc
             else:
                 if response.status_code == 200:

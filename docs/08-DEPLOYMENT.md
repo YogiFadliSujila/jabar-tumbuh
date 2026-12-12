@@ -12,7 +12,7 @@ Urutan: **Supabase → Render → Vercel → sambungkan CORS → sync pertama �
 
 ## 2. Render (API)
 1. Hubungkan repo GitHub; gunakan `render.yaml` (Blueprint) atau buat Web Service manual dengan: root `backend`, build `pip install -r requirements.txt`, start `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/health`.
-2. Set env: `APP_ENV=production`, `DATABASE_URL`, `CORS_ALLOW_ORIGINS` (domain Vercel, tanpa garis miring akhir), `ADMIN_TOKEN` (acak panjang), `CACHE_BACKEND` (+ `REDIS_URL` bila redis).
+2. Set env: `APP_ENV=production`, `DATABASE_URL`, `CORS_ALLOW_ORIGINS` (domain Vercel, tanpa garis miring akhir), `CACHE_BACKEND` (+ `REDIS_URL` bila redis), `SYNC_ENABLED=false`. Jangan set kredensial/URL Galura di Render — build hanya `requirements.txt`, tanpa `curl_cffi` (ADR-008).
 3. Pastikan `PYTHON_VERSION` sama dengan lokal.
 4. Setelah live: buka `/health` dan `/docs`.
 
@@ -22,8 +22,8 @@ Urutan: **Supabase → Render → Vercel → sambungkan CORS → sync pertama �
 3. `vercel.json` sudah memuat rewrite SPA.
 4. Perbarui `CORS_ALLOW_ORIGINS` di Render dengan domain produksi (dan domain preview bila diperlukan).
 
-## 4. Sinkronisasi pertama
-`POST /api/v1/admin/sync?dataset=all` dengan header `X-Admin-Token`, atau jalankan `make sync` dari mesin lokal yang menunjuk `DATABASE_URL` produksi. Periksa `meta/last-sync` dan jumlah baris per dataset.
+## 4. Sinkronisasi pertama (di luar Render)
+Di mesin lokal/CI: `make setup-dev`, isi `DATABASE_URL` produksi, lalu `make sync`. Jangan memanggil endpoint admin di Render (nonaktif). Periksa `meta/last-sync` dan jumlah baris per dataset. Fetch dari Render dilarang karena Cloudflare + kebijakan operasional (ADR-008).
 
 ## 5. Smoke test produksi (centang semua)
 - [ ] `/health` 200 · `/docs` terbuka
@@ -38,5 +38,5 @@ Urutan: **Supabase → Render → Vercel → sambungkan CORS → sync pertama �
 ## 6. Operasional
 - Rilis: merge ke `main` → deploy otomatis. Gunakan branch + PR; Vercel membuat preview.
 - Rollback: Render/Vercel mendukung deploy ulang versi sebelumnya; migrasi DB bersifat maju-saja → rancang migrasi yang aman.
-- Sinkronisasi terjadwal (opsional): GitHub Actions `schedule` memanggil endpoint admin (simpan token di GitHub Secrets).
+- Sinkronisasi terjadwal (opsional): GitHub Actions `schedule` menjalankan CLI sync (bukan endpoint Render) dengan `DATABASE_URL` di GitHub Secrets; pasang `requirements-dev.txt` di runner.
 - Pemantauan: log Render, health check; catat kegagalan sync di `meta.sync_run`.

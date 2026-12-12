@@ -7,8 +7,7 @@ pydantic-settings
 sqlalchemy
 psycopg[binary]
 httpx
-# Galura API is behind Cloudflare; curl_cffi impersonates a browser TLS stack (ADR-006)
-curl_cffi
+# Local ingestion only: curl_cffi is optional and lives in requirements-dev.in (ADR-008).
 tenacity
 pandas
 numpy

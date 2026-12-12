@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     )
 
     app_env: str = "development"
+    sync_enabled: bool = False
     galura_base_url: str = "https://galura.jabarprov.go.id/api/bigdata"
     galura_timeout_seconds: float = 30.0
     galura_per_page: int = 100
@@ -22,6 +23,12 @@ class Settings(BaseSettings):
     galura_min_interval_seconds: float = 0.5
     galura_retry_backoff_seconds: float = 1.0
     galura_retry_backoff_max_seconds: float = 8.0
+    # Quality flags (ADR-009/010): screening thresholds, not clinical limits.
+    over_100_estimate_max_pct: float = 200.0
+    bad_denominator_min_ratio: float = 0.01
+    bad_denominator_min_balita_ditimbang: int = 1000
+    denominator_volatility_min_ratio: float = 0.25
+    denominator_volatility_max_ratio: float = 4.0
 
 
 @lru_cache

@@ -1,4 +1,4 @@
-.PHONY: setup api web test lint fmt sync lock
+.PHONY: setup setup-dev api web test lint fmt sync lock
 
 ifeq ($(OS),Windows_NT)
 VENV_PY := .venv\Scripts\python.exe
@@ -8,9 +8,12 @@ endif
 
 PYTHON ?= python
 
-setup:        ## install backend dependencies into backend/.venv
+setup:        ## install production backend dependencies into backend/.venv
 	cd backend && $(PYTHON) -m venv .venv
 	cd backend && $(VENV_PY) -m pip install -r requirements.txt
+
+setup-dev: setup  ## add local-only ingestion/lock tooling (curl_cffi) to the venv
+	cd backend && $(VENV_PY) -m pip install -r requirements-dev.txt
 
 api:          ## run the API locally on port 8000
 	cd backend && $(VENV_PY) -m uvicorn app.main:app --reload --port 8000
@@ -38,8 +41,9 @@ endif
 fmt:          ## format backend code
 	cd backend && $(VENV_PY) -m ruff format .
 
-lock:         ## rebuild backend/requirements.txt (requires pip-tools)
+lock:         ## rebuild both lock files (requires pip-tools in the venv)
 	cd backend && $(VENV_PY) -m piptools compile --strip-extras --output-file=requirements.txt requirements.in
+	cd backend && $(VENV_PY) -m piptools compile --strip-extras --constraint=requirements.txt --output-file=requirements-dev.txt requirements-dev.in
 
-sync:         ## pull all Galura datasets into Supabase (Fase 2)
+sync:         ## local/CI only: pull Galura into Supabase (requires make setup-dev)
 	cd backend && $(VENV_PY) -m app.ingestion.run --all

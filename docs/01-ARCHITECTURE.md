@@ -2,11 +2,8 @@
 
 ## Diagram
 ```
-                 (hanya job sinkronisasi)
-Galura Jabar API ─────────────────────────┐
-                                          ▼
-                              FastAPI ingestion (Render)
-                              fetch → raw.snapshot → normalize → core.observation → mart.*
+Galura Jabar API ──▶ Sync job (lokal/CI, venv dev)
+                     fetch → raw.snapshot → normalize → core.observation → mart.*
                                           │
                                           ▼
                               Supabase Postgres  ◀───────────┐
@@ -17,7 +14,7 @@ React SPA (Vercel) ──HTTPS──▶ FastAPI read API (Render) ─▶ Cache (
 ```
 
 ## Prinsip
-1. **Read path bebas Galura.** Pengguna → API kita → cache → DB. Galura hanya dipanggil oleh sinkronisasi.
+1. **Read path bebas Galura.** Pengguna → API kita → cache → DB. Galura hanya dipanggil oleh job sync di luar Render (lokal/CI); Render tidak pernah fetch (ADR-008).
 2. **Idempoten.** Sinkronisasi dapat diulang tanpa efek samping (upsert pada kunci alami).
 3. **Raw dulu.** Simpan salinan mentah (`raw.snapshot`, jsonb + hash) sebelum transformasi → bisa diproses ulang tanpa memanggil Galura.
 4. **Satu model tidy.** `core.observation` (dataset, wilayah, tahun, kategori, nilai, flags).
@@ -30,7 +27,7 @@ React SPA (Vercel) ──HTTPS──▶ FastAPI read API (Render) ─▶ Cache (
 3. Simpan `raw.snapshot` → normalisasi (string→numeric, kode wilayah, kategori) → pasang flag kualitas → upsert `core.observation`.
 4. Jalankan job analitik (turunan, `mart.insight`, `mart.analytic_result`) bila ada perubahan data.
 5. Catat `meta.sync_run`; naikkan `data_version`.
-Pemicu: CLI (`make sync`), `POST /api/v1/admin/sync` (token), opsional GitHub Actions terjadwal (data tahunan → mingguan sudah cukup).
+Pemicu: CLI lokal/CI (`make sync`) dengan `make setup-dev`. `POST /api/v1/admin/sync` hanya untuk environment development dan nonaktif secara default; Render produksi tidak boleh fetch Galura (ADR-008). Opsional GitHub Actions terjadwal menjalankan CLI sync dengan secret DB.
 
 ## Alur permintaan
 Frontend → `GET /api/v1/...` → cek cache (`v1:{path}:{query terurut}:{data_version}`) → hit: kembalikan; miss: query DB → simpan ke cache (TTL `CACHE_TTL_SECONDS`) → kembalikan. Sertakan `ETag`/`Cache-Control` agar browser/CDN ikut menyimpan.

@@ -21,7 +21,6 @@ services:
         sync: false
       - key: CORS_ALLOW_ORIGINS
         sync: false
-      - key: ADMIN_TOKEN
-        sync: false
-      - key: GALURA_BASE_URL
-        value: https://galura.jabarprov.go.id/api/bigdata
+      # Render is read-only: never fetch Galura here (ADR-008).
+      - key: SYNC_ENABLED
+        value: "false"

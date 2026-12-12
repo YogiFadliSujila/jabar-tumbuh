@@ -24,15 +24,20 @@ Template proyek kerja untuk membangun dashboard interaktif dari 22 dataset Galur
 
 ```bash
 cp .env.example .env    # isi kredensial; .env tidak pernah di-commit
-make setup              # buat venv + pasang backend/requirements.txt
+make setup              # venv + dependensi produksi (requirements.txt)
+make setup-dev          # tambahan lokal: curl_cffi + pip-tools (ingestion/sync)
 make api                # http://localhost:8000/health
 make test
 make lint
-make lock               # regenerasi requirements.txt (butuh pip-tools di venv)
+make lock               # regenerasi requirements.txt + requirements-dev.txt
 ```
 
 Makefile memilih executable venv sesuai OS: `backend\.venv\Scripts\python.exe` di Windows,
 `backend/.venv/bin/python` di Linux/macOS. Target frontend otomatis dilewati sampai Fase 5.
+
+**Penting:** sinkronisasi Galura hanya dijalankan dari mesin lokal/CI dengan `make setup-dev`.
+Render hanya menjalankan API baca dan **tidak pernah** fetch Galura (ADR-008); `curl_cffi`
+tidak masuk `requirements.txt` produksi.
 
 ## Peta dokumen
 `AGENTS.md` aturan agent · `agent/` alur kerja, tugas, prompt, log · `docs/` panduan teknis & analitik · `config/datasets.yaml` manifest dataset.

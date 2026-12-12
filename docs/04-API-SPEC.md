@@ -24,7 +24,7 @@ Error seragam: `{"error": {"code": "invalid_param", "message": "...", "details":
 ## Endpoint
 **Operasional**
 - `GET /health` → `{status:"ok"}` (ringan, tanpa DB).
-- `POST /api/v1/admin/sync?dataset=<key|all>` → header `X-Admin-Token`; menjalankan sinkronisasi; membalas `sync_run` id.
+- `POST /api/v1/admin/sync?dataset=<key|all>` → **hanya development**; header `X-Admin-Token`; nonaktif di produksi (`SYNC_ENABLED=false`). Menjalankan sinkronisasi; membalas `sync_run` id. Produksi: sync dijalankan di lokal/CI (ADR-008).
 
 **Metadata**
 - `GET /api/v1/meta/datasets` → 22 indikator (key, judul, kelompok, peran, unit, arah, ketersediaan tahun).
