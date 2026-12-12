@@ -30,7 +30,7 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 ## Fase 2 — Database & Ingestion
 - [ ] T2.1 Buat proyek Supabase (manusia) & isi `DATABASE_URL`; jalankan `0001_init.sql`
 - [x] T2.2 Migrasi seed `meta.dataset` (dari `config/datasets.yaml`) dan `core.region`
-- [ ] T2.3 Modul `ingestion/fetch.py` (semua halaman, hash sumber)
+- [x] T2.3 Modul `ingestion/fetch.py` (semua halaman, hash sumber)
 - [ ] T2.4 `ingestion/normalize.py` (string→numeric, kategori, kode wilayah) + flag kualitas
   - Wajib: desimal koma/dot berbasis `value_type`; kasus ambigu diuji; nilai tak terurai = gagal keras.
   - Unit/tipe dari `config/datasets.yaml`, bukan kolom `satuan` API (tes persalinan = persen).

@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Database & Ingestion (T2.1 blocked)**
-- Tugas berikutnya: **T2.3** (fetch/normalize offline); T2.1 menunggu DB
+- Tugas berikutnya: **T2.4**
 - Blocker: **T2.1 menunggu proyek Supabase + `DATABASE_URL` dari manusia**
-- Terakhir diverifikasi: 2026-12-12 (T2.2)
+- Terakhir diverifikasi: 2026-12-12 (T2.3)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T2.3] fetch live/offline + hash snapshot — 2026-12-12
+Selesai: loader manifest (`Dataset`, `Region`), `fetch_dataset` dengan dua mode (live via klien pluggable; offline dari `data/raw`), hash SHA-256 kanonik, metadata/halaman/total_data; tes offline + fake client.
+File diubah: `backend/app/ingestion/manifest.py`, `backend/app/ingestion/fetch.py`, `backend/tests/test_fetch.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make test` → **21 passed**; loader 22 dataset/27 wilayah; fetch fixture 30 baris hash 64 char; hash tidak berubah saat urutan kunci JSON diacak, berubah saat nilai berubah.
+Asumsi/keputusan: mode offline memakai `data/raw` (bukan fetch ulang) untuk dev/tes; mode live hanya lokal/CI. `fetched_at` pada mode offline adalah waktu baca, bukan waktu unduh asli.
+Risiko/catatan: hash offline memakai baris; jika file raw ditulis ulang dengan urutan baris berbeda, hash berubah (kanonik per baris, bukan sortir baris). Snapshot `raw.snapshot` akan menyimpan hash ini.
+Berikutnya: T2.4 — normalisasi & flag kualitas.
+
 ### [T2.2] migrasi seed katalog & wilayah — 2026-12-12
 Selesai: `config/regions.yaml` (27 kab/kota, kode BPS) + generator SQL idempoten `0002_seed_catalog.sql` untuk `meta.dataset` (22) dan `core.region` (27); upsert aman diulang.
 File diubah: `config/regions.yaml`, `scripts/generate_seed_sql.py`, `supabase/migrations/0002_seed_catalog.sql`, `backend/tests/test_seed_sql.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
