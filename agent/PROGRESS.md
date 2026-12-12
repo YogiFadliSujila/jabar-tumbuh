@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **7 — Deploy (STOP & REVIEW 4)**
-- Tugas berikutnya: **menunggu persetujuan rilis**
-- Blocker: **gerbang STOP & REVIEW 4**
-- Terakhir diverifikasi: 2026-12-13 (produksi)
+- Fase aktif: **7 — Deploy (rilis disetujui)**
+- Tugas berikutnya: —
+- Blocker: —
+- Terakhir diverifikasi: 2026-12-13 (rilis produksi)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [RILIS] persetujuan produksi — 2026-12-13
+Selesai: rilis produksi disetujui manusia. Web <https://jabar-tumbuh.vercel.app/>, API <https://jabar-tumbuh.onrender.com>; 22 dataset/6.053 baris/13 insight; smoke test + Playwright produksi lulus.
+File diubah: `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: lihat entri T7.1–T7.5; working tree bersih.
+Asumsi/keputusan: T7.4 (sync terjadwal) tetap opsional; CSV ditahan; CSP ditunda.
+Risiko/catatan: free tier bisa tidur/jeda; jalankan `make sync` lokal/CI untuk memperbarui data; tinjau ulang ToS sebelum penggunaan komersial.
+Berikutnya: operasional rutin (sync, pemantauan).
+
 ### [T7.1–T7.5] deploy produksi & smoke test — 2026-12-13
 Selesai: API live di `https://jabar-tumbuh.onrender.com`, web di `https://jabar-tumbuh.vercel.app/`; CORS produksi diperbaiki ke origin Vercel; smoke test HTTP, e2e Playwright produksi, QA browser, dan README diperbarui.
 File diubah: `README.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

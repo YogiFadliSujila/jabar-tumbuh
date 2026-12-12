@@ -82,4 +82,4 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T7.3 Atur CORS produksi; smoke test; sync produksi pertama
 - [ ] T7.4 (Opsional) jadwal sync berkala via GitHub Actions
 - [x] T7.5 Finalisasi README, halaman Metodologi, catatan lisensi & sumber
-- [ ] **STOP & REVIEW 4** — menunggu persetujuan rilis
+- [x] **STOP & REVIEW 4** — rilis disetujui 2026-12-13
