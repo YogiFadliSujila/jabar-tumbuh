@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **0 — Bootstrap**
-- Tugas berikutnya: **T0.5**
+- Fase aktif: **0 — Bootstrap (gerbang terpenuhi)**
+- Tugas berikutnya: **T1.1** (Fase 1 — Penemuan & Profil Data)
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T0.4)
+- Terakhir diverifikasi: 2026-12-12 (T0.5 + gerbang Fase 0)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T0.5] CI lint & test — 2026-12-12
+Selesai: workflow GitHub Actions untuk push ke `main`, pull request, dan dispatch manual; job backend Python 3.12 dengan cache pip, install `requirements.txt`, `ruff check`, `ruff format --check`, dan `pytest`.
+File diubah: `.github/workflows/ci.yml` (baru), `.github/workflows/.gitkeep` (dihapus), `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: YAML di-parse dengan PyYAML (kunci `on` terbaca `True` sesuai YAML 1.1 — GitHub memakai YAML 1.2); perintah CI dijalankan lokal via `make lint` & `make test` → lulus (1 passed). Workflow belum dieksekusi di GitHub karena repo belum punya remote.
+Asumsi/keputusan: versi action dikunci `actions/checkout@v7.0.1` dan `actions/setup-python@v7.1.0` (rilis terbaru dicek via GitHub API 2026-12-12); hanya job backend karena frontend di-scaffold Fase 5.
+Risiko/catatan: bukti hijau di runner baru didapat setelah repo di-push; peringatan deprecation TestClient httpx2 tetap ada.
+Berikutnya: gerbang Fase 0 — cek struktur, status git bersih, `.env` tidak ter-track. Lalu Fase 1 (T1.1).
+
 ### [T0.4] konfigurasi lint & test + Makefile lintas-platform — 2026-12-12
 Selesai: konfigurasi ruff & pytest di `backend/pyproject.toml`; Makefile mendeteksi OS untuk executable venv; target `setup`, `api`, `web`, `test`, `lint`, `fmt`, `lock`, `sync`; target frontend otomatis dilewati sampai `frontend/package.json` ada.
 File diubah: `Makefile`, `backend/pyproject.toml`, `README.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

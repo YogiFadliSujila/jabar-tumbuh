@@ -6,7 +6,7 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T0.2 Buat venv backend; `pip-compile`/freeze `requirements.in` → `requirements.txt`
 - [x] T0.3 `backend/app/main.py` minimal + endpoint `/health` + tes
 - [x] T0.4 Konfigurasi `ruff`, `pytest`; `make lint` & `make test` berjalan
-- [ ] T0.5 CI sederhana di `.github/workflows/ci.yml` (lint + test)
+- [x] T0.5 CI sederhana di `.github/workflows/ci.yml` (lint + test)
 
 ## Fase 1 — Penemuan & Profil Data
 - [ ] T1.1 Klien HTTP Galura (httpx, timeout, retry) + temukan parameter paginasi
