@@ -25,7 +25,7 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T1.11 Audit & aturan `bad_denominator` (balita ditimbang, ibu hamil, bayi lahir) + propagasi
 - [x] T1.12 Lengkapi konsistensi stunting: MAE, P90, max |selisih|, daftar wilayah-tahun menyimpang
 - [x] T1.13 Matriks ketersediaan indikator × tahun; perbarui status C15/C16
-- [ ] T1.14 Tahan fitur unduh CSV sampai ketentuan penggunaan diperiksa manusia
+- [x] T1.14 Tahan fitur unduh CSV sampai ketentuan penggunaan diperiksa manusia
 
 ## Fase 2 — Database & Ingestion
 - [ ] T2.1 Buat proyek Supabase (manusia) & isi `DATABASE_URL`; jalankan `0001_init.sql`

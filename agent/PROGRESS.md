@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Persiapan (tindak lanjut 8 syarat review)**
-- Tugas berikutnya: **T1.14**
+- Tugas berikutnya: **T2.1** (blocked) / **T2.2–T2.4** bisa disiapkan tanpa DB
 - Blocker: **T2.1 menunggu proyek Supabase + `DATABASE_URL` dari manusia**
-- Terakhir diverifikasi: 2026-12-12 (T1.13)
+- Terakhir diverifikasi: 2026-12-12 (T1.14)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.14] tahan fitur CSV — 2026-12-12
+Selesai: fitur unduh CSV dinyatakan **TAHAN** sampai ketentuan penggunaan Galura diperiksa manusia; catatan ditambahkan ke katalog data, panduan frontend, dan backlog (T5.9). Tidak ada endpoint/unduhan baru.
+File diubah: `docs/02-DATA-CATALOG.md`, `docs/07-FRONTEND-GUIDE.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: pencarian `CSV|unduh|download` → tidak ada implementasi; hanya catatan penundaan dan syarat review.
+Asumsi/keputusan: tabel Data Explorer tetap boleh dibangun; ekspor data mentah ditahan sampai izin/klarifikasi Diskominfo atau keputusan manusia setelah review ToS.
+Risiko/catatan: fitur ini bisa diminta lagi di Fase 5; jangan diaktifkan tanpa persetujuan eksplisit.
+Berikutnya: T2.x — siapkan migrasi/seed/ingestion yang tidak membutuhkan DB; T2.1 menunggu kredensial Supabase.
+
 ### [T1.13] matriks ketersediaan & status C15/C16 — 2026-12-12
 Selesai: script matriks indikator × tahun (2005–2025) dengan penanda sel tidak lengkap; jendela chart dihitung. C15 K1/K4/K6 lengkap hanya **2022–2024**; C16 FE1/FE3 lengkap 27 wilayah hanya **2013–2018**. Status kandidat C15/C16 diperbarui + catatan ketersediaan.
 File diubah: `scripts/availability_matrix.py`, `notebooks/availability_matrix.md`, `notebooks/availability_matrix.json`, `docs/02-DATA-CATALOG.md`, `docs/06-CHART-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

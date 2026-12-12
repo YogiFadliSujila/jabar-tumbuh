@@ -27,7 +27,7 @@ frontend/src/
 5. **Layanan Ibu & Bayi** — C15–C17, C20.
 6. **Kapasitas** — C18–C19.
 7. **Kualitas Data & Metodologi** — C06, C07, sumber, definisi, keterbatasan, tanggal sinkronisasi, tautan dataset.
-8. **Data Explorer** — tabel terfilter + unduh CSV (hanya dari API kita).
+8. **Data Explorer** — tabel terfilter; tombol **unduh CSV ditahan** sampai ketentuan penggunaan Galura diperiksa manusia (syarat review 8). Jangan menambahkan endpoint/unduhan sebelum itu.
 Filter global (tahun, wilayah, indikator) disimpan di **query string URL** agar tautan bisa dibagikan.
 
 ## Komponen `InsightChart` (kontrak)
