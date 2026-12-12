@@ -40,7 +40,9 @@ def hit_payload(cached_payload: dict[str, Any]) -> dict[str, Any]:
 
 def set_cache_headers(response: Response, *, hit: bool) -> None:
     response.headers["X-Cache"] = "HIT" if hit else "MISS"
-    response.headers["Cache-Control"] = f"public, max-age={get_settings().cache_ttl_seconds}"
+    response.headers["Cache-Control"] = (
+        f"public, max-age={get_settings().http_cache_max_age_seconds}"
+    )
 
 
 def etag(payload: dict[str, Any]) -> str:
