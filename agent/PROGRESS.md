@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **0 — Bootstrap**
-- Tugas berikutnya: **T0.3**
+- Tugas berikutnya: **T0.4**
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T0.2)
+- Terakhir diverifikasi: 2026-12-12 (T0.3)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T0.3] endpoint health & tes kontrak — 2026-12-12
+Selesai: aplikasi FastAPI minimal dengan `GET /health` (tanpa DB) dan skema respons `HealthResponse`; tes kontrak pertama.
+File diubah: `backend/app/__init__.py`, `backend/app/main.py`, `backend/app/schemas/__init__.py`, `backend/app/schemas/health.py`, `backend/tests/test_health.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `python -m pytest tests/test_health.py -q` → `1 passed`; status 200, `content-type: application/json`, body `{"status":"ok"}`.
+Asumsi/keputusan: `/health` di root (bukan `/api/v1`) sesuai `docs/04-API-SPEC.md`; versi app `0.1.0`.
+Risiko/catatan: FastAPI 0.168/Starlette 1.10 memunculkan peringatan deprecation `httpx` → `httpx2` pada TestClient; belum diubah karena `httpx` masih dipakai klien ingestion. Peringatan loop scope pytest-asyncio akan dikonfigurasi di T0.4.
+Berikutnya: T0.4 — konfigurasi ruff/pytest dan target `make`.
+
 ### [T0.2] venv backend & lock dependensi — 2026-12-12
 Selesai: venv `backend/.venv` (Python 3.12.1) dibuat; dependensi dari `requirements.in` dipasang dan dikunci ke `backend/requirements.txt` via pip-tools 7.7.0.
 File diubah: `backend/requirements.txt` (baru), `agent/TASKS.md`, `agent/PROGRESS.md`.

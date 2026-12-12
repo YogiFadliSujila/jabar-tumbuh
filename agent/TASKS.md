@@ -4,7 +4,7 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 ## Fase 0 — Bootstrap
 - [x] T0.1 `git init`, commit awal template, pastikan `.env` di-ignore
 - [x] T0.2 Buat venv backend; `pip-compile`/freeze `requirements.in` → `requirements.txt`
-- [ ] T0.3 `backend/app/main.py` minimal + endpoint `/health` + tes
+- [x] T0.3 `backend/app/main.py` minimal + endpoint `/health` + tes
 - [ ] T0.4 Konfigurasi `ruff`, `pytest`; `make lint` & `make test` berjalan
 - [ ] T0.5 CI sederhana di `.github/workflows/ci.yml` (lint + test)
 
