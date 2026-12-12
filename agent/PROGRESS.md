@@ -4,14 +4,22 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 ## Status saat ini
 - Fase aktif: **2 — Database & Ingestion (T2.1 blocked)**
 - Tugas berikutnya: **T2.8** verifikasi view di DB; **T2.1** buat Supabase
-- Blocker: **T2.1/T2.5 integrasi DB menunggu Supabase + `DATABASE_URL`**
-- Terakhir diverifikasi: 2026-12-12 (T2.7 unit)
+- Blocker: **T2.1/T2.5/T2.8 integrasi DB menunggu Supabase + `DATABASE_URL`**
+- Terakhir diverifikasi: 2026-12-12 (T2.8 SQL review)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T2.8] view indikator turunan (SQL) — 2026-12-12
+Selesai: migrasi `0003_derived_views.sql` berisi 10 view: stunting hitung-ulang, gizi buruk/underweight/diare per penyebut, cakupan Fe, komplikasi per 100, posyandu aktif, BBLR absolut, rasio kapasitas, ketersediaan indikator, dan baris ber-flag. Semua view membawa flags pembilang+penyebut.
+File diubah: `supabase/migrations/0003_derived_views.sql`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: review SQL manual (join wilayah+tahun+kategori, pembagian nol dijaga `case when >0`, `create or replace`); **belum dieksekusi ke Postgres**. Tidak ada tes SQL otomatis karena DB belum ada.
+Asumsi/keputusan: view memakai `category=''` untuk dataset tanpa kategori; rasio memakai penyebut `balita_ditimbang_count`/`ibu_hamil_count`/`bayi_lahir_count`; baris ber-flag tidak difilter.
+Risiko/catatan: sintaks/tipe view harus diverifikasi di DB; jika ada error, perbaiki migrasi sebelum diterapkan ke produksi (belum ada DB produksi).
+Berikutnya: T2.9 — dokumentasi skema.
+
 ### [T2.7] tes ingestion & integrasi Postgres — 2026-12-12
 Selesai: tes normalisasi/flag/penolakan baris (sudah ada) + `test_ingestion_db.py` yang menguji sync dua kali (success lalu skipped) dan jumlah baris, otomatis skip bila `TEST_DATABASE_URL` tidak ada.
 File diubah: `backend/tests/test_ingestion_db.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
