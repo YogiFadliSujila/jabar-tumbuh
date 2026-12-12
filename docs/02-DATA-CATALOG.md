@@ -75,7 +75,7 @@ Hasil audit (`scripts/audit_denominators.py`, `notebooks/denominator_audit.md`):
 ### Uji konsistensi stunting (2026-12-12)Rumus: `stunting_count / balita_ditimbang_count × 100` vs `stunting_pct` pada wilayah+tahun yang sama. Skrip: `scripts/check_stunting_consistency.py`; laporan: `notebooks/consistency_stunting.md`.
 
 - 162 pasangan tersedia untuk irisan **2019–2024**; 2 pasangan dikecualikan karena penyebut tidak masuk akal: **Kuningan 2021 = 62** dan **Cirebon 2021 = 142** balita ditimbang (nilai lain minimal 6.615). Nilai ini wajib ber-flag kualitas.
-- n=160: median resmi **6,42%**, median hitung-ulang **7,05%**, selisih median **−0,44 pp**, MAE **1,15 pp**, maks |selisih| **10,58 pp**; Pearson **r=0,941**; 137/160 (85,6%) dalam ±2 pp.
+- n=160: median resmi **6,42%**, median hitung-ulang **7,05%**, selisih median **−0,44 pp**, MAE **1,15 pp**, P90 |selisih| **3,05 pp**, maks |selisih| **10,58 pp**; Pearson **r=0,941**; 137/160 (85,6%) dalam ±2 pp. **23 wilayah-tahun** memiliki |selisih| > 2 pp; daftar lengkap di `notebooks/consistency_stunting.md`.
 - Rasio median penyebut implisit/aktual **1,094** → `balita_ditimbang_count` mendekati, tetapi bukan identik dengan penyebut yang dipakai angka resmi.
 - Tahun 2020 paling menyimpang (selisih median −1,94 pp; 13/27 dalam ±2 pp). Jangan mengaitkan dengan pandemi tanpa bukti.
 - **Keputusan analitik:** chart outcome memakai `stunting_pct` resmi; hitung-ulang hanya alat uji kualitas. Jangan mengganti angka resmi dengan hitung-ulang.

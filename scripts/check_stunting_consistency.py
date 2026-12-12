@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import math
 import statistics
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,6 +23,7 @@ logger = logging.getLogger("check_stunting_consistency")
 # Every other district/city has at least 6,615 weighed toddlers (2020); values
 # below 1,000 are treated as reporting errors and excluded from the main stats.
 MIN_PLAUSIBLE_DENOMINATOR = 1_000
+DEVIATION_THRESHOLD_PP = 2.0
 
 VALUE_FIELDS = {
     "stunting_pct": "persentase_balita_stunting",
@@ -83,6 +85,16 @@ def pearson(xs: list[float], ys: list[float]) -> float | None:
     return covariance / denominator if denominator else None
 
 
+def percentile(values: list[float], fraction: float) -> float:
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * fraction
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    if lower == upper:
+        return ordered[lower]
+    return ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower)
+
+
 def summarize(pairs: list[dict[str, Any]]) -> dict[str, Any]:
     diffs = [pair["reported_pct"] - pair["computed_pct"] for pair in pairs]
     if not diffs:
@@ -99,6 +111,7 @@ def summarize(pairs: list[dict[str, Any]]) -> dict[str, Any]:
         "mean_diff_pct": round(statistics.mean(diffs), 4),
         "mae_pct": round(statistics.mean(absolute), 4),
         "median_abs_diff_pct": round(statistics.median(absolute), 4),
+        "p90_abs_diff_pct": round(percentile(absolute, 0.9), 4),
         "max_abs_diff_pct": round(max(absolute), 4),
         "within_1pp": sum(value <= 1 for value in absolute),
         "within_2pp": sum(value <= 2 for value in absolute),
@@ -133,6 +146,7 @@ def render_markdown(result: dict[str, Any]) -> str:
         f"median hitung-ulang: **{metrics['median_computed_pct']:.2f}%**.",
         f"- Selisih median: **{metrics['median_diff_pct']:+.2f} poin persen**; "
         f"MAE **{metrics['mae_pct']:.2f} pp**; "
+        f"P90 |selisih| **{metrics['p90_abs_diff_pct']:.2f} pp**; "
         f"maks |selisih| **{metrics['max_abs_diff_pct']:.2f} pp**.",
         f"- Dalam ±1 pp: {metrics['within_1pp']}/{metrics['n']}; "
         f"±2 pp: {metrics['within_2pp']}/{metrics['n']}; "
@@ -174,18 +188,22 @@ def render_markdown(result: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Selisih terbesar (di luar penyebut ekstrem)",
+            f"## Wilayah-tahun menyimpang (|selisih| > {DEVIATION_THRESHOLD_PP:.0f} pp)",
+            "",
+            f"Ambang {DEVIATION_THRESHOLD_PP:.0f} pp dipilih untuk review; bukan batas statistik.",
             "",
             "| Wilayah | Tahun | Resmi | Hitung ulang | Selisih |",
             "|---|---:|---:|---:|---:|",
         ]
     )
-    for item in result["worst"]:
+    for item in result["deviations"]:
         lines.append(
             f"| {item['nama_kabupaten_kota']} | {item['tahun']} | "
             f"{item['reported_pct']:.2f}% | {item['computed_pct']:.2f}% | "
             f"{item['diff_pct']:+.2f} |"
         )
+    if not result["deviations"]:
+        lines.append("| — | — | — | — | — |")
     lines.extend(
         [
             "",
@@ -248,7 +266,11 @@ def main(argv: list[str] | None = None) -> int:
         str(year): summarize([pair for pair in pairs if pair["tahun"] == year])
         for year in sorted({pair["tahun"] for pair in pairs})
     }
-    worst = sorted(pairs, key=lambda pair: abs(pair["diff_pct"]), reverse=True)[:10]
+    deviations = sorted(
+        [pair for pair in pairs if abs(pair["diff_pct"]) > DEVIATION_THRESHOLD_PP],
+        key=lambda pair: abs(pair["diff_pct"]),
+        reverse=True,
+    )
     result = {
         "generated_at": datetime.now(UTC).isoformat(),
         "pairs_total": len(pairs) + len(excluded),
@@ -256,7 +278,8 @@ def main(argv: list[str] | None = None) -> int:
         "metrics": summarize(pairs),
         "by_year": by_year,
         "excluded": excluded,
-        "worst": [
+        "deviation_threshold_pp": DEVIATION_THRESHOLD_PP,
+        "deviations": [
             {
                 key: pair[key]
                 for key in (
@@ -268,7 +291,7 @@ def main(argv: list[str] | None = None) -> int:
                     "diff_pct",
                 )
             }
-            for pair in worst
+            for pair in deviations
         ],
     }
 
@@ -279,10 +302,12 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
     logger.info(
-        "Pairs %d, used %d, excluded %d; wrote %s and %s",
+        "Pairs %d, used %d, excluded %d, deviations > %.0f pp: %d; wrote %s and %s",
         result["pairs_total"],
         result["metrics"]["n"],
         len(excluded),
+        DEVIATION_THRESHOLD_PP,
+        len(deviations),
         args.output_md,
         args.output_json,
     )

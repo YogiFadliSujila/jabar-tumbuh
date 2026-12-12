@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:50:44.598050+00:00",
+  "generated_at": "2026-12-12T16:09:38.738228+00:00",
   "pairs_total": 162,
   "years": [
     2019,
@@ -17,6 +17,7 @@
     "mean_diff_pct": -0.9252,
     "mae_pct": 1.1499,
     "median_abs_diff_pct": 0.5062,
+    "p90_abs_diff_pct": 3.0507,
     "max_abs_diff_pct": 10.5804,
     "within_1pp": 110,
     "within_2pp": 137,
@@ -33,6 +34,7 @@
       "mean_diff_pct": -0.5758,
       "mae_pct": 1.032,
       "median_abs_diff_pct": 0.5471,
+      "p90_abs_diff_pct": 2.3638,
       "max_abs_diff_pct": 6.3911,
       "within_1pp": 19,
       "within_2pp": 24,
@@ -48,6 +50,7 @@
       "mean_diff_pct": -2.4835,
       "mae_pct": 2.9469,
       "median_abs_diff_pct": 2.4792,
+      "p90_abs_diff_pct": 5.6777,
       "max_abs_diff_pct": 10.5804,
       "within_1pp": 6,
       "within_2pp": 13,
@@ -63,6 +66,7 @@
       "mean_diff_pct": -1.178,
       "mae_pct": 1.4784,
       "median_abs_diff_pct": 0.9866,
+      "p90_abs_diff_pct": 3.0613,
       "max_abs_diff_pct": 8.5479,
       "within_1pp": 13,
       "within_2pp": 21,
@@ -78,6 +82,7 @@
       "mean_diff_pct": -0.5351,
       "mae_pct": 0.5765,
       "median_abs_diff_pct": 0.3891,
+      "p90_abs_diff_pct": 1.3601,
       "max_abs_diff_pct": 2.5402,
       "within_1pp": 23,
       "within_2pp": 26,
@@ -93,6 +98,7 @@
       "mean_diff_pct": -0.2505,
       "mae_pct": 0.3428,
       "median_abs_diff_pct": 0.1761,
+      "p90_abs_diff_pct": 1.0373,
       "max_abs_diff_pct": 1.9018,
       "within_1pp": 23,
       "within_2pp": 27,
@@ -108,6 +114,7 @@
       "mean_diff_pct": -0.5469,
       "mae_pct": 0.5469,
       "median_abs_diff_pct": 0.4194,
+      "p90_abs_diff_pct": 0.9073,
       "max_abs_diff_pct": 2.5879,
       "within_1pp": 26,
       "within_2pp": 26,
@@ -140,7 +147,8 @@
       "diff_pct": -10708.949859154929
     }
   ],
-  "worst": [
+  "deviation_threshold_pp": 2.0,
+  "deviations": [
     {
       "kode_kabupaten_kota": "3277",
       "nama_kabupaten_kota": "KOTA CIMAHI",
@@ -220,6 +228,110 @@
       "reported_pct": 9.94,
       "computed_pct": 14.025201881267193,
       "diff_pct": -4.085201881267194
+    },
+    {
+      "kode_kabupaten_kota": "3202",
+      "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+      "tahun": 2020,
+      "reported_pct": 6.89,
+      "computed_pct": 10.80828435917279,
+      "diff_pct": -3.91828435917279
+    },
+    {
+      "kode_kabupaten_kota": "3209",
+      "nama_kabupaten_kota": "KABUPATEN CIREBON",
+      "tahun": 2020,
+      "reported_pct": 13.89,
+      "computed_pct": 17.763555817108855,
+      "diff_pct": -3.873555817108855
+    },
+    {
+      "kode_kabupaten_kota": "3276",
+      "nama_kabupaten_kota": "KOTA DEPOK",
+      "tahun": 2021,
+      "reported_pct": 3.51,
+      "computed_pct": 7.150807968372165,
+      "diff_pct": -3.6408079683721652
+    },
+    {
+      "kode_kabupaten_kota": "3206",
+      "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
+      "tahun": 2020,
+      "reported_pct": 18.97,
+      "computed_pct": 22.459233978005308,
+      "diff_pct": -3.489233978005309
+    },
+    {
+      "kode_kabupaten_kota": "3204",
+      "nama_kabupaten_kota": "KABUPATEN BANDUNG",
+      "tahun": 2020,
+      "reported_pct": 15.77,
+      "computed_pct": 12.289623139273532,
+      "diff_pct": 3.4803768607264676
+    },
+    {
+      "kode_kabupaten_kota": "3275",
+      "nama_kabupaten_kota": "KOTA BEKASI",
+      "tahun": 2019,
+      "reported_pct": 10.69,
+      "computed_pct": 7.244882842398953,
+      "diff_pct": 3.4451171576010466
+    },
+    {
+      "kode_kabupaten_kota": "3208",
+      "nama_kabupaten_kota": "KABUPATEN KUNINGAN",
+      "tahun": 2020,
+      "reported_pct": 7.98,
+      "computed_pct": 10.986914414881484,
+      "diff_pct": -3.006914414881484
+    },
+    {
+      "kode_kabupaten_kota": "3277",
+      "nama_kabupaten_kota": "KOTA CIMAHI",
+      "tahun": 2019,
+      "reported_pct": 9.06,
+      "computed_pct": 12.035196230027244,
+      "diff_pct": -2.975196230027244
+    },
+    {
+      "kode_kabupaten_kota": "3216",
+      "nama_kabupaten_kota": "KABUPATEN BEKASI",
+      "tahun": 2020,
+      "reported_pct": 4.27,
+      "computed_pct": 7.195940239839084,
+      "diff_pct": -2.9259402398390844
+    },
+    {
+      "kode_kabupaten_kota": "3278",
+      "nama_kabupaten_kota": "KOTA TASIKMALAYA",
+      "tahun": 2024,
+      "reported_pct": 17.08,
+      "computed_pct": 19.667915857428124,
+      "diff_pct": -2.5879158574281256
+    },
+    {
+      "kode_kabupaten_kota": "3278",
+      "nama_kabupaten_kota": "KOTA TASIKMALAYA",
+      "tahun": 2022,
+      "reported_pct": 12.65,
+      "computed_pct": 15.190248901113717,
+      "diff_pct": -2.540248901113717
+    },
+    {
+      "kode_kabupaten_kota": "3210",
+      "nama_kabupaten_kota": "KABUPATEN MAJALENGKA",
+      "tahun": 2020,
+      "reported_pct": 5.29,
+      "computed_pct": 7.769245774885173,
+      "diff_pct": -2.4792457748851726
+    },
+    {
+      "kode_kabupaten_kota": "3202",
+      "nama_kabupaten_kota": "KABUPATEN SUKABUMI",
+      "tahun": 2021,
+      "reported_pct": 7.33,
+      "computed_pct": 9.52194487399866,
+      "diff_pct": -2.1919448739986596
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Uji Konsistensi Stunting
 
-Dibuat: 2026-12-12T15:50:44.598050+00:00.
+Dibuat: 2026-12-12T16:09:38.738228+00:00.
 Rumus: `stunting_count / balita_ditimbang_count x 100` dibandingkan dengan `stunting_pct` pada wilayah+tahun yang sama.
 
 ## Ringkasan
@@ -8,7 +8,7 @@ Rumus: `stunting_count / balita_ditimbang_count x 100` dibandingkan dengan `stun
 - Pasangan total: **162**; dipakai: **160**; dikecualikan: **2**.
 - Tahun irisan: 2019, 2020, 2021, 2022, 2023, 2024.
 - Median persen resmi: **6.42%**; median hitung-ulang: **7.05%**.
-- Selisih median: **-0.44 poin persen**; MAE **1.15 pp**; maks |selisih| **10.58 pp**.
+- Selisih median: **-0.44 poin persen**; MAE **1.15 pp**; P90 |selisih| **3.05 pp**; maks |selisih| **10.58 pp**.
 - Dalam ±1 pp: 110/160; ±2 pp: 137/160; ±5 pp: 154/160.
 - Korelasi Pearson: **0.941**.
 - Rasio median penyebut implisit/aktual: **1.094**.
@@ -31,7 +31,9 @@ Ambang: < 1.000 balita ditimbang (nilai lain minimal 6.615).
 - 3208 KABUPATEN KUNINGAN 2021: balita ditimbang=62.0, stunting=3665.0, pct resmi=5.37.
 - 3209 KABUPATEN CIREBON 2021: balita ditimbang=142.0, stunting=15220.0, pct resmi=9.36.
 
-## Selisih terbesar (di luar penyebut ekstrem)
+## Wilayah-tahun menyimpang (|selisih| > 2 pp)
+
+Ambang 2 pp dipilih untuk review; bukan batas statistik.
 
 | Wilayah | Tahun | Resmi | Hitung ulang | Selisih |
 |---|---:|---:|---:|---:|
@@ -45,6 +47,19 @@ Ambang: < 1.000 balita ditimbang (nilai lain minimal 6.615).
 | KOTA BOGOR | 2020 | 7.65% | 12.40% | -4.75 |
 | KABUPATEN CIAMIS | 2020 | 11.24% | 15.72% | -4.48 |
 | KOTA CIMAHI | 2021 | 9.94% | 14.03% | -4.09 |
+| KABUPATEN SUKABUMI | 2020 | 6.89% | 10.81% | -3.92 |
+| KABUPATEN CIREBON | 2020 | 13.89% | 17.76% | -3.87 |
+| KOTA DEPOK | 2021 | 3.51% | 7.15% | -3.64 |
+| KABUPATEN TASIKMALAYA | 2020 | 18.97% | 22.46% | -3.49 |
+| KABUPATEN BANDUNG | 2020 | 15.77% | 12.29% | +3.48 |
+| KOTA BEKASI | 2019 | 10.69% | 7.24% | +3.45 |
+| KABUPATEN KUNINGAN | 2020 | 7.98% | 10.99% | -3.01 |
+| KOTA CIMAHI | 2019 | 9.06% | 12.04% | -2.98 |
+| KABUPATEN BEKASI | 2020 | 4.27% | 7.20% | -2.93 |
+| KOTA TASIKMALAYA | 2024 | 17.08% | 19.67% | -2.59 |
+| KOTA TASIKMALAYA | 2022 | 12.65% | 15.19% | -2.54 |
+| KABUPATEN MAJALENGKA | 2020 | 5.29% | 7.77% | -2.48 |
+| KABUPATEN SUKABUMI | 2021 | 7.33% | 9.52% | -2.19 |
 
 ## Interpretasi
 
