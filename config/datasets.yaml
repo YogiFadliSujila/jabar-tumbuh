@@ -2,7 +2,7 @@
 # Sumber: daftar-dataset-stunting-gizi.md (dibersihkan). Status 'schema_verified: true' = struktur sudah dicek langsung ke API.
 # Fase 1 WAJIB memverifikasi sisanya lalu memperbarui file ini (value_field, category_field, tahun).
 base_url: https://galura.jabarprov.go.id/api/bigdata
-pagination: {per_page_observed: 100, note: 'Respons memuat pagination{page,per_page,total_page,total_data,has_next}. Nama parameter query untuk halaman BELUM diverifikasi - temukan di Fase 1 dan catat di docs/02-DATA-CATALOG.md.'}
+pagination: {per_page_observed: 100, note: 'VERIFIED 2026-12-12: parameter query page & per_page. per_page=300 mengembalikan 297 baris dalam 1 halaman; per_page=0 -> 500, page=0 -> validation error. Klien default per_page=100 + throttle 0,5 dtk.'}
 datasets:
   - seq: 1
     key: stunting_pct

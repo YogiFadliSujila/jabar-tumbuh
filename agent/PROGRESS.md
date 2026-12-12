@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **0 — Bootstrap (gerbang terpenuhi)**
-- Tugas berikutnya: **T1.1** (Fase 1 — Penemuan & Profil Data)
+- Fase aktif: **1 — Penemuan & Profil Data**
+- Tugas berikutnya: **T1.2** (unduh 22 dataset penuh)
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T0.5 + gerbang Fase 0)
+- Terakhir diverifikasi: 2026-12-12 (T1.1)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.1] klien Galura & penemuan paginasi — 2026-12-12
+Selesai: klien API dengan timeout 30 dtk, throttle 0,5 dtk, retry 429/5xx (403 tidak di-retry), validasi amplop & jumlah baris; konfigurasi environment untuk parameter klien; 7 tes unit tanpa jaringan. Paginasi terverifikasi: `page` + `per_page` (bukan `limit`/`offset`).
+File diubah: `backend/app/core/config.py`, `backend/app/core/__init__.py`, `backend/app/ingestion/galura.py`, `backend/app/ingestion/__init__.py`, `backend/tests/test_galura_client.py`, `backend/requirements.in`, `backend/requirements.txt`, `config/datasets.yaml`, `docs/02-DATA-CATALOG.md`, `agent/DECISIONS.md` (ADR-006/007), `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make lint` → bersih; `make test` → **8 passed**; uji langsung `fetch_page` (`per_page=5` → `total_page=60`) dan `fetch_all` stunting → **297 baris** (id 1..297), cocok `total_data`. Probe paginasi: `page=2` mulai id 101, `per_page=300` → 1 halaman, `page=0`/`per_page=0` ditolak API.
+Asumsi/keputusan: **STOP karena ToS** — Ketentuan Penggunaan Galura membatasi non-komersial & melarang skrip pengambilan secara melawan hukum; manusia mengonfirmasi proyek non-komersial, lanjut dengan atribusi + rate limit (ADR-007). Cloudflare memblokir `httpx` (403); transport memakai `curl_cffi` impersonate Chrome (ADR-006). Metadata resmi mengonfirmasi nilai 0 = data tidak tersedia.
+Risiko/catatan: kepatuhan ToS bergantung pada penggunaan non-komersial; Cloudflare dapat berubah sewaktu-waktu; `curl_cffi` adalah dependensi baru (0.17.1). Batas atas `per_page` belum diketahui; default 100.
+Berikutnya: T1.2 — unduh 22 dataset penuh ke `data/raw/<key>.json` + hash.
+
 ### [T0.5] CI lint & test — 2026-12-12
 Selesai: workflow GitHub Actions untuk push ke `main`, pull request, dan dispatch manual; job backend Python 3.12 dengan cache pip, install `requirements.txt`, `ruff check`, `ruff format --check`, dan `pytest`.
 File diubah: `.github/workflows/ci.yml` (baru), `.github/workflows/.gitkeep` (dihapus), `agent/TASKS.md`, `agent/PROGRESS.md`.

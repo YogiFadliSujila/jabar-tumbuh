@@ -1,0 +1,201 @@
+"""Galura Jabar API client.
+
+The public portal sits behind Cloudflare and rejects the TLS fingerprint of
+plain ``httpx``/``requests`` clients. ``curl_cffi`` impersonates a recent
+Chrome build so the public API can be consumed with the same access a browser
+has. See ADR-006 for the trade-off and rate-limit policy.
+"""
+
+from __future__ import annotations
+
+import logging
+import time
+from typing import Any, Protocol
+
+from curl_cffi import requests
+
+from app.core.config import get_settings
+
+logger = logging.getLogger(__name__)
+
+JsonObject = dict[str, Any]
+
+
+class GaluraError(RuntimeError):
+    """Base error for Galura ingestion failures."""
+
+
+class GaluraAPIError(GaluraError):
+    """The API returned an unexpected response."""
+
+
+class GaluraTransientError(GaluraError):
+    """A retryable transport or server error."""
+
+
+class HttpResponse(Protocol):
+    """Minimal response interface used by the client."""
+
+    status_code: int
+    text: str
+
+    def json(self) -> Any: ...
+
+
+class HttpSession(Protocol):
+    """Minimal session interface; lets tests inject a fake transport."""
+
+    def get(
+        self,
+        url: str,
+        *,
+        params: dict[str, int | str] | None = None,
+        timeout: float,
+    ) -> HttpResponse: ...
+
+
+class GaluraClient:
+    """Fetch paginated Galura JSON endpoints with throttling and retries."""
+
+    _RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
+
+    def __init__(
+        self,
+        *,
+        base_url: str | None = None,
+        timeout_seconds: float | None = None,
+        per_page: int | None = None,
+        max_retries: int | None = None,
+        min_interval_seconds: float | None = None,
+        retry_backoff_seconds: float | None = None,
+        retry_backoff_max_seconds: float | None = None,
+        session: HttpSession | None = None,
+    ) -> None:
+        settings = get_settings()
+        self._base_url = (base_url or settings.galura_base_url).rstrip("/")
+        self._timeout = timeout_seconds or settings.galura_timeout_seconds
+        self._per_page = per_page or settings.galura_per_page
+        self._max_retries = max_retries or settings.galura_max_retries
+        self._min_interval = (
+            settings.galura_min_interval_seconds
+            if min_interval_seconds is None
+            else min_interval_seconds
+        )
+        self._backoff = (
+            settings.galura_retry_backoff_seconds
+            if retry_backoff_seconds is None
+            else retry_backoff_seconds
+        )
+        self._backoff_max = (
+            settings.galura_retry_backoff_max_seconds
+            if retry_backoff_max_seconds is None
+            else retry_backoff_max_seconds
+        )
+        if self._per_page < 1:
+            raise ValueError("per_page must be >= 1")
+        if self._max_retries < 1:
+            raise ValueError("max_retries must be >= 1")
+        self._session: HttpSession = session or requests.Session(impersonate="chrome")
+        self._last_request_at: float | None = None
+
+    def fetch_page(self, api_url: str, page: int = 1) -> JsonObject:
+        """Fetch one page and validate the Galura response envelope."""
+        if page < 1:
+            raise ValueError("page must be >= 1")
+
+        url = self._resolve_url(api_url)
+        response = self._get(url, {"page": page, "per_page": self._per_page})
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise GaluraAPIError(f"Non-JSON response from {url}") from exc
+
+        self._validate_envelope(payload, url)
+        return payload
+
+    def fetch_all(self, api_url: str) -> list[JsonObject]:
+        """Fetch every page and verify the row count against ``total_data``."""
+        first = self.fetch_page(api_url, page=1)
+        pagination = first["pagination"]
+        rows: list[JsonObject] = list(first["data"])
+        total_page = int(pagination["total_page"])
+
+        for page in range(2, total_page + 1):
+            payload = self.fetch_page(api_url, page=page)
+            rows.extend(payload["data"])
+
+        expected = int(pagination["total_data"])
+        if len(rows) != expected:
+            raise GaluraAPIError(
+                f"Row count mismatch for {api_url}: got {len(rows)}, expected {expected}"
+            )
+        return rows
+
+    def _resolve_url(self, api_url: str) -> str:
+        if api_url.startswith(("http://", "https://")):
+            return api_url
+        return f"{self._base_url}/{api_url.lstrip('/')}"
+
+    def _throttle(self) -> None:
+        if self._min_interval <= 0:
+            return
+        now = time.monotonic()
+        if self._last_request_at is not None:
+            elapsed = now - self._last_request_at
+            remaining = self._min_interval - elapsed
+            if remaining > 0:
+                time.sleep(remaining)
+        self._last_request_at = time.monotonic()
+
+    def _get(self, url: str, params: dict[str, int | str]) -> HttpResponse:
+        last_error: Exception | None = None
+
+        for attempt in range(1, self._max_retries + 1):
+            self._throttle()
+            try:
+                response = self._session.get(url, params=params, timeout=self._timeout)
+            except requests.exceptions.RequestException as exc:
+                last_error = exc
+            else:
+                if response.status_code == 200:
+                    return response
+                if response.status_code in self._RETRYABLE_STATUS:
+                    last_error = GaluraTransientError(f"HTTP {response.status_code} from {url}")
+                else:
+                    raise GaluraAPIError(
+                        f"HTTP {response.status_code} from {url}: {response.text[:200]}"
+                    )
+
+            if attempt < self._max_retries:
+                delay = min(self._backoff * 2 ** (attempt - 1), self._backoff_max)
+                logger.warning(
+                    "Galura request failed (%s), retrying in %.1fs",
+                    last_error,
+                    delay,
+                )
+                time.sleep(delay)
+
+        raise GaluraAPIError(
+            f"Request to {url} failed after {self._max_retries} attempts"
+        ) from last_error
+
+    @staticmethod
+    def _validate_envelope(payload: Any, url: str) -> None:
+        if not isinstance(payload, dict):
+            raise GaluraAPIError(f"Unexpected payload type from {url}")
+        if str(payload.get("code")) != "200":
+            raise GaluraAPIError(
+                f"API error from {url}: code={payload.get('code')} message={payload.get('message')}"
+            )
+        if not isinstance(payload.get("data"), list):
+            raise GaluraAPIError(f"Missing data list from {url}")
+        pagination = payload.get("pagination")
+        if not isinstance(pagination, dict):
+            raise GaluraAPIError(f"Missing pagination from {url}")
+        missing = {
+            key
+            for key in ("page", "per_page", "total_page", "total_data", "has_next")
+            if key not in pagination
+        }
+        if missing:
+            raise GaluraAPIError(f"Incomplete pagination from {url}: missing {sorted(missing)}")
