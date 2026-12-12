@@ -17,6 +17,23 @@ Template proyek kerja untuk membangun dashboard interaktif dari 22 dataset Galur
 - Menyetujui gerbang fase: setelah profil data (Fase 1), daftar insight/chart (Fase 3), UI (Fase 5), dan deploy (Fase 7).
 - Memutuskan perubahan stack/skema yang diminta agent.
 
+## Prasyarat & perintah pengembangan
+- Python 3.12 (venv proyek: `backend/.venv`).
+- GNU Make. Windows: `winget install --id ezwinports.make --exact` lalu buka terminal baru.
+- Git.
+
+```bash
+cp .env.example .env    # isi kredensial; .env tidak pernah di-commit
+make setup              # buat venv + pasang backend/requirements.txt
+make api                # http://localhost:8000/health
+make test
+make lint
+make lock               # regenerasi requirements.txt (butuh pip-tools di venv)
+```
+
+Makefile memilih executable venv sesuai OS: `backend\.venv\Scripts\python.exe` di Windows,
+`backend/.venv/bin/python` di Linux/macOS. Target frontend otomatis dilewati sampai Fase 5.
+
 ## Peta dokumen
 `AGENTS.md` aturan agent · `agent/` alur kerja, tugas, prompt, log · `docs/` panduan teknis & analitik · `config/datasets.yaml` manifest dataset.
 

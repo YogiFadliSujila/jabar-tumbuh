@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **0 — Bootstrap**
-- Tugas berikutnya: **T0.4**
+- Tugas berikutnya: **T0.5**
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T0.3)
+- Terakhir diverifikasi: 2026-12-12 (T0.4)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T0.4] konfigurasi lint & test + Makefile lintas-platform — 2026-12-12
+Selesai: konfigurasi ruff & pytest di `backend/pyproject.toml`; Makefile mendeteksi OS untuk executable venv; target `setup`, `api`, `web`, `test`, `lint`, `fmt`, `lock`, `sync`; target frontend otomatis dilewati sampai `frontend/package.json` ada.
+File diubah: `Makefile`, `backend/pyproject.toml`, `README.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: GNU Make 4.4.1 (winget `ezwinports.make`); `make lint` → "All checks passed!" + "5 files already formatted" + skip frontend; `make test` → `1 passed` (peringatan deprecation TestClient httpx/httpx2 tetap muncul).
+Asumsi/keputusan: pip-tools tidak dimasukkan ke requirements runtime; hanya dibutuhkan untuk `make lock` (sudah terpasang di venv lokal). Perintah frontend memakai `--if-present` dan guard wildcard.
+Risiko/catatan: developer Windows perlu terminal baru agar PATH `make` aktif; `make sync` belum bisa dijalankan sampai Fase 2; peringatan Starlette `httpx2` dipantau saat upgrade.
+Berikutnya: T0.5 — CI lint + test.
+
 ### [T0.3] endpoint health & tes kontrak — 2026-12-12
 Selesai: aplikasi FastAPI minimal dengan `GET /health` (tanpa DB) dan skema respons `HealthResponse`; tes kontrak pertama.
 File diubah: `backend/app/__init__.py`, `backend/app/main.py`, `backend/app/schemas/__init__.py`, `backend/app/schemas/health.py`, `backend/tests/test_health.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
