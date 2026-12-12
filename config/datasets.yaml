@@ -156,7 +156,7 @@ datasets:
     schema_verified: true
     value_field: persentase_pemberian_asi
     years: [2018, 2025]
-    notes: "VERIFIED 2026-12-12. value_field=persentase_pemberian_asi; 216 baris = 27 x 8 tahun; 4 nilai >100% (maks 172,32); 1 nilai nol. Satuan API ORANG."
+    notes: "VERIFIED 2026-12-12. value_field=persentase_pemberian_asi; 216 baris = 27 x 8 tahun; 4 nilai >100% (maks 172,32); 1 nilai nol. Satuan API PERSEN."
   - seq: 11
     key: bblr_pct
     title: "Persentase BBLR per Kabupaten/Kota"
