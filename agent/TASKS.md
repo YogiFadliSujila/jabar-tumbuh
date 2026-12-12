@@ -77,9 +77,9 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T6.3 Audit aksesibilitas & keamanan (checklist `09-QUALITY-AND-TESTING.md`)
 
 ## Fase 7 — Deploy
-- [ ] T7.1 Deploy API ke Render (blueprint) + health check
-- [ ] T7.2 Deploy frontend ke Vercel + `VITE_API_BASE_URL`
-- [ ] T7.3 Atur CORS produksi; smoke test; sync produksi pertama
+- [x] T7.1 Deploy API ke Render (blueprint) + health check
+- [x] T7.2 Deploy frontend ke Vercel + `VITE_API_BASE_URL`
+- [x] T7.3 Atur CORS produksi; smoke test; sync produksi pertama
 - [ ] T7.4 (Opsional) jadwal sync berkala via GitHub Actions
-- [ ] T7.5 Finalisasi README, halaman Metodologi, catatan lisensi & sumber
-- [ ] **STOP & REVIEW 4**
+- [x] T7.5 Finalisasi README, halaman Metodologi, catatan lisensi & sumber
+- [ ] **STOP & REVIEW 4** — menunggu persetujuan rilis

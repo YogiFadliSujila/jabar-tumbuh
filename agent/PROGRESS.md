@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **7 — Deploy (menunggu URL manusia)**
-- Tugas berikutnya: **T7.1/T7.2** — Render & Vercel; lalu smoke test
-- Blocker: **URL/akun deploy dari manusia**
-- Terakhir diverifikasi: 2026-12-13 (smoke test siap)
+- Fase aktif: **7 — Deploy (STOP & REVIEW 4)**
+- Tugas berikutnya: **menunggu persetujuan rilis**
+- Blocker: **gerbang STOP & REVIEW 4**
+- Terakhir diverifikasi: 2026-12-13 (produksi)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T7.1–T7.5] deploy produksi & smoke test — 2026-12-13
+Selesai: API live di `https://jabar-tumbuh.onrender.com`, web di `https://jabar-tumbuh.vercel.app/`; CORS produksi diperbaiki ke origin Vercel; smoke test HTTP, e2e Playwright produksi, QA browser, dan README diperbarui.
+File diubah: `README.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: smoke test lulus (22 dataset, 27 wilayah, 13 insight, cache HIT, preflight CORS 200, web 200); `PLAYWRIGHT_BASE_URL=https://jabar-tumbuh.vercel.app npm run test:e2e` → **9 passed**; `/docs` 200; header keamanan Vercel aktif; 0 panggilan Galura dari browser. Data 6.053 baris/`data_version=47`.
+Asumsi/keputusan: DB Supabase dev dipakai sebagai DB produksi (satu proyek); sync dilakukan lokal (bukan Render); `SYNC_ENABLED=false`.
+Risiko/catatan: free tier Render/Supabase bisa tidur/jeda; jadwal sync belum dibuat; CSP belum; pantau cold start.
+Berikutnya: **STOP & REVIEW 4** — persetujuan rilis.
+
 ### [T7-prep] smoke test produksi — 2026-12-13
 Selesai: `scripts/smoke_test.py` memeriksa `/health`, 22 dataset, 27 wilayah, 13 insight, data-quality, cache HIT, CORS preflight terhadap URL web, HTML frontend, dan tidak ada referensi Galura di HTML.
 File diubah: `scripts/smoke_test.py`, `agent/PROGRESS.md`.

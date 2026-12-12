@@ -4,6 +4,12 @@ Template proyek kerja untuk membangun dashboard interaktif dari 22 dataset Galur
 
 **Alur:** Galura API → (sinkronisasi) → Supabase Postgres → cache → FastAPI (Render) → React (Vercel)
 
+## Live
+- Web: <https://jabar-tumbuh.vercel.app/>
+- API: <https://jabar-tumbuh.onrender.com> · Dokumentasi: <https://jabar-tumbuh.onrender.com/docs>
+- Sumber data: Galura Jabar, Pemerintah Provinsi Jawa Barat. 22 dataset, 6.053 baris, 13 insight tervalidasi (sync 12 Desember 2026).
+- Penggunaan non-komersial; atribusi wajib. Unduh CSV ditahan sampai ketentuan penggunaan diperiksa.
+
 ## Mulai dari folder ini
 1. Salin folder ke lokasi kerja, lalu `git init` dan commit pertama (`chore: initial template`).
 2. Buat repo GitHub (privat/publik) dan push — Render & Vercel men-deploy dari repo.
@@ -44,4 +50,4 @@ tidak masuk `requirements.txt` produksi.
 `AGENTS.md` aturan agent · `agent/` alur kerja, tugas, prompt, log · `docs/` panduan teknis & analitik · `config/datasets.yaml` manifest dataset.
 
 ## Status
-Lihat `agent/PROGRESS.md`.
+Lihat `agent/PROGRESS.md`. Deploy: web Vercel, API Render, DB Supabase; smoke test produksi lulus 2026-12-13 (22 dataset, 27 wilayah, cache HIT, CORS, tanpa panggilan Galura dari browser).
