@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **1 — Penemuan & Profil Data**
-- Tugas berikutnya: **T1.7**
+- Tugas berikutnya: **T1.8**
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T1.6)
+- Terakhir diverifikasi: 2026-12-12 (T1.7)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.7] lisensi & metadata 22 dataset — 2026-12-12
+Selesai: skrip pengambil metadata `/api/datasets/{slug}` untuk 22 dataset; tabel produsen/klasifikasi/status/skor/tanggal diperbarui. Semua dataset `klasifikasi=public`, `validate=approve`, `data_score_status=sangat_baik`, produsen DINAS KESEHATAN, **tanpa field lisensi per-dataset**; Ketentuan Penggunaan portal (non-komersial, atribusi) berlaku.
+File diubah: `scripts/fetch_dataset_metadata.py`, `notebooks/dataset_metadata.md`, `notebooks/dataset_metadata.json`, `docs/02-DATA-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: script → 22/22 metadata, tanpa error; semua `klasifikasi=public`; halaman Ketentuan Penggunaan dibaca 2026-12-12; `make lint` bersih.
+Asumsi/keputusan: `klasifikasi=public` tidak otomatis berarti lisensi terbuka; syarat portal tetap berlaku. Tidak ada lisensi per-dataset yang bisa dicatat.
+Risiko/catatan: pembatasan non-komersial & larangan pengambilan melawan hukum (ADR-007); tinjau ulang sebelum deploy publik/komersial. Metadata diperbarui sampai 2026-11-04; data tahun 2024/2025.
+Berikutnya: T1.8 — simpan fixture kecil per dataset.
+
 ### [T1.6] uji konsistensi stunting — 2026-12-12
 Selesai: skrip + laporan uji `stunting_count / balita_ditimbang_count x 100` vs `stunting_pct`; 162 pasangan 2019-2024, 2 penyebut ekstrem (Kuningan 62, Cirebon 142 pada 2021) dikeluarkan dan dicatat.
 File diubah: `scripts/check_stunting_consistency.py`, `notebooks/consistency_stunting.md`, `notebooks/consistency_stunting.json`, `docs/02-DATA-CATALOG.md`, `config/datasets.yaml`, `agent/TASKS.md`, `agent/PROGRESS.md`.

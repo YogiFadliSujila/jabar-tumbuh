@@ -75,7 +75,7 @@ Halaman Ketentuan Penggunaan: <https://galura.jabarprov.go.id/ketentuan-pengguna
 - Portal menyatakan diri sebagai **portal data terbuka** resmi Pemerintah Provinsi Jawa Barat (mendukung Satu Data Indonesia, UU 14/2008 Keterbukaan Informasi Publik).
 - Ketentuan memberikan hak penggunaan **non-komersial dan pribadi**; penggunaan komersial memerlukan izin Diskominfo.
 - Ketentuan melarang skrip/robot/perayap untuk mengambil data **secara melawan hukum**, serta mengganggu/menonaktifkan fitur situs. API publik disediakan portal, tetapi akses otomatis harus sopan dan sesuai tujuan.
-- Tidak ada field lisensi per-dataset di tab Metadata (hanya produsen, definisi, frekuensi, dimensi).
+- Tidak ada field lisensi per-dataset di tab Metadata maupun endpoint `/api/datasets/{slug}`. Metadata 22 dataset (ditarik 2026-12-12): **semua `klasifikasi=public`, `validate=approve`, `data_score_status=sangat_baik`**, produsen **DINAS KESEHATAN**; tidak ada field `license`. Tabel bukti: `notebooks/dataset_metadata.md` / `.json`; skrip: `scripts/fetch_dataset_metadata.py`. `klasifikasi=public` bukan lisensi terbuka — Ketentuan Penggunaan portal tetap berlaku.
 - **Keputusan proyek:** pemilik proyek mengonfirmasi penggunaan **non-komersial** (2026-12-12). Atribusi "Sumber: Galura Jabar (Pemerintah Provinsi Jawa Barat)" + tanggal sinkronisasi wajib tampil di UI. Risiko & batasan dicatat di ADR-007. Tinjau ulang sebelum deploy publik/komersial.
 
 ## Hasil profil (Fase 1, 2026-12-12)

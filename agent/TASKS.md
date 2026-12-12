@@ -15,7 +15,7 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T1.4 Verifikasi 20 dataset yang belum `schema_verified`; perbarui `config/datasets.yaml`
 - [x] T1.5 Tulis hasil profil ke `docs/02-DATA-CATALOG.md` §Hasil profil + daftar masalah kualitas
 - [x] T1.6 Cek konsistensi: `stunting_pct` vs `stunting_count / balita_ditimbang_count`
-- [ ] T1.7 Catat lisensi/syarat penggunaan tiap dataset
+- [x] T1.7 Catat lisensi/syarat penggunaan tiap dataset
 - [ ] T1.8 Simpan fixture kecil per dataset
 - [ ] **STOP & REVIEW 1**
 
