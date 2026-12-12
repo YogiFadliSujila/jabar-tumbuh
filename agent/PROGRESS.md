@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **3 — Analitik & Penemuan Insight**
-- Tugas berikutnya: **T3.4/T3.5** (insight log & status chart), lalu T3.6
+- Tugas berikutnya: **T3.6** — modul analytics + `mart.insight`, lalu STOP & REVIEW 2
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (EDA + robustness)
+- Terakhir diverifikasi: 2026-12-12 (T3.4/T3.5)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T3.4–T3.5] insight log & status chart — 2026-12-12
+Selesai: `agent/INSIGHT_LOG.md` berisi **13 validated** + 2 candidate; `docs/06-CHART-CATALOG.md` memberi status approved/rejected + alasan untuk 22 chart.
+File diubah: `agent/INSIGHT_LOG.md`, `docs/06-CHART-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: setiap angka dirujuk ke `notebooks/eda_phase3.md`/`eda_robustness.md`; temuan null (sanitasi/BBLR/layanan/kapasitas) tetap validated sebagai bukti tidak adanya asosiasi robust; chart approved: C01,C02,C03,C04,C06,C07,C08,C15,C16,C20,C22.
+Asumsi/keputusan: C05/C09/C10/C11/C12/C13/C14/C17/C18/C19/C21 rejected untuk iterasi ini dengan alasan tertulis; C15/C16 dibatasi jendela data.
+Risiko/catatan: keputusan chart harus disetujui manusia di STOP & REVIEW 2 sebelum UI. `mart.insight` belum diisi (T3.6).
+Berikutnya: T3.6 — modul analytics yang menyimpan insight tervalidasi ke `mart.insight`.
+
 ### [T3.1–T3.3] EDA & uji ketahanan — 2026-12-12
 Selesai: EDA dari DB (tren, ketimpangan, perubahan, beban, korelasi, layanan, kapasitas, guncangan) + uji ketahanan panel (pooled, within-region, two-way wilayah+tahun). Artefak: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, JSON masing-masing.
 File diubah: `scripts/eda_phase3.py`, `scripts/eda_robustness.py`, `notebooks/eda_phase3.md`, `notebooks/eda_phase3.json`, `notebooks/eda_robustness.md`, `notebooks/eda_robustness.json`, `agent/TASKS.md`, `agent/PROGRESS.md`.

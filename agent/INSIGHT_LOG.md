@@ -1,21 +1,190 @@
 # INSIGHT LOG — Daftar Temuan Bernilai
 Satu entri per temuan. **Judul adalah kalimat temuan** (bukan "Grafik stunting per tahun"). Status: `candidate` → `validated` | `rejected`.
 Temuan yang `validated` dimasukkan ke `mart.insight` oleh modul `analytics/`.
-
-## Template
-```
-### INS-000 — <kalimat temuan, mengandung angka/arah>
-- Status: candidate | validated | rejected
-- Pertanyaan: …
-- Data/indikator: <dataset_key, tahun, filter>
-- Metode: <mis. Spearman rho, Gini per tahun, k-means k=4, selisih 2019→2024>
-- Hasil: <angka kunci, n, CI/efek>
-- Uji ketahanan: <hasil tanpa baris ber-flag; tanpa outlier; periode berbeda>
-- Batasan: <data administratif? ekologis? n kecil? proxy denominator?>
-- Implikasi/aksi: <keputusan apa yang terbantu>
-- Chart terkait: <ID di 06-CHART-CATALOG.md>
-- Referensi kode: <path skrip/query>
-```
+Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `scripts/eda_phase3.py`, `scripts/eda_robustness.py`. Data: DB hasil sync 2026-12-12; 27 kab/kota; stunting resmi `stunting_pct`.
 
 ## Entri
-(belum ada)
+### INS-001 — Median stunting turun 4,02 poin persen (2019→2024), tetapi tidak seragam
+- Status: validated
+- Pertanyaan: Bagaimana tren stunting Jawa Barat?
+- Data/indikator: `stunting_pct`, 2019–2024, 27 wilayah; baris `suspect_zero` dikeluarkan.
+- Metode: median per tahun, IQR, rata-rata berbobot `balita_ditimbang_count`; perubahan 2019→2024.
+- Hasil: median **7,60% → 3,58%** (−4,02 pp; n=27); rata-rata berbobot **6,93% → 5,25%**; median 2014 10,43% → 2024 3,58% (−6,85 pp). **21/27 membaik, 6/27 memburuk**.
+- Uji ketahanan: median dan berbobot searah; rentang 2014–2024 juga turun; tanpa baris ber-flag.
+- Batasan: data administratif, bukan prevalensi survei; 2020 naik tajam (lihat INS-003); agregat wilayah.
+- Implikasi/aksi: tren provinsi membaik, tetapi rata-rata menutupi kelompok yang memburuk.
+- Chart terkait: C01, C03
+- Referensi kode: `scripts/eda_phase3.py` (§Tren), `notebooks/eda_robustness.md`.
+
+### INS-002 — Ketimpangan relatif antarkabupaten/kota melebar saat median turun
+- Status: validated
+- Pertanyaan: Apakah kesenjangan antardaerah menyempit?
+- Data/indikator: `stunting_pct`, 2019 dan 2024, n=27.
+- Metode: CV, Gini, rasio P90/P10 per tahun; median.
+- Hasil: CV **0,525 → 0,744**; Gini **0,2675 → 0,3851**; P90/P10 **3,09 → 5,68**. Median turun 7,60%→3,58%.
+- Uji ketahanan: ukuran alternatif (CV/Gini/P90/P10) searah; bukan akibat dua nol 2014 (tidak ada di 2024); tanpa flag.
+- Batasan: n=27, Gini bias pada n kecil; nilai relatif, bukan absolut; data administratif.
+- Implikasi/aksi: keberhasilan menurunkan median tidak otomatis menutup gap; daerah ekor atas perlu perhatian khusus.
+- Chart terkait: C04
+- Referensi kode: `scripts/eda_phase3.py` (§Tren/ketimpangan), `notebooks/eda_robustness.md`.
+
+### INS-003 — Lonjakan stunting 2020 (+2,54 pp) sejalan dengan kenaikan jumlah kasus, bukan penurunan penimbangan
+- Status: validated
+- Pertanyaan: Apakah guncangan 2020 terlihat dan apa polanya?
+- Data/indikator: `stunting_pct`, `stunting_count`, `balita_ditimbang_count`, 2019→2020, n=27.
+- Metode: median perubahan per wilayah; korelasi Spearman perubahan count/pct dan weighed/pct.
+- Hasil: median Δpct **+2,54 pp**, **19/27 memburuk**; median Δcount **+1.698**, naik 18/27; median Δbalita ditimbang **−23.738**, turun 24/27. rho Δcount–Δpct **0,80**; rho Δweighed–Δpct **0,08**. Tahun 2021 berbalik: median −2,11 pp.
+- Uji ketahanan: pola count vs pct kuat; penurunan penyebut tidak menjelaskan kenaikan rate; 2021 reversal.
+- Batasan: data administratif; tidak bisa menyimpulkan sebab (pandemi/kualitas laporan) tanpa bukti tambahan.
+- Implikasi/aksi: 2020 perlu anotasi khusus di chart tren; jangan menafsirkan kenaikan sebagai prevalensi murni.
+- Chart terkait: C20, C06
+- Referensi kode: `scripts/eda_robustness.py` (§Guncangan 2020).
+
+### INS-004 — Arah perubahan daerah sangat divergen: 6 wilayah memburuk saat 21 membaik
+- Status: validated
+- Pertanyaan: Siapa membaik/memburuk paling banyak 2019→2024?
+- Data/indikator: `stunting_pct`, 2019 dan 2024, n=27.
+- Metode: selisih poin persen per wilayah; median perubahan; peringkat.
+- Hasil: median −2,17 pp; membaik 21, memburuk 6. Terbaik: **Pangandaran −19,72 pp** (21,67→1,95), **Indramayu −12,90** (15,39→2,49), Kota Bekasi −7,80, Kota Cimahi −6,30. Terburuk: **Garut +6,87** (4,80→11,67), **Kota Tasikmalaya +6,13** (10,95→17,08), Kota Bandung +2,32, Kota Cirebon +1,83, Kab. Bandung +1,55.
+- Uji ketahanan: memakai median dan nilai resmi; perubahan ekstrem dicek terhadap flag (tidak ber-flag kualitas inti).
+- Batasan: dua titik waktu; perubahan besar bisa mencerminkan revisi/metode, bukan hanya kejadian nyata.
+- Implikasi/aksi: prioritas pengawasan daerah yang memburuk; validasi lapangan untuk perubahan ekstrem.
+- Chart terkait: C03
+- Referensi kode: `scripts/eda_phase3.py` (§Perubahan), `scripts/eda_robustness.py`.
+
+### INS-005 — Tingkat dan beban stunting menunjuk daerah berbeda; hanya 3 wilayah masuk top-5 keduanya
+- Status: validated
+- Pertanyaan: Daerah mana yang perlu prioritas: tingkat tinggi atau beban besar?
+- Data/indikator: `stunting_pct`, `stunting_count`, 2024.
+- Metode: peringkat persen dan jumlah; irisan top-5.
+- Hasil: Kota Tasikmalaya tertinggi **17,08%** tetapi 7.190 kasus; Garut **11,67%/21.806**; Bandung **8,87%/21.362**; Bogor terendah **1,91%** tetapi **7.722 kasus**. Top-5 tingkat ∩ beban: **Garut, Sukabumi, Tasikmalaya**.
+- Uji ketahanan: memakai angka resmi 2024; tidak memakai hitungan mentah lintas wilayah untuk klaim risiko.
+- Batasan: `stunting_count` bergantung pada cakupan penimbangan; bukan populasi balita.
+- Implikasi/aksi: kebijakan tingkat (prevalensi) dan beban (jumlah anak) perlu daftar prioritas terpisah.
+- Chart terkait: C08
+- Referensi kode: `scripts/eda_robustness.py` (§Beban vs tingkat).
+
+### INS-006 — Underweight dan stunting bergerak bersama, tetapi bukan bukti hubungan independen
+- Status: validated
+- Pertanyaan: Seberapa kuat underweight (BB/U) berkaitan dengan stunting?
+- Data/indikator: `mart.v_underweight_pct` vs `stunting_pct`, 2019–2024; 158 pasangan.
+- Metode: Spearman pooled, within-region, two-way (wilayah+tahun).
+- Hasil: pooled **rho 0,679**; within-region **0,307**; two-way **0,369** (p≈2e-6).
+- Uji ketahanan: konsisten di tiga pendekatan; flag kualitas dikeluarkan.
+- Batasan: keduanya indikator kekurangan gizi dan memakai penyebut penimbangan yang sama; bukan determinan independen.
+- Implikasi/aksi: gunakan sebagai sinyal beban gizi berganda, bukan klaim sebab-akibat.
+- Chart terkait: C13 (dan C11 bila diperluas)
+- Referensi kode: `scripts/eda_robustness.py`.
+
+### INS-007 — Asosiasi BBLR dengan stunting hilang setelah kontrol wilayah dan tahun
+- Status: validated
+- Pertanyaan: Apakah BBLR berkaitan dengan stunting?
+- Data/indikator: `bblr_pct` vs `stunting_pct`, 2019–2024; 154 pasangan.
+- Metode: Spearman pooled/within-region/two-way; cross-section 2024.
+- Hasil: 2024 rho **0,425** (n=26, p=0,030); pooled 0,221; within-region **−0,142** (p=0,079); two-way **0,030** (p=0,711).
+- Uji ketahanan: asosiasi cross-section tidak bertahan pada kontrol wilayah+tahun.
+- Batasan: data ekologis; BBLR dan stunting berbagi faktor ibu/layanan; tidak boleh diklaim sebab-akibat.
+- Implikasi/aksi: jangan menjadikan BBLR sebagai prediktor utama tanpa analisis lanjutan; tampilkan sebagai hipotesis bila dipakai.
+- Chart terkait: C11 (rejected/limited), C13
+- Referensi kode: `scripts/eda_robustness.py`.
+
+### INS-008 — Tidak ada asosiasi sanitasi–stunting yang bertahan setelah kontrol tahun
+- Status: validated
+- Pertanyaan: Apakah sanitasi layak berkaitan dengan stunting?
+- Data/indikator: `sanitasi_layak_pct` vs `stunting_pct`, 2019–2024; 293 pasangan.
+- Metode: Spearman pooled/within-region/two-way.
+- Hasil: pooled **−0,248** (p<0,001); within-region **−0,337**; two-way **+0,068** (p=0,246). Cross-section 2024 −0,167 (p=0,406).
+- Uji ketahanan: sinyal negatif hilang saat tren tahun dikontrol; tidak konsisten.
+- Batasan: agregat kab/kota; sanitasi "layak" menurut definisi administratif; ekologis.
+- Implikasi/aksi: chart sanitasi–stunting cross-section berisiko menyesatkan; sajikan sebagai eksplorasi dengan catatan, atau tolak.
+- Chart terkait: C10 (rejected)
+- Referensi kode: `scripts/eda_robustness.py`.
+
+### INS-009 — Cakupan ANC K4 dan persalinan fasyankes tidak berkorelasi robust dengan stunting
+- Status: validated
+- Pertanyaan: Apakah layanan ibu hamil berkaitan dengan stunting?
+- Data/indikator: `anc_visit_pct` K4, `persalinan_fasyankes_pct` vs `stunting_pct`, 2019–2024.
+- Metode: Spearman two-way (wilayah+tahun); cross-section 2024 semua nilai.
+- Hasil: ANC K4 two-way **−0,069** (p=0,381); persalinan **−0,043** (p=0,656); 2024 cross-section ANC −0,165 (p=0,411), persalinan −0,237 (p=0,235).
+- Uji ketahanan: tidak ada arah konsisten; CI lebar; n kecil.
+- Batasan: cakupan layanan bukan kualitas layanan; indikator >100% (estimasi) dan data administratif.
+- Implikasi/aksi: jangan mengklaim layanan ibu hamil sebagai penjelas tunggal stunting; perlu analisis per wilayah/waktu.
+- Chart terkait: C17 (rejected), C15 (deskriptif tetap)
+- Referensi kode: `scripts/eda_robustness.py`.
+
+### INS-010 — Cakupan tablet Fe1 lebih tinggi dari Fe3 dengan gap median 7,48 poin persen (2018)
+- Status: validated
+- Pertanyaan: Seberapa besar kesenjangan cakupan antar-jenis tablet Fe?
+- Data/indikator: `mart.v_fe_coverage`, 2018, 27 wilayah.
+- Metode: median cakupan FE1/FE3; gap per wilayah.
+- Hasil: median **FE1 100,67%**, **FE3 94,91%**, gap **7,48 pp**; **0/27** wilayah FE3 > FE1.
+- Uji ketahanan: pola searah di semua wilayah; bukan rata-rata yang didorong satu outlier.
+- Batasan: penyebut estimasi ibu hamil; nilai >100% wajar secara administratif; data 2018 (FE1 berhenti setelahnya).
+- Implikasi/aksi: fokus pada distribusi Fe3; chart hanya untuk 2013–2018.
+- Chart terkait: C16 (approved, limited)
+- Referensi kode: `scripts/eda_robustness.py`.
+
+### INS-011 — Rasio puskesmas per 10.000 balita tidak menunjukkan daerah kekurangan kapasitas justru stunting tinggi
+- Status: validated
+- Pertanyaan: Apakah kapasitas puskesmas sebanding dengan beban?
+- Data/indikator: `mart.v_capacity_ratios` puskesmas per 10.000 balita vs `stunting_pct`, 2019–2024; 158 pasangan.
+- Metode: Spearman pooled/within-region/two-way.
+- Hasil: pooled **+0,222** (p=0,005); within-region +0,060 (p=0,458); two-way **−0,094** (p=0,241). Cross-section 2019 +0,499 (p=0,008), 2024 +0,205 (p=0,306).
+- Uji ketahanan: asosiasi positif cross-section tidak bertahan; kemungkinan confound ukuran/urbanisasi.
+- Batasan: rasio fasilitas bukan kualitas/akses; denominators penimbangan.
+- Implikasi/aksi: jangan membuat klaim "kapasitas rendah → stunting tinggi" dari rasio mentah; chart C19 ditolak.
+- Chart terkait: C19 (rejected)
+- Referensi kode: `scripts/eda_robustness.py`.
+
+### INS-012 — Kebocoran cascade ANC kecil di median 2024, tetapi bervariasi hingga 5,2 poin persen
+- Status: validated
+- Pertanyaan: Di mana layanan ibu hamil "bocor"?
+- Data/indikator: `anc_visit_pct` K1/K4/K6, 2024, n=27.
+- Metode: median K1/K4/K6; gap per wilayah.
+- Hasil: median **K1 94,74%**, **K4 93,68%**, **K6 88,37%**; gap median **K1−K4 0,74 pp**, **K4−K6 2,99 pp**. Gap K1−K4 terbesar: Kota Cirebon 5,22 pp, Pangandaran 4,81, Kota Banjar 3,84.
+- Uji ketahanan: semua nilai 2024 (termasuk >100%) dipakai; pola gap kecil di median konsisten.
+- Batasan: K4 tidak tersedia 2025; nilai >100% karena estimasi; 2022–2024 adalah jendela cascade lengkap.
+- Implikasi/aksi: fokus pengawasan pada wilayah dengan gap terbesar, bukan mengklaim krisis cascade provinsi.
+- Chart terkait: C15 (approved, limited 2022–2024)
+- Referensi kode: `scripts/eda_robustness.py`; `scripts/availability_matrix.py`.
+
+### INS-013 — Konvergensi beta lemah: daerah dengan stunting awal tinggi cenderung turun lebih banyak, tetapi tidak signifikan
+- Status: candidate
+- Pertanyaan: Apakah daerah tertinggal mengejar?
+- Data/indikator: `stunting_pct` 2019 vs perubahan 2019→2024, n=27.
+- Metode: Spearman level awal vs perubahan; slope OLS.
+- Hasil: rho **−0,347** (p=0,076); slope **−0,803 pp/pp**.
+- Uji ketahanan: arah negatif konsisten, tetapi p>0,05; sensitif terhadap dua perubahan ekstrem (Pangandaran/Indramayu).
+- Batasan: dua titik waktu; regresi ke rata-rata; n=27.
+- Implikasi/aksi: jangan klaim konvergensi; tampilkan sebagai eksplorasi jika ada.
+- Chart terkait: C05 (candidate)
+- Referensi kode: `notebooks/eda_phase3.md`.
+
+### INS-014 — Sinyal ASI eksklusif negatif lemah dan belum cukup untuk klaim
+- Status: candidate
+- Pertanyaan: Apakah ASI eksklusif berkaitan dengan stunting?
+- Data/indikator: `asi_eksklusif_pct` vs `stunting_pct`, 2019–2024; 188 pasangan.
+- Metode: Spearman pooled/within-region/two-way.
+- Hasil: pooled −0,109 (p=0,136); within-region −0,270 (p<0,001); two-way **−0,143** (p=0,050).
+- Uji ketahanan: arah negatif konsisten, tetapi pooled tidak signifikan dan batas p=0,05.
+- Batasan: denominator ASI tidak tersedia; banyak nilai >100%; ekologis.
+- Implikasi/aksi: kandidat untuk analisis lanjutan; belum layak chart final.
+- Chart terkait: C11 (candidate)
+- Referensi kode: `scripts/eda_robustness.py`.
+
+### INS-015 — Kualitas data: 27 nol mencurigakan, 173 persentase >100% (semua 100–200%), 2 penyebut tidak masuk akal
+- Status: validated
+- Pertanyaan: Seberapa besar masalah kualitas yang membatasi analisis?
+- Data/indikator: `core.observation.flags`, seluruh dataset.
+- Metode: hitung baris per flag; audit penyebut; uji konsistensi.
+- Hasil: `suspect_zero` 27; `over_100_target_estimate` 173; `over_100_invalid` 0; `bad_denominator` 2; `denominator_volatility` 7; `number_format_repaired` 4. Konsistensi stunting: 160 pasangan, MAE 1,15 pp, P90 3,05 pp, 23 deviasi >2 pp.
+- Uji ketahanan: nilai tidak dipotong; flag dibawa ke view; analitik default dapat mengecualikan.
+- Batasan: aturan flag adalah screening, bukan vonis; definisi beberapa indikator belum lengkap.
+- Implikasi/aksi: halaman Metodologi & Kualitas Data wajib menampilkan angka ini; chart menampilkan penanda.
+- Chart terkait: C06, C07
+- Referensi kode: `scripts/audit_denominators.py`, `scripts/check_stunting_consistency.py`, `notebooks/eda_phase3.md`.
+
+## Ringkasan status
+- **Validated: 13** (INS-001 s.d. INS-012, INS-015; INS-006/007/008/009/011 adalah temuan asosiasi/null yang tahan uji).
+- **Candidate: 2** (INS-013, INS-014).
+- **Rejected:** tidak ada entri; chart yang ditolak dicatat di `docs/06-CHART-CATALOG.md`.
