@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **1 — Penemuan & Profil Data**
-- Tugas berikutnya: **T1.6**
+- Tugas berikutnya: **T1.7**
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T1.5)
+- Terakhir diverifikasi: 2026-12-12 (T1.6)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.6] uji konsistensi stunting — 2026-12-12
+Selesai: skrip + laporan uji `stunting_count / balita_ditimbang_count x 100` vs `stunting_pct`; 162 pasangan 2019-2024, 2 penyebut ekstrem (Kuningan 62, Cirebon 142 pada 2021) dikeluarkan dan dicatat.
+File diubah: `scripts/check_stunting_consistency.py`, `notebooks/consistency_stunting.md`, `notebooks/consistency_stunting.json`, `docs/02-DATA-CATALOG.md`, `config/datasets.yaml`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: script → 162 pasangan, 160 dipakai; median resmi 6,42% vs hitung-ulang 7,05%; selisih median -0,44 pp; MAE 1,15 pp; 137/160 dalam ±2 pp; Pearson 0,941; `make lint` bersih; `make test` 9 passed.
+Asumsi/keputusan: ambang penyebut tidak masuk akal <1.000 (nilai lain minimal 6.615); angka resmi `stunting_pct` tetap dipakai untuk outcome; hitung-ulang hanya QA. Selisih 2020 (-1,94 pp median) dicatat tanpa klaim sebab-akibat.
+Risiko/catatan: definisi penyebut resmi belum pasti (rasio implisit/aktual 1,094); dua baris 2021 harus ber-flag `suspect_zero`/`outlier` saat normalisasi Fase 2. `stunting_count` 2025 tidak dapat diuji karena `stunting_pct` berakhir 2024.
+Berikutnya: T1.7 — catat lisensi/syarat penggunaan.
+
 ### [T1.5] katalog hasil profil & masalah kualitas — 2026-12-12
 Selesai: `docs/02-DATA-CATALOG.md` §Hasil profil diisi tabel 22 dataset (baris, tahun, kategori, field nilai, nol, >100%, outlier, cakupan grid), daftar 7 masalah kualitas prioritas, implikasi flag, dan jawaban pertanyaan terbuka.
 File diubah: `docs/02-DATA-CATALOG.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

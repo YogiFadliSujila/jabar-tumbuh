@@ -336,4 +336,4 @@ datasets:
     schema_verified: true
     value_field: jumlah_balita
     years: [2019, 2025]
-    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita; 189 baris = 27 x 7 tahun. Proxy partisipasi penimbangan, BUKAN populasi balita."
+    notes: "VERIFIED 2026-12-12. value_field=jumlah_balita; 189 baris = 27 x 7 tahun. Proxy partisipasi penimbangan, BUKAN populasi balita. Dua nilai 2021 tidak masuk akal (Kuningan=62, Cirebon=142) -> flag kualitas; lihat uji konsistensi di docs/02."

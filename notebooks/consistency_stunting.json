@@ -1,0 +1,225 @@
+{
+  "generated_at": "2026-12-12T15:50:44.598050+00:00",
+  "pairs_total": 162,
+  "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "metrics": {
+    "n": 160,
+    "median_reported_pct": 6.415,
+    "median_computed_pct": 7.0507,
+    "median_diff_pct": -0.4445,
+    "mean_diff_pct": -0.9252,
+    "mae_pct": 1.1499,
+    "median_abs_diff_pct": 0.5062,
+    "max_abs_diff_pct": 10.5804,
+    "within_1pp": 110,
+    "within_2pp": 137,
+    "within_5pp": 154,
+    "pearson_r": 0.9407,
+    "median_implied_denominator_ratio": 1.0936
+  },
+  "by_year": {
+    "2019": {
+      "n": 27,
+      "median_reported_pct": 7.6,
+      "median_computed_pct": 7.4778,
+      "median_diff_pct": -0.4909,
+      "mean_diff_pct": -0.5758,
+      "mae_pct": 1.032,
+      "median_abs_diff_pct": 0.5471,
+      "max_abs_diff_pct": 6.3911,
+      "within_1pp": 19,
+      "within_2pp": 24,
+      "within_5pp": 26,
+      "pearson_r": 0.9659,
+      "median_implied_denominator_ratio": 1.0651
+    },
+    "2020": {
+      "n": 27,
+      "median_reported_pct": 10.23,
+      "median_computed_pct": 11.5587,
+      "median_diff_pct": -1.9402,
+      "mean_diff_pct": -2.4835,
+      "mae_pct": 2.9469,
+      "median_abs_diff_pct": 2.4792,
+      "max_abs_diff_pct": 10.5804,
+      "within_1pp": 6,
+      "within_2pp": 13,
+      "within_5pp": 23,
+      "pearson_r": 0.803,
+      "median_implied_denominator_ratio": 1.2789
+    },
+    "2021": {
+      "n": 25,
+      "median_reported_pct": 5.9,
+      "median_computed_pct": 7.1508,
+      "median_diff_pct": -0.7689,
+      "mean_diff_pct": -1.178,
+      "mae_pct": 1.4784,
+      "median_abs_diff_pct": 0.9866,
+      "max_abs_diff_pct": 8.5479,
+      "within_1pp": 13,
+      "within_2pp": 21,
+      "within_5pp": 24,
+      "pearson_r": 0.9099,
+      "median_implied_denominator_ratio": 1.1478
+    },
+    "2022": {
+      "n": 27,
+      "median_reported_pct": 4.78,
+      "median_computed_pct": 5.7336,
+      "median_diff_pct": -0.3691,
+      "mean_diff_pct": -0.5351,
+      "mae_pct": 0.5765,
+      "median_abs_diff_pct": 0.3891,
+      "max_abs_diff_pct": 2.5402,
+      "within_1pp": 23,
+      "within_2pp": 26,
+      "within_5pp": 27,
+      "pearson_r": 0.9911,
+      "median_implied_denominator_ratio": 1.0825
+    },
+    "2023": {
+      "n": 27,
+      "median_reported_pct": 3.4,
+      "median_computed_pct": 3.8518,
+      "median_diff_pct": -0.1142,
+      "mean_diff_pct": -0.2505,
+      "mae_pct": 0.3428,
+      "median_abs_diff_pct": 0.1761,
+      "max_abs_diff_pct": 1.9018,
+      "within_1pp": 23,
+      "within_2pp": 27,
+      "within_5pp": 27,
+      "pearson_r": 0.9876,
+      "median_implied_denominator_ratio": 1.0375
+    },
+    "2024": {
+      "n": 27,
+      "median_reported_pct": 3.58,
+      "median_computed_pct": 4.5561,
+      "median_diff_pct": -0.4194,
+      "mean_diff_pct": -0.5469,
+      "mae_pct": 0.5469,
+      "median_abs_diff_pct": 0.4194,
+      "max_abs_diff_pct": 2.5879,
+      "within_1pp": 26,
+      "within_2pp": 26,
+      "within_5pp": 27,
+      "pearson_r": 0.9947,
+      "median_implied_denominator_ratio": 1.1163
+    }
+  },
+  "excluded": [
+    {
+      "kode_kabupaten_kota": "3208",
+      "nama_kabupaten_kota": "KABUPATEN KUNINGAN",
+      "tahun": 2021,
+      "reported_pct": 5.37,
+      "stunting_count": 3665.0,
+      "weighed": 62.0,
+      "computed_pct": 5911.290322580645,
+      "implied_denominator": 68249.53445065177,
+      "diff_pct": -5905.920322580645
+    },
+    {
+      "kode_kabupaten_kota": "3209",
+      "nama_kabupaten_kota": "KABUPATEN CIREBON",
+      "tahun": 2021,
+      "reported_pct": 9.36,
+      "stunting_count": 15220.0,
+      "weighed": 142.0,
+      "computed_pct": 10718.30985915493,
+      "implied_denominator": 162606.83760683762,
+      "diff_pct": -10708.949859154929
+    }
+  ],
+  "worst": [
+    {
+      "kode_kabupaten_kota": "3277",
+      "nama_kabupaten_kota": "KOTA CIMAHI",
+      "tahun": 2020,
+      "reported_pct": 11.52,
+      "computed_pct": 22.100369531529385,
+      "diff_pct": -10.580369531529385
+    },
+    {
+      "kode_kabupaten_kota": "3217",
+      "nama_kabupaten_kota": "KABUPATEN BANDUNG BARAT",
+      "tahun": 2021,
+      "reported_pct": 11.85,
+      "computed_pct": 20.397896181111367,
+      "diff_pct": -8.547896181111367
+    },
+    {
+      "kode_kabupaten_kota": "3276",
+      "nama_kabupaten_kota": "KOTA DEPOK",
+      "tahun": 2020,
+      "reported_pct": 8.09,
+      "computed_pct": 16.438110832523154,
+      "diff_pct": -8.348110832523155
+    },
+    {
+      "kode_kabupaten_kota": "3279",
+      "nama_kabupaten_kota": "KOTA BANJAR",
+      "tahun": 2020,
+      "reported_pct": 13.81,
+      "computed_pct": 20.48374905517763,
+      "diff_pct": -6.673749055177629
+    },
+    {
+      "kode_kabupaten_kota": "3218",
+      "nama_kabupaten_kota": "KABUPATEN PANGANDARAN",
+      "tahun": 2019,
+      "reported_pct": 21.67,
+      "computed_pct": 28.061097034367084,
+      "diff_pct": -6.391097034367082
+    },
+    {
+      "kode_kabupaten_kota": "3211",
+      "nama_kabupaten_kota": "KABUPATEN SUMEDANG",
+      "tahun": 2020,
+      "reported_pct": 11.91,
+      "computed_pct": 16.923605281233307,
+      "diff_pct": -5.013605281233307
+    },
+    {
+      "kode_kabupaten_kota": "3214",
+      "nama_kabupaten_kota": "KABUPATEN PURWAKARTA",
+      "tahun": 2020,
+      "reported_pct": 12.69,
+      "computed_pct": 17.562114172283664,
+      "diff_pct": -4.8721141722836645
+    },
+    {
+      "kode_kabupaten_kota": "3271",
+      "nama_kabupaten_kota": "KOTA BOGOR",
+      "tahun": 2020,
+      "reported_pct": 7.65,
+      "computed_pct": 12.398124022928608,
+      "diff_pct": -4.748124022928607
+    },
+    {
+      "kode_kabupaten_kota": "3207",
+      "nama_kabupaten_kota": "KABUPATEN CIAMIS",
+      "tahun": 2020,
+      "reported_pct": 11.24,
+      "computed_pct": 15.724132288875708,
+      "diff_pct": -4.484132288875708
+    },
+    {
+      "kode_kabupaten_kota": "3277",
+      "nama_kabupaten_kota": "KOTA CIMAHI",
+      "tahun": 2021,
+      "reported_pct": 9.94,
+      "computed_pct": 14.025201881267193,
+      "diff_pct": -4.085201881267194
+    }
+  ]
+}
