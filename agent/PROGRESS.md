@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **2 — Database & Ingestion (T2.1 blocked)**
-- Tugas berikutnya: **T2.6**
+- Tugas berikutnya: **T2.7** (tes DB menunggu T2.1) / **T2.8** view turunan
 - Blocker: **T2.1/T2.5 integrasi DB menunggu Supabase + `DATABASE_URL`**
-- Terakhir diverifikasi: 2026-12-12 (T2.5 unit test)
+- Terakhir diverifikasi: 2026-12-12 (T2.6)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T2.6] CLI ingestion live/offline — 2026-12-12
+Selesai: `python -m app.ingestion.run` dengan `--all`/`--dataset`, `--from-raw`, `--dry-run`, `--force`; guard produksi (`APP_ENV=production` + `SYNC_ENABLED=false` → tolak), ringkasan flag per dataset, lanjut walau satu dataset gagal (exit 1).
+File diubah: `backend/app/ingestion/run.py`, `backend/tests/test_run.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `make test` → **37 passed**; `python -m app.ingestion.run --all --from-raw --dry-run` → 22 dataset/6.053 baris, flag sesuai profil, exit 0; unknown key → 2; production guard → 2.
+Asumsi/keputusan: default live; pengembangan offline wajib `--from-raw`; `--dry-run` tidak menyentuh DB. `make sync` kini memanggil modul ini (tanpa flag; butuh `make setup-dev` + DB).
+Risiko/catatan: integrasi DB belum diuji; `make sync` akan gagal sampai `DATABASE_URL` diisi dan migrasi diterapkan.
+Berikutnya: T2.7 — tes integrasi idempoten (setelah DB).
+
 ### [T2.5] loader idempoten (kode) — 2026-12-12
 Selesai: engine SQLAlchemy dari `DATABASE_URL`; loader mencatat `meta.sync_run`, menyimpan `raw.snapshot` hanya saat hash berubah (kecuali `--force`), upsert `core.observation`, menghapus baris stale via temp table, dan menandai run `success`/`skipped`/`failed`. Unit test memakai fake engine.
 File diubah: `backend/app/db/database.py`, `backend/app/db/__init__.py`, `backend/app/ingestion/load.py`, `backend/app/core/config.py`, `backend/tests/test_load.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
