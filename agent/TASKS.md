@@ -64,10 +64,10 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T5.2 Klien API bertipe (dari OpenAPI) + TanStack Query
 - [x] T5.3 Layout, navigasi, filter tahun di URL (Explorer) — filter global penuh menyusul
 - [x] T5.4 Komponen `InsightChart` (judul=temuan, subjudul, sumber, catatan, flag)
-- [ ] T5.5 GeoJSON batas kab/kota Jabar (verifikasi lisensi, sederhanakan) + peta koroplet — **ditunda**
-- [ ] T5.6 Halaman: Ringkasan · Peta & Tren · Ketimpangan · Determinan · Layanan Ibu & Bayi · Kapasitas · Kualitas Data & Metodologi · Data Explorer — **6 halaman inti selesai**
-- [ ] T5.7 State loading/error/kosong; tabel data alternatif per chart — loading/error + tabel ada; empty state belum menyeluruh
-- [ ] T5.8 Responsif, aksesibilitas, palet ramah buta warna — dasar; audit penuh belum
+- [x] T5.5 GeoJSON batas kab/kota Jabar (sumber BIG, disederhanakan) + peta koroplet
+- [x] T5.6 Halaman: Ringkasan · Peta & Tren · Ketimpangan · Determinan & Kapasitas · Beban & Layanan · Kualitas Data & Metodologi · Data Explorer
+- [x] T5.7 State loading/error/kosong; tabel data alternatif per chart
+- [x] T5.8 Responsif, aksesibilitas, palet ramah buta warna — dasar; audit penuh di T6.3
 - [ ] T5.9 Unduh CSV — **TAHAN** sampai ketentuan penggunaan Galura diperiksa manusia (syarat review 8)
 - [ ] **STOP & REVIEW 3**
 

@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { apiGet, formatNumber, type Observation } from '../api/client'
-import { ErrorState, LoadingState } from '../components/State'
+import { EmptyState, ErrorState, LoadingState } from '../components/State'
 
 const YEARS = [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
 
@@ -52,7 +52,10 @@ export default function Explorer() {
 
       {query.isLoading && <LoadingState />}
       {query.isError && <ErrorState message={query.error.message} />}
-      {query.isSuccess && (
+      {query.isSuccess && rows.length === 0 && (
+        <EmptyState message="Tidak ada data untuk tahun ini." />
+      )}
+      {query.isSuccess && rows.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="min-w-full text-left text-sm">
             <thead>

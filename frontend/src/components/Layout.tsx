@@ -2,8 +2,10 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 const links = [
   { to: '/', label: 'Ringkasan' },
+  { to: '/peta', label: 'Peta & Tren' },
   { to: '/ketimpangan', label: 'Ketimpangan' },
   { to: '/layanan', label: 'Beban & Layanan' },
+  { to: '/determinan', label: 'Determinan & Kapasitas' },
   { to: '/eksplorer', label: 'Data Explorer' },
   { to: '/kualitas', label: 'Kualitas Data' },
   { to: '/metodologi', label: 'Metodologi' },

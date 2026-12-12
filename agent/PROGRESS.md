@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **5 — Frontend (inti selesai; T5.5/T5.6 sisa)**
-- Tugas berikutnya: **T5.5/T5.6** — peta GeoJSON, halaman Determinan & Kapasitas
-- Blocker: **GeoJSON batas kab/kota + lisensi perlu keputusan manusia**
-- Terakhir diverifikasi: 2026-12-12 (frontend build/lint/QA)
+- Fase aktif: **5 — Frontend (STOP & REVIEW 3)**
+- Tugas berikutnya: **menunggu persetujuan manusia** sebelum Fase 6
+- Blocker: **gerbang STOP & REVIEW 3**
+- Terakhir diverifikasi: 2026-12-12 (peta + 8 halaman)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T5.5–T5.8] peta, halaman sisa, QA — 2026-12-12
+Selesai: batas kab/kota dari layanan resmi BIG (`BATAS_KABKOTA_AR`, 27 fitur, disederhanakan 0,005°), skrip fetch + catatan sumber; halaman Peta & Tren, Beban & Layanan, Determinan & Kapasitas; total 8 halaman; empty state Explorer.
+File diubah: `scripts/fetch_geojson.py`, `frontend/public/geojson/jabar-kabkota.geojson`, `frontend/public/geojson/SOURCE.md`, `backend/tests/test_geojson.py`, `frontend/src/pages/MapTrend.tsx`, `Services.tsx`, `Determinants.tsx`, `App.tsx`, `Layout.tsx`, `Explorer.tsx`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `npm run build` + `npm run lint` lulus; peta 27 wilayah dirender; 8 halaman tanpa error konsol; GeoJSON 54.814 byte; tes kode wilayah 27/27.
+Asumsi/keputusan: BIG tidak menyertakan lisensi eksplisit pada layanan; dipakai untuk visualisasi dengan atribusi, bukan batas hukum. Peta hanya 2024; belum ada tooltip tabel alternatif penuh untuk semua wilayah (tabel peringkat sudah ada).
+Risiko/catatan: bundel JS 1,44 MB (gzip 471 kB) perlu code-splitting; audit aksesibilitas/keamanan dan e2e belum; STOP 3 menunggu review manusia.
+Berikutnya: review UI/narasi; setelah disetujui, T6.1–T6.3.
+
 ### [T5.1–T5.8] frontend inti & QA visual — 2026-12-12
 Selesai: scaffold Vite 9 + React 19 + TS; Tailwind v4; TanStack Query; React Router; ECharts; klien API bertipe; halaman Ringkasan, Ketimpangan, Beban & Layanan, Data Explorer, Kualitas Data, Metodologi; komponen `InsightChart` dengan sumber/catatan/flag/tabel; state loading/error; filter tahun Explorer di URL.
 File diubah: `frontend/package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig*.json`, `index.html`, `src/**`, `.env.example`, `README.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
