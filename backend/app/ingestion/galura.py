@@ -113,8 +113,8 @@ class GaluraClient:
         self._validate_envelope(payload, url)
         return payload
 
-    def fetch_all(self, api_url: str) -> list[JsonObject]:
-        """Fetch every page and verify the row count against ``total_data``."""
+    def fetch_dataset(self, api_url: str) -> JsonObject:
+        """Fetch every page plus the dataset-level metadata from page one."""
         first = self.fetch_page(api_url, page=1)
         pagination = first["pagination"]
         rows: list[JsonObject] = list(first["data"])
@@ -129,7 +129,17 @@ class GaluraClient:
             raise GaluraAPIError(
                 f"Row count mismatch for {api_url}: got {len(rows)}, expected {expected}"
             )
-        return rows
+        return {
+            "data": rows,
+            "pagination": pagination,
+            "metadata": first.get("metadata", []),
+            "metadata_filter": first.get("metadata_filter", []),
+        }
+
+    def fetch_all(self, api_url: str) -> list[JsonObject]:
+        """Fetch every page and verify the row count against ``total_data``."""
+        result = self.fetch_dataset(api_url)
+        return list(result["data"])
 
     def _resolve_url(self, api_url: str) -> str:
         if api_url.startswith(("http://", "https://")):

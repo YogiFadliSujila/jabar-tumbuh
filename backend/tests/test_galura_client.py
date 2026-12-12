@@ -102,6 +102,20 @@ def test_fetch_all_follows_pagination_and_checks_total() -> None:
     assert all(call["params"]["per_page"] == 100 for call in session.calls)
 
 
+def test_fetch_dataset_returns_columns_and_filters() -> None:
+    payload = make_payload([{"id": 1}])
+    payload["metadata"] = ["id", "tahun"]
+    payload["metadata_filter"] = [{"key": "tahun", "type": "select", "value": ["2024"]}]
+    session = FakeSession([FakeResponse(200, payload)])
+    client = make_client(session)
+
+    result = client.fetch_dataset("dataset-slug")
+
+    assert result["data"] == [{"id": 1}]
+    assert result["metadata"] == ["id", "tahun"]
+    assert result["metadata_filter"][0]["key"] == "tahun"
+
+
 def test_fetch_all_stops_on_single_page() -> None:
     session = FakeSession([FakeResponse(200, make_payload([{"id": 1}]))])
     client = make_client(session, per_page=5)

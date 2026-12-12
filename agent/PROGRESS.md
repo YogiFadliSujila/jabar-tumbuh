@@ -3,15 +3,23 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 
 ## Status saat ini
 - Fase aktif: **1 — Penemuan & Profil Data**
-- Tugas berikutnya: **T1.2** (unduh 22 dataset penuh)
+- Tugas berikutnya: **T1.3**
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T1.1)
+- Terakhir diverifikasi: 2026-12-12 (T1.2)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T1.2] unduh 22 dataset penuh — 2026-12-12
+Selesai: script `download_datasets.py` (fetch semua halaman, hash SHA-256, metadata, manifest ringkasan); `GaluraClient.fetch_dataset()` mengembalikan data + kolom + filter. Seluruh 22 dataset terunduh ke `data/raw/` (git-ignored).
+File diubah: `scripts/download_datasets.py`, `backend/app/ingestion/galura.py`, `backend/tests/test_galura_client.py`, `Makefile`, `.github/workflows/ci.yml`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `python scripts/download_datasets.py --force` → **22 downloaded, 0 failed**, total **6.053 baris**; setiap dataset dicek `len(rows) == total_data`; `make lint` bersih; `make test` → **9 passed**; `git status` tidak memuat file `data/raw/*`.
+Asumsi/keputusan: `per_page=100`, jeda 0,5 dtk; raw snapshot tidak di-commit, hanya manifest ringkasan yang ditulis di `data/raw/_manifest.json` (juga ignored). Rentang tahun berbeda per dataset (2005-2025).
+Risiko/catatan: data dapat direvisi di sumber; hash tersimpan untuk deteksi perubahan. `tablet_fe_by_type` memiliki 869 baris (2005-2023) dan tidak penuh; `anc_visit_pct` 459 baris (2019-2025).
+Berikutnya: T1.3 — profil kualitas data.
+
 ### [T1.1] klien Galura & penemuan paginasi — 2026-12-12
 Selesai: klien API dengan timeout 30 dtk, throttle 0,5 dtk, retry 429/5xx (403 tidak di-retry), validasi amplop & jumlah baris; konfigurasi environment untuk parameter klien; 7 tes unit tanpa jaringan. Paginasi terverifikasi: `page` + `per_page` (bukan `limit`/`offset`).
 File diubah: `backend/app/core/config.py`, `backend/app/core/__init__.py`, `backend/app/ingestion/galura.py`, `backend/app/ingestion/__init__.py`, `backend/tests/test_galura_client.py`, `backend/requirements.in`, `backend/requirements.txt`, `config/datasets.yaml`, `docs/02-DATA-CATALOG.md`, `agent/DECISIONS.md` (ADR-006/007), `agent/TASKS.md`, `agent/PROGRESS.md`.

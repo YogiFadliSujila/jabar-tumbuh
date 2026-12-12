@@ -26,9 +26,9 @@ else
 	cd frontend && npm run test --if-present
 endif
 
-lint:         ## lint backend (and frontend once scaffolded)
-	cd backend && $(VENV_PY) -m ruff check .
-	cd backend && $(VENV_PY) -m ruff format --check .
+lint:         ## lint backend and scripts (and frontend once scaffolded)
+	cd backend && $(VENV_PY) -m ruff check . ../scripts
+	cd backend && $(VENV_PY) -m ruff format --check . ../scripts
 ifeq ($(wildcard frontend/package.json),)
 	@echo frontend/package.json not found - skipping frontend lint (Fase 5)
 else
