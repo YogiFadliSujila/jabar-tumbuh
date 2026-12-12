@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **2 — Persiapan (tindak lanjut 8 syarat review)**
-- Tugas berikutnya: **T2.1** (blocked) / **T2.2–T2.4** bisa disiapkan tanpa DB
+- Fase aktif: **2 — Database & Ingestion (T2.1 blocked)**
+- Tugas berikutnya: **T2.3** (fetch/normalize offline); T2.1 menunggu DB
 - Blocker: **T2.1 menunggu proyek Supabase + `DATABASE_URL` dari manusia**
-- Terakhir diverifikasi: 2026-12-12 (T1.14)
+- Terakhir diverifikasi: 2026-12-12 (T2.2)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T2.2] migrasi seed katalog & wilayah — 2026-12-12
+Selesai: `config/regions.yaml` (27 kab/kota, kode BPS) + generator SQL idempoten `0002_seed_catalog.sql` untuk `meta.dataset` (22) dan `core.region` (27); upsert aman diulang.
+File diubah: `config/regions.yaml`, `scripts/generate_seed_sql.py`, `supabase/migrations/0002_seed_catalog.sql`, `backend/tests/test_seed_sql.py`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: generator `--check` → "Seed migration is up to date"; `make test` → **17 passed**; SQL tanpa karakter non-ASCII; 22 key dataset + 27 kode wilayah ada.
+Asumsi/keputusan: seed di-generate dari YAML (bukan diedit tangan); nama wilayah dari snapshot `stunting_pct` 2026-12-12; `kode_provinsi=32`.
+Risiko/catatan: migrasi belum diterapkan karena T2.1 (Supabase) belum ada. Jika kode/nama wilayah berubah di sumber, regenerate + review. `meta.dataset` unik pada seq/slug — jangan mengubah urutan tanpa migrasi.
+Berikutnya: T2.3 — modul fetch (live/offline) + hash snapshot.
+
 ### [T1.14] tahan fitur CSV — 2026-12-12
 Selesai: fitur unduh CSV dinyatakan **TAHAN** sampai ketentuan penggunaan Galura diperiksa manusia; catatan ditambahkan ke katalog data, panduan frontend, dan backlog (T5.9). Tidak ada endpoint/unduhan baru.
 File diubah: `docs/02-DATA-CATALOG.md`, `docs/07-FRONTEND-GUIDE.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.

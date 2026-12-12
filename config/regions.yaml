@@ -1,0 +1,33 @@
+# Daftar 27 kabupaten/kota Jawa Barat (kode BPS).
+# Sumber: kolom kode/nama pada snapshot Galura `stunting_pct`, 2026-12-12.
+province:
+  kode: 32
+  nama: JAWA BARAT
+regions:
+  - { kode: 3201, nama: KABUPATEN BOGOR, tipe: KABUPATEN }
+  - { kode: 3202, nama: KABUPATEN SUKABUMI, tipe: KABUPATEN }
+  - { kode: 3203, nama: KABUPATEN CIANJUR, tipe: KABUPATEN }
+  - { kode: 3204, nama: KABUPATEN BANDUNG, tipe: KABUPATEN }
+  - { kode: 3205, nama: KABUPATEN GARUT, tipe: KABUPATEN }
+  - { kode: 3206, nama: KABUPATEN TASIKMALAYA, tipe: KABUPATEN }
+  - { kode: 3207, nama: KABUPATEN CIAMIS, tipe: KABUPATEN }
+  - { kode: 3208, nama: KABUPATEN KUNINGAN, tipe: KABUPATEN }
+  - { kode: 3209, nama: KABUPATEN CIREBON, tipe: KABUPATEN }
+  - { kode: 3210, nama: KABUPATEN MAJALENGKA, tipe: KABUPATEN }
+  - { kode: 3211, nama: KABUPATEN SUMEDANG, tipe: KABUPATEN }
+  - { kode: 3212, nama: KABUPATEN INDRAMAYU, tipe: KABUPATEN }
+  - { kode: 3213, nama: KABUPATEN SUBANG, tipe: KABUPATEN }
+  - { kode: 3214, nama: KABUPATEN PURWAKARTA, tipe: KABUPATEN }
+  - { kode: 3215, nama: KABUPATEN KARAWANG, tipe: KABUPATEN }
+  - { kode: 3216, nama: KABUPATEN BEKASI, tipe: KABUPATEN }
+  - { kode: 3217, nama: KABUPATEN BANDUNG BARAT, tipe: KABUPATEN }
+  - { kode: 3218, nama: KABUPATEN PANGANDARAN, tipe: KABUPATEN }
+  - { kode: 3271, nama: KOTA BOGOR, tipe: KOTA }
+  - { kode: 3272, nama: KOTA SUKABUMI, tipe: KOTA }
+  - { kode: 3273, nama: KOTA BANDUNG, tipe: KOTA }
+  - { kode: 3274, nama: KOTA CIREBON, tipe: KOTA }
+  - { kode: 3275, nama: KOTA BEKASI, tipe: KOTA }
+  - { kode: 3276, nama: KOTA DEPOK, tipe: KOTA }
+  - { kode: 3277, nama: KOTA CIMAHI, tipe: KOTA }
+  - { kode: 3278, nama: KOTA TASIKMALAYA, tipe: KOTA }
+  - { kode: 3279, nama: KOTA BANJAR, tipe: KOTA }
