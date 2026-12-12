@@ -16,6 +16,7 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     sync_enabled: bool = False
+    database_url: str | None = None
     galura_base_url: str = "https://galura.jabarprov.go.id/api/bigdata"
     galura_timeout_seconds: float = 30.0
     galura_per_page: int = 100
