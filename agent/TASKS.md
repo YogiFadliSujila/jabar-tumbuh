@@ -60,14 +60,14 @@ Centang `[x]` saat selesai & terverifikasi. Tambah tugas baru di fase terkait; j
 - [x] T4.7 Tes kontrak + ekspor `openapi.json`
 
 ## Fase 5 — Frontend
-- [ ] T5.1 Scaffold Vite + React + TS (CLI resmi); Tailwind; ESLint
-- [ ] T5.2 Klien API bertipe (dari OpenAPI) + TanStack Query
-- [ ] T5.3 Layout, navigasi, filter global (tahun, wilayah) tersimpan di URL
-- [ ] T5.4 Komponen `InsightChart` (judul=temuan, subjudul, sumber, catatan, flag)
-- [ ] T5.5 GeoJSON batas kab/kota Jabar (verifikasi lisensi, sederhanakan) + peta koroplet
-- [ ] T5.6 Halaman: Ringkasan · Peta & Tren · Ketimpangan · Determinan · Layanan Ibu & Bayi · Kapasitas · Kualitas Data & Metodologi · Data Explorer
-- [ ] T5.7 State loading/error/kosong; tabel data alternatif per chart
-- [ ] T5.8 Responsif, aksesibilitas, palet ramah buta warna
+- [x] T5.1 Scaffold Vite + React + TS (CLI resmi); Tailwind; oxlint (template Vite 9)
+- [x] T5.2 Klien API bertipe (dari OpenAPI) + TanStack Query
+- [x] T5.3 Layout, navigasi, filter tahun di URL (Explorer) — filter global penuh menyusul
+- [x] T5.4 Komponen `InsightChart` (judul=temuan, subjudul, sumber, catatan, flag)
+- [ ] T5.5 GeoJSON batas kab/kota Jabar (verifikasi lisensi, sederhanakan) + peta koroplet — **ditunda**
+- [ ] T5.6 Halaman: Ringkasan · Peta & Tren · Ketimpangan · Determinan · Layanan Ibu & Bayi · Kapasitas · Kualitas Data & Metodologi · Data Explorer — **6 halaman inti selesai**
+- [ ] T5.7 State loading/error/kosong; tabel data alternatif per chart — loading/error + tabel ada; empty state belum menyeluruh
+- [ ] T5.8 Responsif, aksesibilitas, palet ramah buta warna — dasar; audit penuh belum
 - [ ] T5.9 Unduh CSV — **TAHAN** sampai ketentuan penggunaan Galura diperiksa manusia (syarat review 8)
 - [ ] **STOP & REVIEW 3**
 

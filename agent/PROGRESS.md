@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **4 — API (gerbang terpenuhi)**
-- Tugas berikutnya: **T5.1** — scaffold frontend Vite + React + TS
-- Blocker: —
-- Terakhir diverifikasi: 2026-12-12 (T4.7)
+- Fase aktif: **5 — Frontend (inti selesai; T5.5/T5.6 sisa)**
+- Tugas berikutnya: **T5.5/T5.6** — peta GeoJSON, halaman Determinan & Kapasitas
+- Blocker: **GeoJSON batas kab/kota + lisensi perlu keputusan manusia**
+- Terakhir diverifikasi: 2026-12-12 (frontend build/lint/QA)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T5.1–T5.8] frontend inti & QA visual — 2026-12-12
+Selesai: scaffold Vite 9 + React 19 + TS; Tailwind v4; TanStack Query; React Router; ECharts; klien API bertipe; halaman Ringkasan, Ketimpangan, Beban & Layanan, Data Explorer, Kualitas Data, Metodologi; komponen `InsightChart` dengan sumber/catatan/flag/tabel; state loading/error; filter tahun Explorer di URL.
+File diubah: `frontend/package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig*.json`, `index.html`, `src/**`, `.env.example`, `README.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
+Verifikasi: `npm run build` sukses (bundle 1,44 MB / gzip 469 kB — perlu code-splitting); `npm run lint` bersih; QA browser 5 halaman tanpa error konsol; Ringkasan menampilkan median 3,58%, perubahan −4,02 pp, CV 0,74; Kualitas menampilkan 160/162 pasangan, MAE 1,15 pp; CORS hanya origin `http://localhost:5173` (buka via localhost, bukan 127.0.0.1).
+Asumsi/keputusan: template resmi Vite 9 memakai **oxlint**, bukan ESLint; tidak menambah dependensi linter kedua. `fetch` memakai `cache: no-store` agar data setelah sync tidak tertahan cache browser; cache server tetap aktif. API client memakai tipe lokal + `schema.ts` generated karena endpoint generik belum punya `response_model` spesifik.
+Risiko/catatan: peta C02, halaman Determinan/Kapasitas, dan filter global penuh belum dibangun; GeoJSON perlu verifikasi lisensi (T5.5). Bundle besar; code-splitting di T6.2. STOP 3 belum dicapai.
+Berikutnya: T5.5/T5.6 — peta & halaman sisa, lalu audit T5.7/T5.8.
+
 ### [T4.1–T4.7] API baca, cache, kontrak — 2026-12-12
 Selesai: router meta, indikator, analitik (approved), insights, data-quality, admin guard; amplop `data`+`meta`; cache memori/Redis dengan kunci `data_version`; ETag/X-Cache; CORS allowlist; rate limit slowapi; error seragam; OpenAPI diekspor.
 File diubah: `backend/app/api/*`, `backend/app/cache/__init__.py`, `backend/app/db/queries.py`, `backend/app/main.py`, `backend/app/schemas/api.py`, `backend/tests/test_api.py`, `backend/tests/test_cache.py`, `backend/tests/test_openapi.py`, `backend/openapi.json`, `Makefile`, `docs/04-API-SPEC.md`, `agent/TASKS.md`, `agent/PROGRESS.md`.
