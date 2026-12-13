@@ -84,13 +84,22 @@ with engine.begin() as connection:
 
     for year in range(2019, 2025):
         insert("balita_ditimbang_count", year, "", 10_000.0)
-    # One deliberate series break: the reported percentage halves in 2023 while
-    # the synthetic denominator stays at 10,000. Contract tests use this to
-    # verify the series_break marker and its one-year carry.
+    # One deliberate series break: the reported percentage falls to 1.5 in 2023
+    # while the synthetic denominator stays at 10,000. 2024 (1.55) is a new
+    # level, not a rebound, so it tests the one-year carry without creating a
+    # second break.
     connection.execute(
         text(
             "update core.observation set value = 1.5 "
             "where dataset_key = 'stunting_pct' and year = 2023 "
+            "and region_code = :region"
+        ),
+        {"region": regions[5]},
+    )
+    connection.execute(
+        text(
+            "update core.observation set value = 1.55 "
+            "where dataset_key = 'stunting_pct' and year = 2024 "
             "and region_code = :region"
         ),
         {"region": regions[5]},
