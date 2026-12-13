@@ -22,7 +22,7 @@ services:
       - key: CORS_ALLOW_ORIGINS
         sync: false
       - key: CORS_ALLOW_ORIGIN_REGEX
-        value: "^https://jabar-tumbuh-[a-z0-9-]+-(yogifadlisujila|yogi-fadli-sujila)\\.vercel\\.app$"
+        value: "^https://jabar-tumbuh-[a-z0-9-]+-(yogis-projects-b1fa4244|yogifadlisujila|yogi-fadli-sujila)\\.vercel\\.app$"
       # Render is read-only: never fetch Galura here (ADR-008).
       - key: SYNC_ENABLED
         value: "false"

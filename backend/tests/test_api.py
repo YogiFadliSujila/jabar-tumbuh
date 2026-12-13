@@ -203,7 +203,7 @@ def test_cors_preflight() -> None:
 
 
 def test_cors_preview_origin_is_scoped() -> None:
-    preview = "https://jabar-tumbuh-git-phase3b-2c-1-yogifadlisujila.vercel.app"
+    preview = "https://jabar-tumbuh-git-phase3b-2c-1-yogis-projects-b1fa4244.vercel.app"
     accepted = client.options(
         "/api/v1/meta/datasets",
         headers={"Origin": preview, "Access-Control-Request-Method": "GET"},

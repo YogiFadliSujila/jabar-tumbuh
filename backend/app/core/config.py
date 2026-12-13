@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     data_version_ttl_seconds: int = 30
     cors_allow_origins: str = "http://localhost:5173"
     cors_allow_origin_regex: str | None = (
-        r"^https://jabar-tumbuh-[a-z0-9-]+-(yogifadlisujila|yogi-fadli-sujila)\.vercel\.app$"
+        r"^https://jabar-tumbuh-[a-z0-9-]+-(yogis-projects-b1fa4244|yogifadlisujila|yogi-fadli-sujila)\.vercel\.app$"
     )
     admin_token: str | None = None
     rate_limit: str = "120/minute"
