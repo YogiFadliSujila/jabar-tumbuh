@@ -16,7 +16,7 @@ Dokumen ini **menggantikan bagian "Halaman" di `docs/07-FRONTEND-GUIDE.md`** (ag
 
 Halaman ke-7 (Metodologi) tetap ada karena penjelasan flag (0 = tidak tersedia, >100 %, penyebut janggal) harus punya rumah. Boleh ditaruh di footer/menu sekunder.
 
-Filter global di URL: `?tahun=&wilayah=`. Navigasi tetap di semua halaman. Setiap halaman diberi *lazy-load* per rute.
+Filter global di URL: `?tahun=&wilayah=`. Navigasi tetap di semua halaman. Setiap halaman diberi *lazy-load* per rute. Rute tema baru berada di balik `VITE_ENABLE_THEME_ROUTES`: **true di Preview**, **false di Production** sampai halaman disetujui; rute lama tetap hidup sebagai fallback.
 
 ## 2. Tiga tingkat chart (menjaga kualitas walau jumlahnya banyak)
 - **Inti** — didukung insight `validated` (`INS-xxx`). Judul = kalimat temuan.

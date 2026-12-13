@@ -13,8 +13,9 @@ from app.ingestion.normalize import normalize_dataset
 
 FIXTURES = Path(__file__).parent / "fixtures"
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
+REQUIRE_DB_TESTS = os.environ.get("REQUIRE_DB_TESTS") == "1"
 pytestmark = pytest.mark.skipif(
-    not TEST_DATABASE_URL,
+    not TEST_DATABASE_URL and not REQUIRE_DB_TESTS,
     reason="set TEST_DATABASE_URL to a migrated test database",
 )
 

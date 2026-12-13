@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import math
 import statistics
 from dataclasses import dataclass, replace
@@ -14,9 +15,11 @@ from app.ingestion.quality import (
     CEILING_100,
     DENOMINATOR_VOLATILITY,
     classify_denominator,
-    classify_denominator_change,
+    classify_denominator_median,
     classify_over_100,
 )
+
+logger = logging.getLogger(__name__)
 
 
 class NormalizationError(ValueError):
@@ -214,7 +217,49 @@ def normalize_dataset(
 
     if dataset.role == "denominator":
         observations = _flag_denominator_series(observations, dataset)
+    observations = _apply_automatic_ceiling(observations, dataset)
     return sorted(observations, key=lambda item: (item.region_code, item.year, item.category))
+
+
+def _apply_automatic_ceiling(
+    observations: list[Observation], dataset: Dataset
+) -> list[Observation]:
+    """Warn and flag years where nearly every percentage is exactly 100.
+
+    ``ceiling_years`` remains the explicit override for known artifacts; this
+    detector catches new ceilings during sync (e.g. a future 100% reporting
+    year) without hiding the value.
+    """
+    if dataset.value_type != "percent" or not observations:
+        return observations
+    settings = get_settings()
+    by_year: dict[int, list[Observation]] = {}
+    for observation in observations:
+        by_year.setdefault(observation.year, []).append(observation)
+
+    detected: set[int] = set()
+    for year, group in by_year.items():
+        if len(group) < settings.ceiling_auto_min_regions:
+            continue
+        share_100 = sum(item.value == 100 for item in group) / len(group)
+        if share_100 >= settings.ceiling_auto_share:
+            detected.add(year)
+            if not dataset.ceiling_years or year not in dataset.ceiling_years:
+                logger.warning(
+                    "%s %s: %.0f%% baris bernilai 100 (n=%s); diduga ceiling_100",
+                    dataset.key,
+                    year,
+                    share_100 * 100,
+                    len(group),
+                )
+    if not detected:
+        return observations
+    return [
+        replace(item, flags=tuple(dict.fromkeys((*item.flags, CEILING_100))))
+        if item.year in detected and item.value == 100
+        else item
+        for item in observations
+    ]
 
 
 def _flag_denominator_series(
@@ -235,7 +280,6 @@ def _flag_denominator_series(
         ordered = sorted(region_observations, key=lambda item: item.year)
         positive = [item.value for item in ordered if item.value > 0]
         median = statistics.median(positive) if positive else None
-        previous: Observation | None = None
         for observation in ordered:
             flags = set(observation.flags)
             if (
@@ -249,21 +293,16 @@ def _flag_denominator_series(
             ):
                 flags.add(BAD_DENOMINATOR)
             if (
-                previous is not None
-                and observation.year - previous.year == 1
-                and (
-                    classify_denominator_change(
-                        previous.value,
-                        observation.value,
-                        min_ratio=settings.denominator_volatility_min_ratio,
-                        max_ratio=settings.denominator_volatility_max_ratio,
-                    )
-                    == DENOMINATOR_VOLATILITY
+                classify_denominator_median(
+                    observation.value,
+                    median,
+                    min_ratio=settings.denominator_volatility_min_ratio,
+                    max_ratio=settings.denominator_volatility_max_ratio,
                 )
+                == DENOMINATOR_VOLATILITY
             ):
                 flags.add(DENOMINATOR_VOLATILITY)
             result.append(replace(observation, flags=tuple(sorted(flags))))
-            previous = observation
     return result
 
 

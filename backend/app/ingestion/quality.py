@@ -40,17 +40,22 @@ def classify_denominator(
     return None
 
 
-def classify_denominator_change(
-    previous: float | None,
-    current: float | None,
+def classify_denominator_median(
+    value: float | None,
+    region_median: float | None,
     *,
     min_ratio: float,
     max_ratio: float,
 ) -> str | None:
-    """Flag extreme year-over-year denominator swings for review."""
-    if previous is None or current is None or previous <= 0 or current <= 0:
+    """Flag a denominator that deviates from its own region's median.
+
+    This replaces the old year-over-year rule: a single anomalous year (for
+    example Tasikmalaya 2022) is flagged, while the following recovery year is
+    not automatically flagged.
+    """
+    if value is None or region_median is None or value <= 0 or region_median <= 0:
         return None
-    ratio = current / previous
+    ratio = value / region_median
     if ratio < min_ratio or ratio > max_ratio:
         return DENOMINATOR_VOLATILITY
     return None

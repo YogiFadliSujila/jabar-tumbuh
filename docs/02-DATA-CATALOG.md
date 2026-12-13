@@ -62,18 +62,34 @@ Hanya **2 dari 22** API yang diperiksa: `stunting_pct` dan `anc_visit_pct`. Sisa
 ### Aturan flag penyebut (2026-12-12)
 Berlaku untuk `balita_ditimbang_count`, `ibu_hamil_count`, `bayi_lahir_count` (ADR-010):
 - `bad_denominator`: nilai hilang/non-positif, <1% median wilayah, atau <1.000 untuk balita ditimbang. Baris dipertahankan, tidak dihapus.
-- `denominator_volatility`: perubahan tahun-ke-tahun <0,25× atau >4× (turun >75% / naik >300%). Ini sinyal review, bukan vonis error.
+- `denominator_volatility`: nilai **<0,30× atau >4× median wilayah sendiri** (bukan perbandingan tahun-ke-tahun). Flag menandai **tahun yang menyimpang**; tahun pemulihan berikutnya tidak otomatis ter-flag. Ini sinyal review, bukan vonis error.
 - Kedua flag dipropagasikan ke **semua indikator turunan** yang memakai penyebut tersebut: stunting hitung-ulang, gizi buruk/underweight/diare per penyebut, cakupan Fe, komplikasi per ibu hamil, BBLR absolut, rasio kapasitas. Baris turunan ber-flag tidak masuk analitik default.
 
 ### Flag `ceiling_100` (2026-12-13)
-`sanitasi_layak_pct` 2025 bernilai tepat **100,00% di 27/27 wilayah** (min=max). Ini bukan capaian bertahap, melainkan artefak ceiling/pelaporan. Normalizer menandai `ceiling_100` hanya untuk tahun yang tercantum di `config/datasets.yaml` (`ceiling_years`), dan migrasi `0004` mem-backfill baris yang sudah ada. Flag ini dianggap flag inti: dikeluarkan dari tren/KPI, tidak dipotong dari database.
+`sanitasi_layak_pct` 2025 bernilai tepat **100,00% di 27/27 wilayah** (min=max). Ini bukan capaian bertahap, melainkan artefak ceiling/pelaporan. Normalizer menandai `ceiling_100` untuk tahun yang tercantum di `config/datasets.yaml` (`ceiling_years`) **dan** untuk deteksi otomatis: bila ≥90% baris dalam satu tahun (minimal 20 wilayah) bernilai tepat 100, baris 100 diberi flag dan sinkronisasi mencatat warning. Migrasi `0004` mem-backfill baris yang sudah ada. Flag ini dianggap flag inti: dikeluarkan dari tren/KPI, tidak dipotong dari database.
+
+Kenaikan median sanitasi terbesar terjadi **2020→2021 (+6,39 pp)**, lalu melambat (2021→2022 +2,30; 2023→2024 +1,16). Ini pola data administratif; bisa mencerminkan perubahan definisi/pelaporan, bukan hanya pembangunan. Jangan membaca 2019→2021 sebagai bukti kausal.
 
 Hasil audit (`scripts/audit_denominators.py`, `notebooks/denominator_audit.md`):
 | Dataset | bad_denominator | denominator_volatility | Temuan |
 |---|---:|---:|---|
-| balita_ditimbang_count | 2 | 4 | Kuningan 62 & Cirebon 142 (2021); recovery 2022 ikut ter-flag |
+| balita_ditimbang_count | 2 | 2 | Kuningan 62 & Cirebon 142 (2021); hanya tahun 2021 yang volatile |
 | ibu_hamil_count | 0 | 0 | tidak ada anomali dengan aturan ini |
-| bayi_lahir_count | 0 | 3 | Tasikmalaya 2021→2022 (29.183→6.270→26.472); Indramayu 2020→2021 (28.749→6.769) |
+| bayi_lahir_count | 0 | 2 | Tasikmalaya **2022** (6.270; 0,22× median 28.788); Indramayu **2021** (6.769; 0,28× median 24.520) |
+
+**Implikasi untuk L3 (2023):** dengan aturan median, yang ber-flag adalah **Tasikmalaya 2022** (6.270; 0,22× median 28.788) dan **Indramayu 2021** (6.769; 0,28× median 24.520). Tahun 2023 **tidak** ber-flag, sehingga L3 default memakai **27 dari 27 wilayah**; nilai 2023 tetap ditandai sebagai tahun pemulihan dalam catatan. Jangan mengisi nilai yang ber-flag dengan nol. Rasio “per 1.000 bayi lahir” hanya untuk perbandingan antarwilayah satu tahun, bukan tren; label “bayi lahir ≠ populasi balita”.
+
+Deret 2019–2023:
+
+| Tahun | Kab. Tasikmalaya | Kab. Indramayu |
+|---|---:|---:|
+| 2019 | 28.788 | 33.271 |
+| 2020 | 30.357 | 28.749 |
+| 2021 | 29.183 | **6.769** (flag) |
+| 2022 | **6.270** (flag) | 23.815 |
+| 2023 | 26.472 | 24.520 |
+
+Daftar lonjakan year-over-year `bayi_lahir_count` ≥2×: **Kab. Tasikmalaya 2023** (6.270→26.472; 4,22×) dan **Kab. Indramayu 2022** (6.769→23.815; 3,52×). Uji kepekaan L3 2023 pada ambang 3× (dan 2×/4×) mengeluarkan Tasikmalaya saja; hasil kuadran **26 wilayah**, dengan prioritas Kab. Bogor dan Kab. Bandung. Default berbasis median tetap **27 wilayah**. Rincian di `docs/11` §8.
 
 ### Uji konsistensi stunting (2026-12-12)Rumus: `stunting_count / balita_ditimbang_count × 100` vs `stunting_pct` pada wilayah+tahun yang sama. Skrip: `scripts/check_stunting_consistency.py`; laporan: `notebooks/consistency_stunting.md`.
 

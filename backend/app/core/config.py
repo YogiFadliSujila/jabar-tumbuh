@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     http_cache_max_age_seconds: int = 60
     data_version_ttl_seconds: int = 30
     cors_allow_origins: str = "http://localhost:5173"
+    cors_allow_origin_regex: str | None = (
+        r"^https://jabar-tumbuh-[a-z0-9-]+-yogis-projects-b1fa4244\.vercel\.app$"
+    )
     admin_token: str | None = None
     rate_limit: str = "120/minute"
     galura_base_url: str = "https://galura.jabarprov.go.id/api/bigdata"
@@ -36,10 +39,13 @@ class Settings(BaseSettings):
     over_100_estimate_max_pct: float = 200.0
     bad_denominator_min_ratio: float = 0.01
     bad_denominator_min_balita_ditimbang: int = 1000
-    denominator_volatility_min_ratio: float = 0.25
+    denominator_volatility_min_ratio: float = 0.30
     denominator_volatility_max_ratio: float = 4.0
     bootstrap_reps: int = 1000
     bootstrap_seed: int = 20261213
+    weighted_base_year: int = 2019
+    ceiling_auto_min_regions: int = 20
+    ceiling_auto_share: float = 0.9
 
 
 @lru_cache

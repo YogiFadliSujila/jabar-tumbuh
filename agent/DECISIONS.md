@@ -42,7 +42,7 @@ Konsekuensi: flag lama `over_100` tidak dipakai lagi; analitik default harus men
 
 ## ADR-010 · 2026-12-12 · diterima — Deteksi & propagasi `bad_denominator`
 Konteks: dua nilai `balita_ditimbang_count` 2021 tidak masuk akal (Kuningan 62, Cirebon 142); `bayi_lahir_count` memiliki perubahan tahunan ekstrem; `ibu_hamil_count` bersih.
-Keputusan: `bad_denominator` untuk nilai non-positif, hilang, atau <1% median wilayah (khusus balita ditimbang: <1.000); `denominator_volatility` untuk perubahan tahunan <0,25× atau >4× (turun >75% / naik >300%). Keduanya dipropagasikan ke setiap indikator turunan yang memakai penyebut tersebut; baris tidak dihapus. Audit: `notebooks/denominator_audit.md`.
+Keputusan: `bad_denominator` untuk nilai non-positif, hilang, atau <1% median wilayah (khusus balita ditimbang: <1.000); `denominator_volatility` untuk nilai **<0,30× atau >4× median wilayah sendiri** (bukan perubahan tahunan), sehingga tahun yang menyimpang ditandai dan tahun pemulihan berikutnya tidak otomatis ter-flag. Keduanya dipropagasikan ke setiap indikator turunan yang memakai penyebut tersebut; baris tidak dihapus. Audit: `notebooks/denominator_audit.md`.
 Konsekuensi: rasio turunan dari baris ber-flag tidak masuk analitik default; visualisasi yang memakai baris tersebut wajib menampilkan penanda. Ambang dapat diubah lewat config dan harus diuji.
 
 ## ADR-011 · 2026-12-12 · diterima — Perbaikan format ribuan pada nilai count

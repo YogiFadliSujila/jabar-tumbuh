@@ -1,4 +1,9 @@
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000').replace(/\/$/, '')
+const host = typeof window === 'undefined' ? '' : window.location.hostname
+const defaultApiBase =
+  host.endsWith('.vercel.app') && typeof window !== 'undefined'
+    ? window.location.origin
+    : 'http://localhost:8000'
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? defaultApiBase).replace(/\/$/, '')
 
 export type Meta = {
   indicator: string | null
@@ -21,9 +26,12 @@ export type Envelope<T> = {
 export type TrendPoint = {
   year: number
   n: number
+  n_total?: number
+  n_excluded?: number
   median: number
   q1: number
   q3: number
+  flags?: Record<string, number>
 }
 
 export type ChangeRow = {

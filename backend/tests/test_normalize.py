@@ -121,6 +121,27 @@ def test_ceiling_100_is_flagged_only_in_configured_years() -> None:
     assert "ceiling_100" not in flags[(3202, 2025)]
 
 
+def test_automatic_ceiling_detection_flags_and_warns(caplog) -> None:
+    sanitasi = dataset("sanitasi_layak_pct")
+    regions = load_regions().regions
+    rows = [
+        {
+            "id": index,
+            "kode_kabupaten_kota": region.kode,
+            "tahun": 2024,
+            "persentase_sanitasi_layak": 100,
+        }
+        for index, region in enumerate(regions, start=1)
+    ]
+
+    with caplog.at_level("WARNING"):
+        observations = normalize_dataset(sanitasi, rows, regions=load_regions())
+
+    assert len(observations) == 27
+    assert all("ceiling_100" in observation.flags for observation in observations)
+    assert "diduga ceiling_100" in caplog.text
+
+
 def test_normalize_denominator_flags_and_propagation() -> None:
     balita = dataset("balita_ditimbang_count")
     rows = [
@@ -134,11 +155,10 @@ def test_normalize_denominator_flags_and_propagation() -> None:
 
     assert "bad_denominator" in flags[2021]
     assert "denominator_volatility" in flags[2021]
-    assert "denominator_volatility" in flags[2022]
-    assert denominator_flags(observations)[(3201, 2021)] == (
-        "bad_denominator",
-        "denominator_volatility",
-    )
+    assert "denominator_volatility" not in flags[2022]
+    assert denominator_flags(observations) == {
+        (3201, 2021): ("bad_denominator", "denominator_volatility")
+    }
 
 
 def test_unknown_region_duplicate_and_missing_category_fail() -> None:

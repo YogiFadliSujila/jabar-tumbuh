@@ -11,8 +11,9 @@ from app.main import app
 DATABASE_AVAILABLE = bool(get_settings().database_url) and (
     bool(os.environ.get("TEST_DATABASE_URL")) or bool(get_settings().database_url)
 )
+REQUIRE_DB_TESTS = os.environ.get("REQUIRE_DB_TESTS") == "1"
 pytestmark = pytest.mark.skipif(
-    not DATABASE_AVAILABLE,
+    not DATABASE_AVAILABLE and not REQUIRE_DB_TESTS,
     reason="set DATABASE_URL (or TEST_DATABASE_URL) with a synced database",
 )
 
@@ -199,3 +200,23 @@ def test_cors_preflight() -> None:
 
     assert response.status_code == 200
     assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_cors_preview_origin_is_scoped() -> None:
+    preview = "https://jabar-tumbuh-git-phase3b-2c-1-yogis-projects-b1fa4244.vercel.app"
+    accepted = client.options(
+        "/api/v1/meta/datasets",
+        headers={"Origin": preview, "Access-Control-Request-Method": "GET"},
+    )
+    rejected = client.options(
+        "/api/v1/meta/datasets",
+        headers={
+            "Origin": "https://evil.vercel.app",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+
+    assert accepted.status_code == 200
+    assert accepted.headers["access-control-allow-origin"] == preview
+    assert rejected.status_code == 400
+    assert "access-control-allow-origin" not in rejected.headers

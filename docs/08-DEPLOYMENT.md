@@ -21,7 +21,12 @@ Urutan: **Supabase → Render → Vercel → sambungkan CORS → sync pertama �
 1. Impor repo; **Root Directory = `frontend`**; framework Vite; build `npm run build`; output `dist`.
 2. Env: `VITE_API_BASE_URL=https://<layanan-render>.onrender.com`.
 3. `vercel.json` sudah memuat rewrite SPA.
-4. Perbarui `CORS_ALLOW_ORIGINS` di Render dengan domain produksi (dan domain preview bila diperlukan).
+4. Environment Vercel:
+   - **Production:** `VITE_API_BASE_URL=https://jabar-tumbuh.onrender.com`; `VITE_ENABLE_THEME_ROUTES=false` sampai halaman tema disetujui.
+   - **Preview:** `VITE_ENABLE_THEME_ROUTES=true`; `VITE_API_BASE_URL=https://jabar-tumbuh.onrender.com` bila CORS backend sudah memuat regex preview. Jika belum, biarkan kosong: `vercel.json` meneruskan `/api/v1/*` ke Render melalui rewrite same-origin (tanpa CORS browser).
+5. Render CORS: `CORS_ALLOW_ORIGINS` berisi domain produksi; `CORS_ALLOW_ORIGIN_REGEX` berisi regex preview **ber-scope akun**, bukan wildcard `*.vercel.app`:
+   `^https://jabar-tumbuh-[a-z0-9-]+-yogis-projects-b1fa4244\.vercel\.app$`.
+   Jika slug akun/tim Vercel berbeda, sesuaikan regex; jangan memakai wildcard umum.
 
 ## 4. Sinkronisasi pertama (di luar Render)
 Di mesin lokal/CI: `make setup-dev`, isi `DATABASE_URL` produksi, lalu `make sync`. Jangan memanggil endpoint admin di Render (nonaktif). Periksa `meta/last-sync` dan jumlah baris per dataset. Fetch dari Render dilarang karena Cloudflare + kebijakan operasional (ADR-008).

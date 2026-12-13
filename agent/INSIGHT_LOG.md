@@ -8,8 +8,8 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 - Status: validated
 - Pertanyaan: Bagaimana tren stunting Jawa Barat?
 - Data/indikator: `stunting_pct`, 2019–2024, 27 wilayah; baris `suspect_zero` dikeluarkan.
-- Metode: median per tahun, IQR, rata-rata berbobot `balita_ditimbang_count`; perubahan 2019→2024.
-- Hasil: median **7,60% → 3,58%** (−4,02 pp; n=27); rata-rata berbobot **6,93% → 5,25%**; median 2014 10,43% → 2024 3,58% (−6,85 pp). **21/27 membaik, 6/27 memburuk**.
+- Metode: median per tahun, IQR, rata-rata berbobot `balita_ditimbang_count` **dengan bobot tetap tahun dasar 2019**; perubahan 2019→2024.
+- Hasil: median **7,60% → 3,58%** (−4,02 pp; n=27); rata-rata berbobot **bobot tetap 2019** **6,93% → 4,97%**; median 2014 10,43% → 2024 3,58% (−6,85 pp). **21/27 membaik, 6/27 memburuk**.
 - Uji ketahanan: median dan berbobot searah; rentang 2014–2024 juga turun; tanpa baris ber-flag.
 - Batasan: data administratif, bukan prevalensi survei; 2020 naik tajam (lihat INS-003); agregat wilayah.
 - Implikasi/aksi: tren provinsi membaik, tetapi rata-rata menutupi kelompok yang memburuk.
@@ -67,9 +67,9 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 ### INS-006 — Underweight dan stunting bergerak bersama, tetapi bukan bukti hubungan independen
 - Status: validated
 - Pertanyaan: Seberapa kuat underweight (BB/U) berkaitan dengan stunting?
-- Data/indikator: `mart.v_underweight_pct` vs `stunting_pct`, 2019–2024; 158 pasangan.
+- Data/indikator: `mart.v_underweight_pct` vs `stunting_pct`, 2019-2024; 160 pasangan.
 - Metode: Spearman pooled, within-region, two-way (wilayah+tahun); cluster bootstrap per wilayah 1.000 ulangan.
-- Hasil: pooled **rho 0,679**; within-region **0,307**; two-way **0,369** dengan 95% CI **[0,2115; 0,5321]** (efek sedang; n=158; 27 wilayah).
+- Hasil: pooled **rho 0,676**; within-region **0,307**; two-way **0,368** dengan 95% CI **[0,2049; 0,5343]** (efek sedang; **CI lebar 0,33**; n=160; 27 wilayah).
 - Uji ketahanan: konsisten di tiga pendekatan; CI bootstrap tidak mencakup 0; flag kualitas dikeluarkan.
 - Batasan: keduanya indikator kekurangan gizi dan memakai penyebut penimbangan yang sama; bukan determinan independen.
 - Implikasi/aksi: gunakan sebagai sinyal beban gizi berganda, bukan klaim sebab-akibat.
@@ -127,9 +127,9 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 ### INS-011 - Rasio puskesmas per 10.000 balita tidak menunjukkan daerah kekurangan kapasitas justru stunting tinggi
 - Status: candidate (menunggu bootstrap per wilayah selesai)
 - Pertanyaan: Apakah kapasitas puskesmas sebanding dengan beban?
-- Data/indikator: `mart.v_capacity_ratios` puskesmas per 10.000 balita vs `stunting_pct`, 2019-2024; 158 pasangan.
+- Data/indikator: `mart.v_capacity_ratios` puskesmas per 10.000 balita vs `stunting_pct`, 2019-2024; 160 pasangan.
 - Metode: Spearman pooled/within-region/two-way; cluster bootstrap per wilayah 1.000 ulangan.
-- Hasil: pooled **+0,222**; within-region +0,060; two-way **-0,094** dengan 95% CI **[-0,2810; 0,1310]** (efek lemah; n=158; 27 wilayah); asosiasi tidak terdeteksi. Cross-section 2019 rho **+0,499** (n=27), 2024 **+0,205** (n=27).
+- Hasil: pooled **+0,221**; within-region +0,060; two-way **-0,094** dengan 95% CI **[-0,2848; 0,1348]** (efek lemah; n=160; 27 wilayah); asosiasi tidak terdeteksi. Cross-section 2019 rho **+0,499** (n=27), 2024 **+0,205** (n=27).
 - Uji ketahanan: CI bootstrap mencakup 0; asosiasi positif cross-section tidak bertahan; kemungkinan confound ukuran/urbanisasi.
 - Batasan: rasio fasilitas bukan kualitas/akses; denominators penimbangan.
 - Implikasi/aksi: jangan membuat klaim "kapasitas rendah → stunting tinggi" dari rasio mentah; chart C19 ditolak.
@@ -237,7 +237,7 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Pertanyaan: Bagaimana tren dan ketimpangan sanitasi layak?
 - Data/indikator: `sanitasi_layak_pct`, 2014–2025, 27 wilayah.
 - Metode: median, gap 100−x, perubahan absolut; CV mentah hanya diagnostik; cek nilai 2025.
-- Hasil: median **62,29% → 95,78%** (2014→2024); **gap 100−x turun 37,71 → 4,22 pp**; CV mentah **0,344 → 0,167** hanya diagnostik; 2 nilai 2019 >100% (maks 173%); **2025 = 100,00% di 27/27 wilayah**.
+- Hasil: median **62,29% → 95,78%** (2014→2024); **gap 100−x turun 37,71 → 4,22 pp**; kenaikan terbesar **2020→2021 +6,39 pp**, lalu melambat; CV mentah **0,344 → 0,167** hanya diagnostik; 2 nilai 2019 >100% (maks 173%); **2025 = 100,00% di 27/27 wilayah**.
 - Uji ketahanan: tren 2014–2024 konsisten; gap absolut dan median searah; 2025 tidak dipakai karena ceiling.
 - Batasan: definisi administratif; >100%; 2025 belum ber-flag.
 - Implikasi/aksi: capaian membaik dan gap absolut menyempit; tandai 2025 tidak dapat dipakai sampai verifikasi.
@@ -248,8 +248,8 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Pertanyaan: Bagaimana tren cakupan penimbangan?
 - Data/indikator: `balita_ditimbang_count`, 2019–2024, 27 wilayah.
 - Metode: median per tahun; median perubahan per wilayah 2019→2023 dan 2019→2024; flag `bad_denominator` 2021; tanpa dua penyebut ekstrem.
-- Hasil: median per wilayah **108.122 (2019) → 92.647 (2023) → 74.120 (2024)**; median perubahan per wilayah **−6,7% (2019→2023; 23/27 turun)** dan **−14,9% (2019→2024; 26/27 turun)**; 2021/2022 n=25; dua penyebut 2021 (Kuningan 62, Cirebon 142) dikeluarkan.
-- Uji ketahanan: arah turun konsisten setelah flag; rasio ditimbang/bayi lahir stabil 3,72→3,78 (2019→2023), sehingga penurunan 2019→2023 sejalan dengan penurunan kelahiran; 2024 turun tajam di luar pola itu.
+- Hasil: **median tahunan 27 wilayah (bukan total)** **108.122 (2019) → 92.647 (2023) → 74.120 (2024)**; median perubahan per wilayah **−6,7% (2019→2023; 23/27 turun)** dan **−14,9% (2019→2024; 26/27 turun)**; total **3.175.075 → 2.636.149 (−17,0%)**; 2021/2022 n=25; dua penyebut 2021 (Kuningan 62, Cirebon 142) dikeluarkan.
+- Uji ketahanan: arah turun konsisten setelah flag; rasio ditimbang/bayi lahir stabil 3,72→3,78 (2019→2023), sehingga penurunan 2019→2023 sejalan dengan penurunan kelahiran; 2024 turun tajam di luar pola itu. Total **3.175.075 → 2.636.149 (-17,0%)**, bukan total (angka 31,4% lama adalah selisih median-tahun). Kandidat anomali: Kab. Subang -40,7%, Purwakarta -36,2%, Bogor -34,8%, Indramayu -30,8%; Bogor menyumbang **28,5% dari penurunan total bersih** (26,2% dari jumlah penurunan semua wilayah yang turun). Satu wilayah naik: **Kab. Karawang +47.156 (+42,9%)**.
 - Batasan: proxy, **jumlah tercatat, bukan angka partisipasi**; tanpa populasi balita; 2024 kemungkinan pelaporan belum lengkap.
 - Implikasi/aksi: pantau penimbangan, tetapi validasi 2024 sebelum dipakai sebagai tren; jangan klaim partisipasi.
 - Chart terkait: L4.

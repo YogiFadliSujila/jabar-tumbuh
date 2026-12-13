@@ -5,22 +5,23 @@ from __future__ import annotations
 import os
 
 import pytest
-from sqlalchemy import text
+from sqlalchemy import create_engine, text
 
 from app.core.config import get_settings
-from app.db.database import get_engine
 from app.ingestion.manifest import load_datasets
 
-DATABASE_AVAILABLE = bool(get_settings().database_url) or bool(os.environ.get("TEST_DATABASE_URL"))
+DATABASE_URL = os.environ.get("TEST_DATABASE_URL") or get_settings().database_url
+REQUIRE_DB_TESTS = os.environ.get("REQUIRE_DB_TESTS") == "1"
 pytestmark = pytest.mark.skipif(
-    not DATABASE_AVAILABLE,
+    not DATABASE_URL and not REQUIRE_DB_TESTS,
     reason="set DATABASE_URL (or TEST_DATABASE_URL) with a migrated database",
 )
 
 
 def test_yaml_matches_meta_dataset() -> None:
     manifest = {dataset.key: dataset for dataset in load_datasets()}
-    with get_engine().connect() as connection:
+    engine = create_engine(DATABASE_URL)
+    with engine.connect() as connection:
         rows = connection.execute(
             text(
                 "select key, seq, title, grp, role, value_type, direction, unit, "
@@ -46,3 +47,31 @@ def test_yaml_matches_meta_dataset() -> None:
         assert row["value_field"] == dataset.value_field, key
         assert row["category_field"] == dataset.category_field, key
         assert row["schema_verified"] is dataset.schema_verified, key
+
+
+def test_derived_registry_rls_and_no_public_grants() -> None:
+    engine = create_engine(DATABASE_URL)
+    with engine.connect() as connection:
+        assert connection.execute(
+            text(
+                "select relrowsecurity from pg_class where oid = 'meta.derived_indicator'::regclass"
+            )
+        ).scalar_one()
+        roles = {row[0] for row in connection.execute(text("select rolname from pg_roles")).all()}
+        for role in ("anon", "authenticated"):
+            if role not in roles:
+                continue
+            assert not connection.execute(
+                text("select has_schema_privilege(:role, 'meta', 'usage')"), {"role": role}
+            ).scalar_one()
+            assert not connection.execute(
+                text("select has_schema_privilege(:role, 'mart', 'usage')"), {"role": role}
+            ).scalar_one()
+            assert not connection.execute(
+                text("select has_table_privilege(:role, 'meta.derived_indicator', 'select')"),
+                {"role": role},
+            ).scalar_one()
+            assert not connection.execute(
+                text("select has_table_privilege(:role, 'mart.v_sanitasi_gap_pct', 'select')"),
+                {"role": role},
+            ).scalar_one()

@@ -1,6 +1,17 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { THEME_ROUTES_ENABLED } from '../config/features'
 
-const links = [
+const themeLinks = [
+  { to: '/', label: 'Dashboard' },
+  { to: '/status-gizi', label: 'Status Gizi' },
+  { to: '/ibu-hamil-persalinan', label: 'Ibu Hamil' },
+  { to: '/bayi-asi', label: 'Bayi & ASI' },
+  { to: '/sanitasi-infeksi', label: 'Sanitasi' },
+  { to: '/layanan-pemantauan', label: 'Layanan' },
+  { to: '/metodologi', label: 'Metodologi' },
+]
+
+const legacyLinks = [
   { to: '/', label: 'Ringkasan' },
   { to: '/peta', label: 'Peta & Tren' },
   { to: '/ketimpangan', label: 'Ketimpangan' },
@@ -10,6 +21,11 @@ const links = [
   { to: '/kualitas', label: 'Kualitas Data' },
   { to: '/metodologi', label: 'Metodologi' },
 ]
+
+const links = THEME_ROUTES_ENABLED ? themeLinks : legacyLinks
+const footerLinks = THEME_ROUTES_ENABLED
+  ? legacyLinks.filter((link) => link.to !== '/' && link.to !== '/metodologi')
+  : []
 
 export default function Layout() {
   return (
@@ -55,6 +71,15 @@ export default function Layout() {
             dan bukan kesimpulan tingkat individu. Nilai ber-flag ditampilkan
             dengan penanda.
           </p>
+          {footerLinks.length > 0 && (
+            <nav aria-label="Halaman lama" className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+              {footerLinks.map((link) => (
+                <NavLink key={link.to} className="underline hover:text-slate-800" to={link.to}>
+                  {link.label}
+                </NavLink>
+              ))}
+            </nav>
+          )}
         </div>
       </footer>
     </div>

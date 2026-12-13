@@ -250,11 +250,17 @@ def summary(
         return {"n": 0, "n_total": n_total, "n_excluded": n_excluded, "flags": flags}
     weighted = None
     if indicator == "stunting_pct" and year is not None:
+        base_year = get_settings().weighted_base_year
         weighted_rows = _rows(
-            "select sum(reported_pct * weighed) / nullif(sum(weighed),0) as weighted "
-            "from mart.v_stunting_recompute where year = :year "
-            "and not (flags && " + FLAG_SQL + ")",
-            {"year": year},
+            "with base as ("
+            "  select region_code, weighed as weight from mart.v_stunting_recompute "
+            "  where year = :base_year and weighed > 0 "
+            "  and not (flags && " + FLAG_SQL + ")"
+            ") "
+            "select sum(r.reported_pct * b.weight) / nullif(sum(b.weight),0) as weighted "
+            "from mart.v_stunting_recompute r join base b using (region_code) "
+            "where r.year = :year and not (r.flags && " + FLAG_SQL + ")",
+            {"year": year, "base_year": base_year},
         )
         weighted = weighted_rows[0]["weighted"]
     return {
@@ -315,17 +321,24 @@ def trend(
 
 
 def weighted_stunting_trend(*, region: int | None = None) -> list[dict[str, Any]]:
-    conditions = ["not (flags && " + FLAG_SQL + ")"]
-    params: dict[str, Any] = {}
+    base_year = get_settings().weighted_base_year
+    base_conditions = ["year = :base_year", "weighed > 0", "not (flags && " + FLAG_SQL + ")"]
+    trend_conditions = ["not (r.flags && " + FLAG_SQL + ")"]
+    params: dict[str, Any] = {"base_year": base_year}
     if region is not None:
-        conditions.append("region_code = :region")
+        base_conditions.append("region_code = :region")
+        trend_conditions.append("r.region_code = :region")
         params["region"] = region
     return _rows(
-        "select year, count(*) as n, "
-        "sum(reported_pct * weighed) / nullif(sum(weighed), 0) as weighted_mean "
-        "from mart.v_stunting_recompute where "
-        + " and ".join(conditions)
-        + " group by year order by year",
+        "with base as ("
+        "  select region_code, weighed as weight from mart.v_stunting_recompute where "
+        + " and ".join(base_conditions)
+        + ") "
+        "select r.year, count(*) as n, "
+        "sum(r.reported_pct * b.weight) / nullif(sum(b.weight), 0) as weighted_mean "
+        "from mart.v_stunting_recompute r join base b using (region_code) where "
+        + " and ".join(trend_conditions)
+        + " group by r.year order by r.year",
         params,
     )
 

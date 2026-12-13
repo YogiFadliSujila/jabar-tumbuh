@@ -27,7 +27,7 @@ from app.ingestion.quality import (  # noqa: E402
     BAD_DENOMINATOR,
     DENOMINATOR_VOLATILITY,
     classify_denominator,
-    classify_denominator_change,
+    classify_denominator_median,
 )
 
 logger = logging.getLogger("audit_denominators")
@@ -110,8 +110,6 @@ def audit_dataset(dataset: dict[str, Any], raw_dir: Path) -> dict[str, Any]:
         )
         for index, row in enumerate(ordered):
             value = values[index]
-            previous = values[index - 1] if index > 0 else None
-            previous_year = int(ordered[index - 1]["tahun"]) if index > 0 else None
             flags = []
             if (
                 classify_denominator(
@@ -124,11 +122,9 @@ def audit_dataset(dataset: dict[str, Any], raw_dir: Path) -> dict[str, Any]:
             ):
                 flags.append(BAD_DENOMINATOR)
             if (
-                previous_year is not None
-                and int(row["tahun"]) - previous_year == 1
-                and classify_denominator_change(
-                    previous,
+                classify_denominator_median(
                     value,
+                    median,
                     min_ratio=settings.denominator_volatility_min_ratio,
                     max_ratio=settings.denominator_volatility_max_ratio,
                 )
@@ -146,8 +142,6 @@ def audit_dataset(dataset: dict[str, Any], raw_dir: Path) -> dict[str, Any]:
                     "nilai": value,
                     "median_wilayah": median,
                     "rasio_median": round(value / median, 4) if value and median else None,
-                    "tahun_sebelumnya": previous_year,
-                    "nilai_sebelumnya": previous,
                     "flags": flags,
                 }
             )
@@ -173,8 +167,9 @@ def render_markdown(result: dict[str, Any]) -> str:
         "",
         f"Dibuat: {result['generated_at']}.",
         "Aturan (ADR-010): `bad_denominator` = hilang/non-positif, <1% median wilayah, "
-        "atau <1.000 untuk balita ditimbang; `denominator_volatility` = perubahan "
-        "tahun-ke-tahun <0,25x atau >4x. Flag hanya menandai untuk review; nilai tidak dihapus.",
+        "atau <1.000 untuk balita ditimbang; `denominator_volatility` = nilai "
+        "<0,30x atau >4x median wilayah sendiri. Flag menandai tahun yang menyimpang; "
+        "nilai tidak dihapus.",
         "",
         "## Ringkasan",
         "",
@@ -191,9 +186,8 @@ def render_markdown(result: dict[str, Any]) -> str:
             "",
             "## Temuan",
             "",
-            "| Dataset | Wilayah | Tahun | Nilai | Median wilayah | Rasio | Flag "
-            "| Nilai sebelumnya |",
-            "|---|---|---:|---:|---:|---:|---|---:|",
+            "| Dataset | Wilayah | Tahun | Nilai | Median wilayah | Rasio | Flag |",
+            "|---|---|---:|---:|---:|---:|---|",
         ]
     )
     for item in result["datasets"]:
@@ -202,7 +196,7 @@ def render_markdown(result: dict[str, Any]) -> str:
                 f"| {item['dataset_key']} | {finding['nama_kabupaten_kota']} | "
                 f"{finding['tahun']} | {finding['nilai']} | "
                 f"{finding['median_wilayah']} | {finding['rasio_median']} | "
-                f"{', '.join(finding['flags'])} | {finding['nilai_sebelumnya']} |"
+                f"{', '.join(finding['flags'])} |"
             )
     lines.extend(["", "## Propagasi ke indikator turunan", ""])
     for item in result["datasets"]:

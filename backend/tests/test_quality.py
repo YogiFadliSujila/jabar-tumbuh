@@ -6,7 +6,7 @@ from app.ingestion.quality import (
     OVER_100_INVALID,
     OVER_100_TARGET_ESTIMATE,
     classify_denominator,
-    classify_denominator_change,
+    classify_denominator_median,
     classify_over_100,
 )
 
@@ -29,15 +29,15 @@ def test_classify_denominator_boundaries() -> None:
     assert classify_denominator(999, 100_000, min_ratio=0.01) == BAD_DENOMINATOR
 
 
-def test_classify_denominator_change_boundaries() -> None:
-    assert classify_denominator_change(10_000, 2_500, min_ratio=0.25, max_ratio=4) is None
+def test_classify_denominator_median_boundaries() -> None:
+    assert classify_denominator_median(6_000, 20_000, min_ratio=0.3, max_ratio=4) is None
     assert (
-        classify_denominator_change(10_000, 2_499, min_ratio=0.25, max_ratio=4)
+        classify_denominator_median(5_999, 20_000, min_ratio=0.3, max_ratio=4)
         == DENOMINATOR_VOLATILITY
     )
-    assert classify_denominator_change(10_000, 40_000, min_ratio=0.25, max_ratio=4) is None
+    assert classify_denominator_median(80_000, 20_000, min_ratio=0.3, max_ratio=4) is None
     assert (
-        classify_denominator_change(10_000, 40_001, min_ratio=0.25, max_ratio=4)
+        classify_denominator_median(80_001, 20_000, min_ratio=0.3, max_ratio=4)
         == DENOMINATOR_VOLATILITY
     )
-    assert classify_denominator_change(None, 40_001, min_ratio=0.25, max_ratio=4) is None
+    assert classify_denominator_median(None, 20_000, min_ratio=0.3, max_ratio=4) is None
