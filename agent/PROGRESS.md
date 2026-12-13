@@ -2,10 +2,10 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3b Tahap 2c-1 — PR #1 terbuka, CI hijau, menunggu preview Vercel**
+- Fase aktif: **3b Tahap 2c-1 — PR #1 terbuka, CI hijau (backend + frontend), menunggu preview Vercel**
 - Tugas berikutnya: review preview Vercel; setelah disetujui, 2c-2 Status Gizi
 - Blocker: **jangan merge ke main sebelum preview Vercel disetujui**
-- Terakhir diverifikasi: 2026-12-13 (CI run `49104104696` sukses: lint, migrasi, seed sintetis, 59 contract + 1 ingestion; frontend build + 16 e2e lokal)
+- Terakhir diverifikasi: 2026-12-13 (CI run `49106779483` sukses: backend lint/migrasi/seed/contract+ingestion; frontend lint/build/Playwright 16)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
@@ -15,7 +15,7 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 ### [T3b.2c-1b] koreksi agregat, aturan median, CI frontend — 2026-12-13
 Selesai: CORS hanya memakai scope terverifikasi `yogis-projects-b1fa4244`; rewrite `/api/v1/*` tetap sebelum catch-all. Audit agregat: total ditimbang **3.175.075→2.636.149 (-17,0%)**, median perubahan wilayah **-14,9%**; angka **31,4% lama** adalah selisih median-tahun, bukan total. Bogor menyumbang **28,5% penurunan total bersih** (26,2% dari jumlah penurunan semua wilayah yang turun); satu wilayah naik **Kab. Karawang +47.156 (+42,9%)**. Deret 2019–2023 Tasikmalaya/Indramayu ditambahkan. `denominator_volatility` diubah menjadi **<0,30x atau >4x median wilayah sendiri** (tahun menyimpang; bukan tahun pemulihan); backfill 3 baris (2022 Kuningan/Cirebon, 2023 Tasikmalaya). L3 default **27/27**, uji 3x **26/27**. Empat wilayah dianalisis patah vs bertahap: Bogor count 2023 patah saat ditimbang naik; Subang denominator 2023 patah; Purwakarta count 2022 patah; Indramayu bertahap. Stunting berbobot memakai **bobot tetap 2019** (6,93→4,97). CI ditambah job frontend: npm ci/lint/build + Playwright 16 tes.
 File diubah: `backend/app/{core/config.py,db/queries.py,ingestion/{quality.py,normalize.py}}`, `backend/tests/{test_quality.py,test_normalize.py}`, `scripts/{audit_denominators.py,backfill_denominator_flags.py,seed_ci_db.py}`, `.github/workflows/ci.yml`, `.env.example`, `render.yaml`, `frontend/{vercel.json,src/api/client.ts}`, `docs/{02,08,09,10,11}`, `agent/{DECISIONS.md,INSIGHT_LOG.md,PROGRESS.md}`, `notebooks/denominator_audit.*`.
-Verifikasi: `make lint` bersih; `make test` → **60 passed, 1 skipped**; backfill dry-run → 0 changes setelah apply; `npm run build` sukses; L3 default 27/27; CORS test actual preview scope 200/evil 400. Preview `/api/v1/meta/derived` masih tertutup Vercel Authentication (curl mengembalikan halaman login), sehingga verifikasi JSON preview harus dilakukan setelah login; endpoint Render yang menjadi tujuan rewrite mengembalikan JSON.
+Verifikasi: `make lint` bersih; `make test` → **60 passed, 1 skipped**; backfill dry-run → 0 changes setelah apply; `npm run build` sukses; L3 default 27/27; CORS test actual preview scope 200/evil 400. **CI `49106779483` sukses**: job backend (lint, migrasi, seed, contract 59, ingestion 1) dan job frontend (npm ci, lint, build, Playwright 16). Preview `/api/v1/meta/derived` masih tertutup Vercel Authentication (curl mengembalikan halaman login), sehingga verifikasi JSON preview harus dilakukan setelah login; endpoint Render tujuan rewrite mengembalikan JSON.
 Asumsi/keputusan: aturan median memakai 0,30x/4x; tahun pemulihan tidak lagi otomatis flag. Riwayat lama di PROGRESS tetap sebagai arsip; status saat ini memakai aturan baru.
 Risiko/catatan: CI frontend job belum dieksekusi sampai commit/push; Vercel Preview auth menghalangi cek `curl`; `bayi_lahir_count` 2021/2022 masih dipakai sebagai denominator turunan hanya jika tidak ber-flag (2021 Indramayu/2022 Tasikmalaya dikecualikan).
 Berikutnya: push + CI; review preview; 2c-2 Status Gizi.
