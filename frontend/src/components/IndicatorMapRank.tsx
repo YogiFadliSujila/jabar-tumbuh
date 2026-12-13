@@ -3,6 +3,7 @@ import * as echarts from 'echarts'
 import type { EChartsOption } from 'echarts'
 import { formatNumber } from '../api/client'
 import InsightChart from './InsightChart'
+import SeriesBreakBadge from './SeriesBreakBadge'
 import { LoadingState } from './State'
 
 export type MapRankRow = {
@@ -12,6 +13,7 @@ export type MapRankRow = {
   raw_value?: number | null
   flags: string[]
   usable?: boolean
+  series_break_year?: number | null
 }
 
 type Props = {
@@ -67,7 +69,10 @@ export default function IndicatorMapRank({
             row?.value === null || row?.value === undefined
               ? 'tidak tersedia'
               : `${formatNumber(row.value)}${unit}`
-          return `${row?.region_name ?? point.name ?? '—'}<br/>${value}`
+          const breakNote = row?.series_break_year
+            ? `<br/>Patahan deret ${row.series_break_year}: level setelah patahan`
+            : ''
+          return `${row?.region_name ?? point.name ?? '—'}<br/>${value}${breakNote}`
         },
       },
       visualMap: {
@@ -88,6 +93,9 @@ export default function IndicatorMapRank({
           data: available.map((row) => ({
             name: String(row.region_code),
             value: row.value ?? 0,
+            itemStyle: row.series_break_year
+              ? { borderColor: '#b45309', borderWidth: 1.6 }
+              : undefined,
           })),
           label: { show: false },
           emphasis: { label: { show: true, fontSize: 10 } },
@@ -124,7 +132,16 @@ export default function IndicatorMapRank({
               <td className="p-2">
                 {row.value === null ? 'Tidak tersedia' : `${formatNumber(row.value)}${unit}`}
               </td>
-              <td className="p-2">{row.flags.length ? row.flags.join(', ') : '—'}</td>
+              <td className="p-2">
+                <div className="flex flex-wrap items-center gap-1">
+                  <SeriesBreakBadge years={row.series_break_year} />
+                  {row.flags.length > 0 && (
+                    <span className="text-slate-500">
+                      {row.flags.filter((flag) => flag !== 'series_break').join(', ')}
+                    </span>
+                  )}
+                </div>
+              </td>
             </tr>
           ))}
         </tbody>

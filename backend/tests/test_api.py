@@ -126,6 +126,7 @@ def test_analytics_endpoints() -> None:
         "/api/v1/analytics/consistency/stunting",
         "/api/v1/analytics/service-cascade?year=2024",
         "/api/v1/analytics/fe-coverage?year=2018",
+        "/api/v1/analytics/series-breaks",
         "/api/v1/analytics/yearly-change?from=2019&to=2024",
         "/api/v1/data-quality",
     ]
@@ -145,6 +146,33 @@ def test_analytics_endpoints() -> None:
     change = client.get("/api/v1/analytics/yearly-change?from=2019&to=2024").json()
     assert len(change["data"]) == 27
     assert all("flags" in row for row in change["data"])
+
+
+def test_series_break_marker_and_carry() -> None:
+    audit = client.get("/api/v1/analytics/series-breaks")
+    assert audit.status_code == 200
+    data = audit.json()["data"]
+    assert data["thresholds"]["pct_change_min"] == 0.5
+    assert data["thresholds"]["denominator_change_max"] == 0.1
+    assert data["n_events"] >= 1
+    event = data["events"][0]
+    region_code = event["region_code"]
+    year = event["year"]
+
+    map_response = client.get(f"/api/v1/indicators/stunting_pct/map?year={year}")
+    row = next(item for item in map_response.json()["data"] if item["region_code"] == region_code)
+    assert "series_break" in row["flags"]
+    assert row["series_break_year"] == year
+
+    next_rows = client.get(f"/api/v1/indicators/stunting_pct/map?year={year + 1}").json()["data"]
+    next_row = next((item for item in next_rows if item["region_code"] == region_code), None)
+    if next_row is not None:
+        assert next_row["series_break_year"] == year
+
+    change = client.get("/api/v1/analytics/yearly-change?from=2019&to=2024").json()
+    change_row = next(item for item in change["data"] if item["region_code"] == region_code)
+    assert "series_break" in change_row["flags"]
+    assert year in change_row["series_break_years"]
 
 
 def test_insights() -> None:

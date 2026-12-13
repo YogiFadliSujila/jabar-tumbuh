@@ -2,12 +2,15 @@ import { useMemo } from 'react'
 import type { EChartsOption } from 'echarts'
 import { formatNumber } from '../api/client'
 import InsightChart from './InsightChart'
+import SeriesBreakBadge from './SeriesBreakBadge'
 
 export type DumbbellRow = {
   region_name: string
   from_pct: number
   to_pct: number
   change_pp: number
+  series_break_year?: number | null
+  series_break_years?: number[]
 }
 
 type Props = {
@@ -43,12 +46,13 @@ export default function ChangeDumbbell({
         formatter: (params: unknown) => {
           const point = params as { data?: { value?: number[]; name?: string } }
           const value = point.data?.value ?? []
+          const breakNote = Number(value[4]) === 1 ? '<br/>Patahan deret di periode ini' : ''
           return [
             point.data?.name ?? '',
             `${fromLabel}: ${formatNumber(value[1])}%`,
             `${toLabel}: ${formatNumber(value[2])}%`,
             `Perubahan: ${formatNumber(value[3])} pp`,
-          ].join('<br/>')
+          ].join('<br/>') + breakNote
         },
       },
       grid: { left: 170, right: 32, top: 24, bottom: 32 },
@@ -63,13 +67,20 @@ export default function ChangeDumbbell({
           type: 'custom',
           data: rows.map((row, index) => ({
             name: row.region_name,
-            value: [index, row.from_pct, row.to_pct, row.change_pp],
+            value: [
+              index,
+              row.from_pct,
+              row.to_pct,
+              row.change_pp,
+              row.series_break_years?.length ? 1 : 0,
+            ],
           })),
           renderItem: (_params, api) => {
             const y = api.coord([0, api.value(0)])[1]
             const start = api.coord([api.value(1), api.value(0)])
             const end = api.coord([api.value(2), api.value(0)])
             const improving = Number(api.value(3)) <= 0
+            const hasBreak = Number(api.value(4)) === 1
             const color = improving ? '#0f766e' : '#b91c1c'
             return {
               type: 'group',
@@ -77,7 +88,11 @@ export default function ChangeDumbbell({
                 {
                   type: 'line',
                   shape: { x1: start[0], y1: y, x2: end[0], y2: y },
-                  style: { stroke: '#cbd5e1', lineWidth: 3 },
+                  style: {
+                    stroke: hasBreak ? '#b45309' : '#cbd5e1',
+                    lineWidth: 3,
+                    lineDash: hasBreak ? [4, 3] : undefined,
+                  },
                 },
                 {
                   type: 'circle',
@@ -86,8 +101,12 @@ export default function ChangeDumbbell({
                 },
                 {
                   type: 'circle',
-                  shape: { cx: end[0], cy: y, r: 5 },
-                  style: { fill: color },
+                  shape: { cx: end[0], cy: y, r: hasBreak ? 6 : 5 },
+                  style: {
+                    fill: hasBreak ? '#fff7ed' : color,
+                    stroke: hasBreak ? '#b45309' : color,
+                    lineWidth: hasBreak ? 2 : 0,
+                  },
                 },
               ],
             }
@@ -107,6 +126,7 @@ export default function ChangeDumbbell({
             <th className="p-2">{fromLabel}</th>
             <th className="p-2">{toLabel}</th>
             <th className="p-2">Perubahan</th>
+            <th className="p-2">Catatan</th>
           </tr>
         </thead>
         <tbody>
@@ -116,6 +136,9 @@ export default function ChangeDumbbell({
               <td className="p-2">{formatNumber(row.from_pct)}%</td>
               <td className="p-2">{formatNumber(row.to_pct)}%</td>
               <td className="p-2">{formatNumber(row.change_pp)} pp</td>
+              <td className="p-2">
+                <SeriesBreakBadge years={row.series_break_years} />
+              </td>
             </tr>
           ))}
         </tbody>

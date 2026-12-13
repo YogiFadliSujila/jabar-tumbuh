@@ -178,7 +178,7 @@ Penyimpangan dari `docs/10` yang diusulkan: **M3** dan **S1** naik dari Konteks 
 | G5 | Seberapa andal data stunting per wilayah-tahun? | Kualitas | 297 sel (27×11); 2 sel 2014 tidak tersedia (Sumedang, Indramayu = 0); 8 outlier IQR; 2020 naik di 19/27. | `stunting_pct` + flag | Heatmap wilayah×tahun; abu-abu/hatch untuk tak tersedia; penanda flag | 27; 2014–2024 (2014 n=25) | Flag adalah screening, bukan vonis; outlier IQR. | Jangan mengisi sel kosong dengan 0; sel 2014 dan lonjakan 2020 harus terlihat. | 10/10 | approved (INS-003/015) |
 | G6 | Apakah kesenjangan antardaerah menyempit? | Inti | CV 0,525→0,744; Gini 0,2675→0,3851; P90/P10 3,09→5,68 (2019→2024), meski median turun. | `stunting_pct`; CV/Gini/P90-P10 | Boxplot per tahun + panel indeks | 27; 2019–2024 | n=27; Gini bias pada n kecil; ukuran relatif. | Median turun tidak menutup gap; alokasi ke wilayah ekor atas. | 10/10 | approved (INS-002) |
 | G7 | Bagaimana gizi buruk per kategori per 1.000 balita ditimbang? | Konteks | Median 2024: gizi kurang 38,6; kurus 78,6; pendek 45,6 per 1.000; kurus tertinggi Kota Cirebon 171,0; n=27/kategori. | `gizi_buruk_by_category` + `balita_ditimbang_count` (per 1.000) | Small multiples 3 kategori | 27; 2019–2024 (2021/2022 n=25; 3 kategori) | Kategori tidak saling eksklusif; denominator penimbangan; lonjakan 2020. | Baca kategori bersama, jangan dijumlahkan; fokus kurus/pendek. | 9/10 (QG9: "pendek" beririsan dengan stunting) | approved Konteks |
-| G8 | Seberapa kuat underweight (BB/U) berkaitan dengan stunting? | Inti | rho two-way 0,368 dengan 95% CI [0,2049; 0,5343] (efek sedang; **CI lebar 0,33**; n=160); pooled 0,676; within-region 0,307; 2019–2024. | `mart.v_underweight_pct` vs `stunting_pct` | Scatter + rho/CI (panel kecil) | 160 pasangan; 2019–2024 | Keduanya memakai denominator penimbangan; ekologis; bukan determinan independen. | Sinyal beban gizi berganda; bukan klaim sebab-akibat. | 10/10 | approved (INS-006) |
+| G8 | Wilayah mana yang menyimpang dari pola underweight–stunting? | **Konteks** | Panel 2019–2024 rho two-way 0,368 (95% CI [0,2049; 0,5343]; n=160; efek sedang; CI lebar 0,33). Cross-section 2024: regresi OLS; **4 wilayah |z residual| ≥1,5**: Garut (+2,34) dan Kota Tasikmalaya (+2,30) stunting di atas pola; Kota Banjar (−1,74) dan Kota Cimahi (−1,55) di bawah pola. | `mart.v_underweight_pct` vs `stunting_pct` | Scatter + garis OLS + residual; **bukan chart determinan** | 27; 2024 (panel 160 pasangan 2019–2024) | BB/U dan TB/U diukur pada anak yang sama; ekologis; penyimpangan dapat mencerminkan cakupan/pengukuran; sebagian beririsan dengan `series_break`. | Konteks untuk validasi pengukuran, bukan klaim sebab-akibat atau prioritas gizi. | 9/10 (QG2) | approved **Konteks** (INS-006) |
 
 ### 4.2 Ibu Hamil dan Persalinan (`/ibu-hamil-persalinan`) — 5 chart
 
@@ -225,7 +225,7 @@ Penyimpangan dari `docs/10` yang diusulkan: **M3** dan **S1** naik dari Konteks 
 |---|---|---|---|---|---|---|---|---|---|---|
 | L1 | Apakah kapasitas tenaga/fasilitas sebanding beban? | Inti | Median tenaga gizi per 10.000 balita 6,73 (2019)→13,35 (2024), +98%; puskesmas 3,70→4,51; bidan per 1.000 ibu hamil 29,42→46,24; posyandu aktif per 10.000 111,5→211,1 (2019 n=25). | `mart.v_capacity_ratios` 4 indikator | Small multiples garis 2019–2024 | 27 (2021/2022 n=24/25 untuk sebagian) | Rasio memakai denominator penimbangan; jumlah fasilitas bukan kualitas; flag 2021/2022. | Kapasitas tenaga gizi meningkat; bukan bukti kecukupan atau kualitas. | 9/10 (QG2/QG10) | approved Inti (INS baru) |
 | L2 | Seberapa aktif posyandu? | Inti→rejected | 2019 Kab. Cirebon 50.966,67% (1.529 aktif/3 total); 2020 16/27 = 100%; 2024 14/27 = 100%; 2025 median 15,53% (5 wilayah 0% flagged). | `posyandu_aktif_count` / `posyandu_count` (`mart.v_posyandu_active_pct`) | Bar/rank (tidak dibuat) | 27; 2019–2025 | Denominator mismatch/ceiling; tidak reliabel. | Jangan pakai % aktif sebagai KPI sampai denominator diverifikasi. | Gagal QG7/QG2 | rejected |
-| L3 | Wilayah mana yang beban tinggi–kapasitas rendah? | Konteks | **2023, kedua sumbu tahun sama.** Aturan median: **27 dari 27 wilayah** (Tasikmalaya 2022 dan Indramayu 2021 ber-flag; 2023 tidak). p75 beban **5.514** & p25 kapasitas **1,176 per 1.000 bayi lahir**: **Kab. Bogor 6.231/0,94** dan **Kab. Bandung 13.321/1,01**. Uji kepekaan 3× year-over-year: **26 wilayah** (Tasikmalaya 2023 keluar); prioritas sama. | `stunting_count` + `puskesmas_per_1000_births` | Kuadran tahun 2023 | 27 dari 27 (default); 26 pada uji 3×; 2023 | Bayi lahir ≠ populasi balita; sensitif ambang; bukan kausal. | Daftar prioritas operasional, bukan klaim kekurangan puskesmas; tulis 27/27 default dan 26/27 pada uji 3×. | 8/10 (QG2/QG10) | approved Konteks |
+| L3 | Wilayah mana yang beban tinggi–kapasitas rendah? | Konteks | **2023, kedua sumbu tahun sama.** Aturan median: **27 dari 27 wilayah** (Tasikmalaya 2022 dan Indramayu 2021 ber-flag; 2023 tidak). p75 beban **5.514** & p25 kapasitas **1,176 per 1.000 bayi lahir**: **Kab. Bogor 6.231/0,94** dan **Kab. Bandung 13.321/1,01**. Uji kepekaan 3× year-over-year: **26 wilayah** (Tasikmalaya 2023 keluar); prioritas sama. **Kab. Bogor 6.231 adalah angka sesudah patahan 2022→2023; tandai `series_break` dan jangan membacanya sebagai penurunan nyata.** | `stunting_count` + `puskesmas_per_1000_births` | Kuadran tahun 2023 | 27 dari 27 (default); 26 pada uji 3×; 2023 | Bayi lahir ≠ populasi balita; sensitif ambang; bukan kausal; Bogor pasca-patahan. | Daftar prioritas operasional, bukan klaim kekurangan puskesmas; tulis 27/27 default, 26/27 uji 3×, dan penanda Bogor. | 8/10 (QG2/QG10) | approved Konteks |
 | L4 | Bagaimana tren balita ditimbang? | Inti | **Median tahunan 27 wilayah (bukan total): 108.122 (2019)→92.647 (2023)→74.120 (2024)**; **median perubahan per wilayah −6,7% (2019→2023; 23/27 turun)** dan −14,9% (2019→2024; 26/27 turun); total 3.175.075→2.636.149 (−17,0%). 2024 turun tajam dan **diduga** pelaporan belum lengkap (belum ada konfirmasi sumber); **jumlah tercatat, bukan cakupan**. | `balita_ditimbang_count` | Garis median + n; anotasi 2021 & 2024 | 27; 2019–2023 (2024 diduga belum lengkap; 2021/2022 n=25) | Proxy; tanpa populasi balita; denominator flags; 2024 belum terverifikasi. | Pantau penimbangan, tetapi jangan klaim partisipasi; validasi 2024 sebelum dipakai sebagai tren. | 9/10 (QG7) | approved Inti (INS baru, caveat 2024) |
 | L5 | Bagaimana profil kapasitas per wilayah? | Konteks | 155 sel lengkap 2019–2024 (27 wilayah; 2019 n=25, 2021 n=24, 2022 n=25); 4 indikator z-score. | `mart.v_capacity_ratios` | Heatmap z-score | 155; 2019–2024 | z-score; missing; bukan ukuran kualitas. | Melihat wilayah dengan kapasitas rendah di beberapa indikator; bukan tipologi. | 9/10 | approved Konteks |
 | L6 | Apakah posyandu aktif/nakes gizi berkaitan dengan stunting? | Inti jika valid→rejected | Posyandu two-way −0,122; nakes −0,004; n=160/157; tidak robust; p-value dihapus. | `posyandu_active_pct`, `nakes_gizi_per_10000_balita`, `stunting_pct` | Scatter (tidak dibuat) | 2019–2024 | Denominator; ekologis. | Jangan klaim kapasitas sebagai penjelas. | Gagal QG2 (INS-011/018) | rejected |
@@ -235,12 +235,12 @@ Penyimpangan dari `docs/10` yang diusulkan: **M3** dan **S1** naik dari Konteks 
 
 | Halaman | Approved | Rejected | Inti | Konteks | Kualitas | Total chart |
 |---|---:|---:|---:|---:|---:|---:|
-| Status Gizi | 8 | 0 | 5 | 2 | 1 | 8 |
+| Status Gizi | 8 | 0 | 4 | 3 | 1 | 8 |
 | Ibu Hamil dan Persalinan | 5 | 3 | 2 | 3 | 0 | 5 |
 | Bayi dan ASI | 7 | 1 | 2 | 4 | 1 | 7 |
 | Sanitasi dan Infeksi | 5 | 3 | 2 | 2 | 1 | 5 |
 | Layanan dan Pemantauan | 5 | 2 | 2 | 3 | 0 | 5 |
-| **Total** | **30** | **9** | **13** | **14** | **3** | **30** |
+| **Total** | **30** | **9** | **12** | **15** | **3** | **30** |
 
 Slot rejected: M5, M6, M8, B5, S3, S4, S7, L2, L6. Semua alasan ada di tabel halaman; hasil nihil tetap dicatat.
 
@@ -260,7 +260,7 @@ Aturan: hanya chart yang sudah ada di halaman tema; setiap chart punya tautan "L
 | 4 | S1 Tren + gap sanitasi | Sanitasi | 4 | 5 | 4 | 5 | **18** | 2014-2024; gap 100−x turun; 2025 ceiling ditandai. |
 | 5 | G1 Peta + peringkat | Gizi | 4 | 4 | 4 | 5 | **17** | INS-005; 2024; pola spasial, bukan duplikat G4. |
 | 6 | M1 Cascade K1→K4→K6 | Maternal | 4 | 3 | 4 | 5 | **16** | INS-012; 2022-2024; gap K4→K6. |
-| 7 | L3 Kuadran beban-kapasitas | Layanan | 3 | 3 | 5 | 5 | **16** | 2023; n=27 default (aturan median), n=26 pada uji 3×; label prioritas + ADR-012; bukan kausal. |
+| 7 | L3 Kuadran beban-kapasitas | Layanan | 3 | 3 | 5 | 5 | **16** | 2023; n=27 default (aturan median), n=26 pada uji 3×; label prioritas + ADR-012; Bogor 6.231 ditandai pasca-patahan; bukan kausal. |
 
 Komposisi: Gizi **3** (pengecualian), Maternal 1, Bayi 1, Sanitasi 1, Layanan 1 — total **7 chart**.
 
@@ -454,7 +454,7 @@ Syarat manusia sebelum UI, dan tindak lanjutnya:
 |---|---|---|---|
 | Kab. Bogor | 442.162→344.637→280.218→325.557→340.739→288.504 | 18.752→34.020→30.844→18.666→**6.231**→7.722 | **Patah mendadak 2022→2023** pada count (−67%) saat ditimbang naik 4,7%; indikasi pelaporan, bukan cakupan. 2024 ditimbang turun 15,3%. |
 | Kab. Subang | 112.385→83.007→101.272→89.202→**43.278**→66.682 | 2.476→4.283→2.088→1.188→1.667→1.392 | **Patah denominator 2022→2023** (−51,5%); count 2021→2022 turun lalu rebound. Rasio count/ditimbang berubah tajam; tafsirkan hati-hati. |
-| Kab. Purwakarta | 71.441→45.843→55.740→64.799→66.520→**45.549** | 3.451→8.051→3.709→**1.438**→984→1.199 | **Patah count 2021→2022** (−61%) saat ditimbang relatif stabil; 2024 denominator turun 31,5%. |
+| Kab. Purwakarta | 71.441→45.843→55.740→64.799→66.520→**45.549** | 3.451→8.051→3.709→**1.438**→984→1.199 | **Patah count 2021→2022** (−61%) saat ditimbang **naik 16,3%** (bukan stabil); karena di luar ambang penyebut ±10%, tidak masuk `series_break`; 2024 denominator turun 31,5%. |
 | Kab. Indramayu | 121.208→112.807→93.185→97.812→105.450→83.898 | 19.458→11.166→5.208→3.797→3.440→2.488 | **Bertahap** pada count; ditimbang turun bertahap lalu 2024 −20,4%. |
 
 **Aturan tafsir:** jangan menulis “jumlah stunting turun X%” tanpa membandingkan dengan jumlah ditimbang pada tahun yang sama. Bogor 2023 adalah contoh count turun saat denominator naik (bukan efek cakupan); Subang 2023 adalah contoh denominator turun tajam yang dapat mengubah rate.
@@ -473,6 +473,22 @@ Syarat manusia sebelum UI, dan tindak lanjutnya:
    - Rasio lonjakan year-over-year ≥2×: **Kab. Tasikmalaya 2023** (6.270→26.472; **4,22×**) dan **Kab. Indramayu 2022** (6.769→23.815; **3,52×**). Uji kepekaan 3× (juga 2×/4×) mengeluarkan Tasikmalaya 2023; L3 menjadi 26 wilayah, prioritas tetap Kab. Bogor dan Kab. Bandung.
    - L3 default (median rule): p75 beban 5.514; p25 kapasitas 1,176/1.000 bayi lahir. L3 ambang 3×: p75 5.151; p25 1,169. Prioritas sama: **Kab. Bogor 6.231/0,94** dan **Kab. Bandung 13.321/1,01**.
 9. **Data populasi BPS.** ADR terpisah diusulkan; cek lisensi sebelum impor.
+
+### 8.1 Tindak lanjut review 2026-12-13 (banner survei, `series_break`, G8)
+
+1. **Banner survei. Selesai di UI.** Dashboard dan Status Gizi menampilkan “Bukan prevalensi survei (SSGI/SKI)” dengan pembanding provinsi **SSGI 2021 24,5%**, **SSGI 2022 20,2%**, **SKI 2023 21,7%** (Kemenkes RI). Tidak ada KPI/teks yang menyatakan target nasional tercapai. G2 menyediakan toggle pembanding survei pada sumbu kanan; default mati karena skala dan metode berbeda.
+2. **`series_break`. Selesai sebagai flag diagnostik.** Aturan: perubahan `stunting_pct` **≥50%** year-over-year saat `balita_ditimbang_count` bergerak **≤10%**; hanya tahun berurutan; nilai tidak dihapus. Flag berlaku pada tahun patahan + satu tahun sesudahnya; untuk perubahan 2019→2024, setiap patahan dalam periode ikut ditandai. Implementasi: `backend/app/ingestion/quality.py` (`classify_series_break`), `backend/app/db/queries.py` (`_series_break_events`, `_attach_series_breaks`), endpoint `/api/v1/analytics/series-breaks`. UI juga menghitung aturan yang sama dari observasi mentah agar preview lama tetap menampilkan penanda.
+3. **Hasil 2019–2024 (produksi): 12 peristiwa di 9 wilayah; 20 wilayah-tahun ditandai (termasuk tahun setelah patahan).**
+   - 2020: Kab. Bandung (+115,4%), Kab. Bandung Barat (+78,6%), Kota Tasikmalaya (+60,5%).
+   - 2022: Kab. Garut (+216,1%), Kota Bogor (−55,6%), Kota Bekasi (−56,3%).
+   - 2023: **Kab. Bogor (−66,7%)**, Kab. Bandung Barat (−52,6%).
+   - 2024: Kab. Bandung (+55,3%), Kota Sukabumi (+90,6%), Kota Cimahi (−70,7%), Kota Tasikmalaya (+110,6%).
+   - **Purwakarta 2022 tidak masuk flag** karena penyebut naik 16,3%, di luar ambang ±10%; teks lama “ditimbang relatif stabil” dikoreksi.
+4. **Perlakuan judul.** G1/G4 memilih tertinggi/terbesar dari wilayah **tanpa** `series_break` pada tahun itu dan menampilkan jumlah wilayah ber-patahan yang tetap ada di chart/tabel. G3 menghitung judul dari 18 wilayah tanpa patahan: **15 membaik, 3 memburuk, 9 dikecualikan**. Wilayah ber-patahan tetap tampil dengan garis putus-putus dan badge “Patahan …”. G5 menandai sel dengan ⚠.
+5. **L3.** Chart L3 belum dibangun di UI (tahap Layanan). Data/flag sudah tersedia; saat chart dibuat wajib memakai `series_break` dan menandai **Kab. Bogor 6.231 = angka sesudah patahan 2022→2023**, bukan penurunan nyata atau bukti kinerja.
+6. **G8 diturunkan ke Konteks.** Pertanyaan diubah menjadi wilayah yang menyimpang dari pola underweight–stunting (regresi OLS + |z residual| ≥1,5). 2024: Garut (+2,34) dan Kota Tasikmalaya (+2,30) di atas pola; Kota Banjar (−1,74) dan Kota Cimahi (−1,55) di bawah pola. Label “determinan” dihapus; panel rho 0,368/CI 0,205–0,534 tetap dilaporkan sebagai konteks.
+7. **Karawang.** Anomali berlawanan arah **+47.156 (+42,9%)** dicatat di Metodologi: kemungkinan perluasan cakupan, bukan perbaikan prevalensi; bobot tetap 2019 melindungi tren berbobot.
+8. **Urutan merge.** PR #1 harus di-merge dengan **rebase/merge commit (bukan squash)** setelah preview disetujui; PR #2 kemudian diarahkan ke `main` dan CI dijalankan ulang. Jangan merge sebelum persetujuan manusia.
 
 ## 9. Status setelah 2b
 

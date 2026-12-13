@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import type { EChartsOption } from 'echarts'
 import { formatNumber, type BurdenRow } from '../api/client'
 import InsightChart from './InsightChart'
+import SeriesBreakBadge from './SeriesBreakBadge'
 
 type Props = {
   data: BurdenRow[]
@@ -17,9 +18,14 @@ export default function BubbleRateBurden({ data, year, title, subtitle, note }: 
     return {
       tooltip: {
         formatter: (params: unknown) => {
-          const point = params as { data?: { name?: string; value?: number[] } }
+          const point = params as {
+            data?: { name?: string; value?: number[]; seriesBreakYear?: number }
+          }
           const value = point.data?.value ?? []
-          return `${point.data?.name ?? ''}<br/>Stunting: ${formatNumber(value[1])}%<br/>Jumlah: ${formatNumber(value[2], 0)}`
+          const breakNote = point.data?.seriesBreakYear
+            ? `<br/>Patahan deret ${point.data.seriesBreakYear}: angka setelah patahan`
+            : ''
+          return `${point.data?.name ?? ''}<br/>Stunting: ${formatNumber(value[1])}%<br/>Jumlah: ${formatNumber(value[2], 0)}${breakNote}`
         },
       },
       grid: { left: 56, right: 24, top: 24, bottom: 56 },
@@ -32,6 +38,10 @@ export default function BubbleRateBurden({ data, year, title, subtitle, note }: 
             name: row.region_name,
             value: [row.pct, row.stunting_count, row.stunting_count],
             symbolSize: 10 + 34 * Math.sqrt(row.stunting_count / maxCount),
+            seriesBreakYear: row.series_break_year ?? undefined,
+            itemStyle: row.series_break_year
+              ? { borderColor: '#b45309', borderWidth: 2 }
+              : undefined,
           })),
           itemStyle: { color: 'rgba(15, 118, 110, 0.65)' },
           label: { show: false },
@@ -54,6 +64,7 @@ export default function BubbleRateBurden({ data, year, title, subtitle, note }: 
             <th className="p-2">Wilayah</th>
             <th className="p-2">Persen</th>
             <th className="p-2">Jumlah</th>
+            <th className="p-2">Catatan</th>
           </tr>
         </thead>
         <tbody>
@@ -64,6 +75,9 @@ export default function BubbleRateBurden({ data, year, title, subtitle, note }: 
                 <td className="p-2">{row.region_name}</td>
                 <td className="p-2">{formatNumber(row.pct)}%</td>
                 <td className="p-2">{formatNumber(row.stunting_count, 0)}</td>
+                <td className="p-2">
+                  <SeriesBreakBadge years={row.series_break_year} />
+                </td>
               </tr>
             ))}
         </tbody>

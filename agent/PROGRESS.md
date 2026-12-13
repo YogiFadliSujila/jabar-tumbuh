@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3b Tahap 2c-1 + 2c-2 — PR #1 dan PR #2 terbuka, CI hijau, menunggu preview**
-- Tugas berikutnya: review preview PR #1 lalu PR #2 (stacked); setelah disetujui, halaman tema lain
+- Fase aktif: **3b Tahap 2c-1 + 2c-2b — PR #1 dan PR #2 terbuka, menunggu commit/CI 2c-2b dan review preview**
+- Tugas berikutnya: commit/push 2c-2b; jalankan CI; review preview; setelah disetujui merge PR #1 dengan rebase/merge commit, retarget PR #2 ke main, rebase, CI ulang
 - Blocker: **jangan merge ke main sebelum preview disetujui**
-- Terakhir diverifikasi: 2026-12-13 (PR #1 CI `49106779483`; PR #2 CI `49107854482`; backend/frontend/Playwright sukses)
+- Terakhir diverifikasi: 2026-12-13 lokal — `make lint` bersih; `make test` **62 passed, 1 skipped**; `npm run build` sukses; Playwright **18 passed**
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T3b.2c-2b] banner survei, series_break, G8 konteks — 2026-12-13
+Selesai: Banner **“Bukan prevalensi survei (SSGI/SKI)”** di Dashboard dan Status Gizi dengan pembanding **SSGI 2021 24,5%, SSGI 2022 20,2%, SKI 2023 21,7%** (Kemenkes); G2 punya toggle garis survei pada sumbu kanan (default mati). Flag diagnostik **`series_break`** (perubahan `stunting_pct` ≥50% saat denominator ±10%) dihitung saat baca, tersedia di `/api/v1/analytics/series-breaks`, dan ditampilkan di G1/G3/G4/G5. Produksi 2019–2024: **12 peristiwa di 9 wilayah; 20 wilayah-tahun ditandai** (termasuk satu tahun sesudah patahan). G3 memakai **18 wilayah tanpa patahan: 15 membaik, 3 memburuk, 9 dikecualikan**; G1/G4 memilih judul dari wilayah tanpa patahan. G8 diturunkan ke **Konteks**: regresi OLS + residual, 4 wilayah |z|≥1,5 (Garut +2,34; Kota Tasikmalaya +2,30; Kota Banjar −1,74; Kota Cimahi −1,55). Karawang (+47.156; +42,9%) dicatat di Metodologi. Teks `mart.insight` INS-001/004/005/006/015 diperbarui via `scripts/update_insight_series_break.py`. `get_engine` mendukung transaction pooler Supabase port 6543 (`prepare_threshold=None`).
+File diubah: `backend/app/{core/config.py,db/{queries.py,database.py},ingestion/quality.py,api/analytics.py}`, `backend/tests/{test_api.py,test_quality.py}`, `scripts/{seed_ci_db.py,update_insight_series_break.py}`, `frontend/src/{App.tsx,pages/{StatusGizi,Overview,Methodology}.tsx,components/{SurveyScopeBanner,SeriesBreakBadge,TrendBand,ChangeDumbbell,BubbleRateBurden,IndicatorMapRank,HeatmapRegionYear,RelationScatter,InsightChart}.tsx,config/survey.ts,lib/seriesBreak.ts,api/client.ts,e2e/{foundation,dashboard}.spec.ts}`, `docs/{02,08,09,11}`, `agent/{DECISIONS.md,INSIGHT_LOG.md,PROGRESS.md}`.
+Verifikasi: `make lint` bersih; `make test` (dengan `DATABASE_URL` port 6543) → **62 passed, 1 skipped**; `npm run build` sukses; `npm run lint` bersih; `npx playwright test` → **18 passed** (termasuk banner survei, ringkasan patahan, Karawang, 27 wilayah). `mart.insight` produksi: 5 baris ter-update. Screenshot lokal: banner tampil, G3 “3 memburuk, 15 membaik; 9 dikecualikan”, G4 “Kota Cirebon / Kab. Garut (6 wilayah ber-patahan)”.
+Asumsi/keputusan: ambang `series_break` 50%/10% (config); flag tidak menghapus nilai; tahun patahan + 1 tahun sesudahnya ditandai; untuk periode 2019→2024 semua patahan dalam periode dihitung. Purwakarta 2022 **tidak** masuk flag karena denominator +16,3%; teks lama “relatif stabil” dikoreksi. L3 belum punya chart; flag dan penanda Bogor sudah didokumentasikan dan siap dipakai saat chart Layanan dibuat.
+Risiko/catatan: preview Vercel masih di balik Vercel Authentication; backend Render belum memuat kode ini sampai PR #1 di-merge/deploy. Jangan merge sebelum preview disetujui. PR #1 tetap draft; PR #2 stacked.
+Berikutnya: commit/push 2c-2b; jalankan CI; minta persetujuan preview; setelah itu merge PR #1 dengan rebase/merge commit, retarget PR #2 ke `main`, rebase, dan jalankan ulang CI.
+
 ### [T3b.2c-2] Status Gizi — 2026-12-13
 Selesai: halaman `/status-gizi` menggantikan placeholder pada branch `phase3b-2c-2` (stacked di atas 2c-1). Delapan chart: G1 `IndicatorMapRank`, G2 `TrendBand`, G3 `ChangeDumbbell`, G4 `BubbleRateBurden`, G5 `HeatmapRegionYear`, G6 `InequalityChart`, G7 `MultiTrend` (3 kategori gizi buruk per 1.000), G8 `RelationScatter` 2024 + catatan panel rho 0,368/CI 0,205–0,534. KPI 2024/CV/2019→2024, filter URL, kotak null findings.
 File diubah: `frontend/src/{App.tsx,pages/StatusGizi.tsx,components/{BubbleRateBurden,HeatmapRegionYear,InequalityChart,MultiTrend,RelationScatter}.tsx,e2e/foundation.spec.ts}`, `agent/PROGRESS.md`.

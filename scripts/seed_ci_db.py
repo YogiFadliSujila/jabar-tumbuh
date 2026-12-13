@@ -84,6 +84,17 @@ with engine.begin() as connection:
 
     for year in range(2019, 2025):
         insert("balita_ditimbang_count", year, "", 10_000.0)
+    # One deliberate series break: the reported percentage halves in 2023 while
+    # the synthetic denominator stays at 10,000. Contract tests use this to
+    # verify the series_break marker and its one-year carry.
+    connection.execute(
+        text(
+            "update core.observation set value = 1.5 "
+            "where dataset_key = 'stunting_pct' and year = 2023 "
+            "and region_code = :region"
+        ),
+        {"region": regions[5]},
+    )
     # Two implausible denominators in 2021; the consistency endpoint must exclude them.
     for region, value in ((regions[0], 62.0), (regions[1], 142.0)):
         connection.execute(

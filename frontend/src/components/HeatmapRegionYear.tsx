@@ -41,7 +41,14 @@ export default function HeatmapRegionYear({ data, title, subtitle, note }: Props
         formatter: (params: unknown) => {
           const point = params as { value?: number[] }
           const value = point.value ?? []
-          return `${regions[value[1]] ?? ''} ${years[value[0]] ?? ''}<br/>${formatNumber(value[2])}%`
+          const row = data.find(
+            (item) =>
+              item.year === years[value[0]] && item.region_name === regions[value[1]],
+          )
+          const breakNote = row?.flags.includes('series_break')
+            ? '<br/>Patahan deret: level setelah patahan'
+            : ''
+          return `${regions[value[1]] ?? ''} ${years[value[0]] ?? ''}<br/>${formatNumber(value[2])}%${breakNote}`
         },
       },
       grid: { left: 170, right: 24, top: 24, bottom: 80 },
@@ -96,9 +103,15 @@ export default function HeatmapRegionYear({ data, title, subtitle, note }: Props
                   (item) => item.region_name === region && item.year === year,
                 )
                 const unavailable = !row || row.value === null || row.flags.includes('suspect_zero')
+                const hasBreak = Boolean(row?.flags.includes('series_break'))
                 return (
                   <td key={year} className="p-2">
                     {unavailable ? '—' : `${formatNumber(row.value)}%`}
+                    {!unavailable && hasBreak && (
+                      <span className="ml-1 text-amber-700" title="Patahan deret">
+                        ⚠
+                      </span>
+                    )}
                   </td>
                 )
               })}
