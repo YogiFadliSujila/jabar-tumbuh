@@ -31,8 +31,8 @@ for (const item of routes) {
 
 test('filter URL global terbaca di halaman tema', async ({ page }) => {
   await page.goto('/status-gizi?tahun=2023&wilayah=3201')
-  await expect(page.getByText(/tahun 2023/i)).toBeVisible()
-  await expect(page.getByText(/wilayah 3201/i)).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Tahun' })).toHaveValue('2023')
+  await expect(page.getByRole('combobox', { name: 'Wilayah' })).toHaveValue('3201')
 })
 
 test('rute lama tetap tersedia', async ({ page }) => {

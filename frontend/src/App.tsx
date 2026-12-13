@@ -7,6 +7,7 @@ import { THEME_ROUTES_ENABLED } from './config/features'
 import ThemePlaceholder from './pages/ThemePlaceholder'
 
 const Overview = lazy(() => import('./pages/Overview'))
+const StatusGizi = lazy(() => import('./pages/StatusGizi'))
 const MapTrend = lazy(() => import('./pages/MapTrend'))
 const Inequality = lazy(() => import('./pages/Inequality'))
 const Services = lazy(() => import('./pages/Services'))
@@ -39,22 +40,7 @@ export default function App() {
               <Route path="/determinan" element={<Determinants />} />
               {THEME_ROUTES_ENABLED && (
                 <>
-              <Route
-                path="/status-gizi"
-                element={
-                  <ThemePlaceholder
-                    kicker="Status Gizi"
-                    title="Status gizi balita"
-                    description="Tingkat, beban, tren, dan ketimpangan stunting; gizi buruk per kategori; underweight BB/U."
-                    chartIds={['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8']}
-                    nullInsights={['INS-007', 'INS-008', 'INS-009', 'INS-011', 'INS-014']}
-                    legacyLinks={[
-                      { to: '/peta', label: 'Peta & Tren lama' },
-                      { to: '/ketimpangan', label: 'Ketimpangan lama' },
-                    ]}
-                  />
-                }
-              />
+              <Route path="/status-gizi" element={<StatusGizi />} />
               <Route
                 path="/ibu-hamil-persalinan"
                 element={
