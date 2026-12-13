@@ -10,6 +10,8 @@
 | UI | Vitest + Testing Library | komponen chart: loading/error/kosong, judul=temuan, sumber tampil |
 | E2E | Playwright | alur utama: buka ringkasan → ubah tahun → peta & tren → Metodologi |
 
+**CI:** job backend menyediakan service `postgres:16`, menjalankan migrasi `0001`–`0004`, lalu `pytest` dengan `TEST_DATABASE_URL`. Tes integrasi `test_ingestion_db.py` berjalan setiap PR; tes kontrak API tetap skip bila `DATABASE_URL` kosong/tanpa data.
+
 ## Tes data wajib (regresi kualitas)
 - Idempotensi: ingest 2× → baris identik.
 - Konservasi: baris ingest = baris sumber − baris ditolak (tercatat alasan).

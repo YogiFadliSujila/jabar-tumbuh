@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3b Tahap 2b — selesai & live di produksi**
-- Tugas berikutnya: **2c** — UI 7 halaman + Dashboard final + Metodologi
-- Blocker: —
-- Terakhir diverifikasi: 2026-12-13 (produksi: `/meta/derived` 13; underweight n=27; gap sanitasi median 4,22; sanitasi trend berakhir 2024; insight 9 validated/4 candidate; `make lint` bersih; `make test` 57 passed/1 skipped)
+- Fase aktif: **3b Tahap 2c-1 — fondasi UI (branch `phase3b-2c-1`, belum merge)**
+- Tugas berikutnya: review preview Vercel; setelah disetujui, 2c-2 Status Gizi
+- Blocker: **jangan merge ke main sebelum preview Vercel disetujui**
+- Terakhir diverifikasi: 2026-12-13 (backend 59 passed/1 skipped; frontend build + 16 e2e passed; security grants dicek)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T3b.2c-1] prasyarat 2c & fondasi UI — 2026-12-13
+Selesai: (1) `test_ingestion_db.py` dijalankan terhadap DB dev → **1 passed**; CI diberi service `postgres:16`, migrasi 0004, dan `TEST_DATABASE_URL` agar tes integrasi jalan tiap PR (API tests tetap skip tanpa `DATABASE_URL` berisi data). (2) Rasio 2024 tidak dapat dihitung: `bayi_lahir_count` berakhir 2023 (0 baris 2024); dengan penyebut 2023 (bukan tahun sama) median 3,51 vs 3,82 (2023), ditimbang 2024 vs 2023 −6,8% (19/27 turun) → 2024 ditandai **diduga undercount** di G2/G4/KPI; G4 tetap 2024 dengan pembanding 2023. (3) L3 memakai 2023, **26 dari 27 wilayah**; Kab. Tasikmalaya keluar karena `denominator_volatility` (26.472/6.270 = 4,22×); aturan ditulis di docs/02 + Metodologi. (4) Deteksi ceiling otomatis: ≥90% baris 100 (min. 20 wilayah) → flag + warning sync, selain `ceiling_years`. (5) RLS `meta.derived_indicator` aktif; `anon`/`authenticated` tidak punya USAGE `meta`/`mart` atau SELECT view baru (uji SQL setara Security Advisor). (6) S1: kenaikan terbesar 2020→2021 +6,39 pp, lalu melambat; catatan data administratif. (7) Komponen `NullFindingsBox` + label efek INS-006 “sedang; CI lebar 0,32”. Fondasi UI: rute 5 tema + Dashboard/Metodologi, nav baru + tautan halaman lama, `useUrlFilters` (`?tahun=&wilayah=`), `FilterBar`, `TrendBand`, `ChangeDumbbell`, `IndicatorMapRank`, `ThemePlaceholder`.
+File diubah: `.github/workflows/ci.yml`, `backend/app/{core/config.py,ingestion/normalize.py,analytics/insights.py}`, `backend/tests/{test_normalize.py,test_catalog_parity.py}`, `frontend/src/{App.tsx,api/client.ts,components/{Layout,FilterBar,TrendBand,ChangeDumbbell,IndicatorMapRank,NullFindingsBox}.tsx,hooks/useUrlFilters.ts,pages/ThemePlaceholder.tsx}`, `frontend/e2e/foundation.spec.ts`, `docs/{02,03,10,11}`, `agent/{INSIGHT_LOG.md,PROGRESS.md}`.
+Verifikasi: `make lint` bersih; `make test` → **59 passed, 1 skipped**; `npm run build` sukses; `npx playwright test` → **16 passed** (termasuk 5 rute tema baru, filter URL, dan rute lama).
+Asumsi/keputusan: 2c-1 hanya fondasi; halaman tema masih placeholder + kotak null findings; halaman lama dipertahankan di footer. `test_ingestion_db` sengaja tidak memakai DB produksi; DB dev `jabar_tumbuh_3b_test` dipakai lalu direstore.
+Risiko/catatan: branch belum di-merge ke main; Vercel preview perlu disetujui. G4 2024 masih menampilkan angka yang diduga undercount; label/pembanding 2023 wajib tampil. CI service Postgres belum dieksekusi di GitHub hingga PR dibuat.
+Berikutnya: PR `phase3b-2c-1` + preview Vercel; setelah disetujui, 2c-2 Status Gizi.
+
 ### [T3b.2b] migrasi 0004, registri turunan, bootstrap — 2026-12-13
 Selesai: migrasi `0004_phase3b_catalog.sql` (longgarkan `grp`, 5 grup tema, backfill `ceiling_100` 27 baris sanitasi 2025, `meta.derived_indicator` 13 keys, `mart.v_sanitasi_gap_pct`, `mart.v_capacity_per_1000_births`). `normalize.py` menandai `ceiling_100` untuk `ceiling_years` di YAML; `config/datasets.yaml` memakai grup tema + `ceiling_years: [2025]`; generator membekukan 0002 dengan mapping legacy. Endpoint generik (`summary/trend/map`) melayani indikator turunan + `/meta/derived` + `category`; tests paritas YAML↔`meta.dataset`. Bootstrap per wilayah 1.000 ulangan untuk 5 insight korelasi; p-value dihapus; 4 insight menjadi `candidate`, INS-006 tetap `validated` (CI 0,2115–0,5321). ADR-012 diterima sementara; ADR-013 BPS diusulkan.
 File diubah: `supabase/migrations/0004_phase3b_catalog.sql`, `config/datasets.yaml`, `scripts/generate_seed_sql.py`, `backend/app/{db/queries.py,api/indicators.py,api/meta.py,ingestion/manifest.py,ingestion/normalize.py,ingestion/quality.py,analytics/insights.py,core/config.py}`, `backend/tests/{test_api.py,test_normalize.py,test_catalog_parity.py}`, `docs/{02,03,04,10,11}`, `agent/{DECISIONS.md,INSIGHT_LOG.md,PROGRESS.md}`, `.gitignore`.

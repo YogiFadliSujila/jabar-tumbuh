@@ -1,14 +1,22 @@
 import { NavLink, Outlet } from 'react-router-dom'
 
 const links = [
-  { to: '/', label: 'Ringkasan' },
-  { to: '/peta', label: 'Peta & Tren' },
-  { to: '/ketimpangan', label: 'Ketimpangan' },
-  { to: '/layanan', label: 'Beban & Layanan' },
-  { to: '/determinan', label: 'Determinan & Kapasitas' },
+  { to: '/', label: 'Dashboard' },
+  { to: '/status-gizi', label: 'Status Gizi' },
+  { to: '/ibu-hamil-persalinan', label: 'Ibu Hamil' },
+  { to: '/bayi-asi', label: 'Bayi & ASI' },
+  { to: '/sanitasi-infeksi', label: 'Sanitasi' },
+  { to: '/layanan-pemantauan', label: 'Layanan' },
+  { to: '/metodologi', label: 'Metodologi' },
+]
+
+const legacyLinks = [
+  { to: '/peta', label: 'Peta & Tren (lama)' },
+  { to: '/ketimpangan', label: 'Ketimpangan (lama)' },
+  { to: '/layanan', label: 'Beban & Layanan (lama)' },
+  { to: '/determinan', label: 'Determinan (lama)' },
   { to: '/eksplorer', label: 'Data Explorer' },
   { to: '/kualitas', label: 'Kualitas Data' },
-  { to: '/metodologi', label: 'Metodologi' },
 ]
 
 export default function Layout() {
@@ -55,6 +63,13 @@ export default function Layout() {
             dan bukan kesimpulan tingkat individu. Nilai ber-flag ditampilkan
             dengan penanda.
           </p>
+          <nav aria-label="Halaman lama" className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+            {legacyLinks.map((link) => (
+              <NavLink key={link.to} className="underline hover:text-slate-800" to={link.to}>
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
         </div>
       </footer>
     </div>

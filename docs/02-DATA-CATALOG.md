@@ -66,7 +66,9 @@ Berlaku untuk `balita_ditimbang_count`, `ibu_hamil_count`, `bayi_lahir_count` (A
 - Kedua flag dipropagasikan ke **semua indikator turunan** yang memakai penyebut tersebut: stunting hitung-ulang, gizi buruk/underweight/diare per penyebut, cakupan Fe, komplikasi per ibu hamil, BBLR absolut, rasio kapasitas. Baris turunan ber-flag tidak masuk analitik default.
 
 ### Flag `ceiling_100` (2026-12-13)
-`sanitasi_layak_pct` 2025 bernilai tepat **100,00% di 27/27 wilayah** (min=max). Ini bukan capaian bertahap, melainkan artefak ceiling/pelaporan. Normalizer menandai `ceiling_100` hanya untuk tahun yang tercantum di `config/datasets.yaml` (`ceiling_years`), dan migrasi `0004` mem-backfill baris yang sudah ada. Flag ini dianggap flag inti: dikeluarkan dari tren/KPI, tidak dipotong dari database.
+`sanitasi_layak_pct` 2025 bernilai tepat **100,00% di 27/27 wilayah** (min=max). Ini bukan capaian bertahap, melainkan artefak ceiling/pelaporan. Normalizer menandai `ceiling_100` untuk tahun yang tercantum di `config/datasets.yaml` (`ceiling_years`) **dan** untuk deteksi otomatis: bila ≥90% baris dalam satu tahun (minimal 20 wilayah) bernilai tepat 100, baris 100 diberi flag dan sinkronisasi mencatat warning. Migrasi `0004` mem-backfill baris yang sudah ada. Flag ini dianggap flag inti: dikeluarkan dari tren/KPI, tidak dipotong dari database.
+
+Kenaikan median sanitasi terbesar terjadi **2020→2021 (+6,39 pp)**, lalu melambat (2021→2022 +2,30; 2023→2024 +1,16). Ini pola data administratif; bisa mencerminkan perubahan definisi/pelaporan, bukan hanya pembangunan. Jangan membaca 2019→2021 sebagai bukti kausal.
 
 Hasil audit (`scripts/audit_denominators.py`, `notebooks/denominator_audit.md`):
 | Dataset | bad_denominator | denominator_volatility | Temuan |
@@ -74,6 +76,8 @@ Hasil audit (`scripts/audit_denominators.py`, `notebooks/denominator_audit.md`):
 | balita_ditimbang_count | 2 | 4 | Kuningan 62 & Cirebon 142 (2021); recovery 2022 ikut ter-flag |
 | ibu_hamil_count | 0 | 0 | tidak ada anomali dengan aturan ini |
 | bayi_lahir_count | 0 | 3 | Tasikmalaya 2021→2022 (29.183→6.270→26.472); Indramayu 2020→2021 (28.749→6.769) |
+
+**Implikasi untuk L3 (2023):** `bayi_lahir_count` 2023 Kab. Tasikmalaya = 26.472, naik 4,22× dari 6.270 (2022) sehingga ber-flag `denominator_volatility` (aturan <0,25× atau >4×). L3 memakai **26 dari 27 wilayah** dan menulis nama wilayah yang keluar; jangan mengisi nilainya dengan nol. Rasio “per 1.000 bayi lahir” hanya untuk perbandingan antarwilayah satu tahun, bukan tren; label “bayi lahir ≠ populasi balita”.
 
 ### Uji konsistensi stunting (2026-12-12)Rumus: `stunting_count / balita_ditimbang_count × 100` vs `stunting_pct` pada wilayah+tahun yang sama. Skrip: `scripts/check_stunting_consistency.py`; laporan: `notebooks/consistency_stunting.md`.
 

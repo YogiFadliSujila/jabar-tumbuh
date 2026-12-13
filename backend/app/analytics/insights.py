@@ -108,6 +108,14 @@ def _effect_label(rho: float) -> str:
     return "kuat"
 
 
+def _effect_note(rho: float, ci_low: float | None, ci_high: float | None) -> str:
+    label = _effect_label(rho)
+    if ci_low is None or ci_high is None:
+        return f"{label}; CI belum tersedia"
+    width = ci_high - ci_low
+    return f"{label}; CI lebar {width:.2f}" if width > 0.3 else label
+
+
 def _two_way_rho(frame: pd.DataFrame, *, region_column: str = "region_code") -> float:
     grand_y = frame["value_y"].mean()
     grand_x = frame["value_x"].mean()
@@ -166,8 +174,12 @@ def panel_stats(engine: Engine, pct: pd.DataFrame, query: str) -> dict[str, Any]
         "twoway_rho": round(two_way, 4),
         "ci95_low": ci_low,
         "ci95_high": ci_high,
+        "ci_width": round(ci_high - ci_low, 4)
+        if ci_low is not None and ci_high is not None
+        else None,
         "bootstrap_reps": settings.bootstrap_reps,
         "effect": _effect_label(two_way),
+        "effect_note": _effect_note(two_way, ci_low, ci_high),
     }
 
 
@@ -397,7 +409,7 @@ def build_insights(engine: Engine) -> list[InsightRecord]:
                 f"Pooled rho {underweight['pooled_rho']}; two-way "
                 f"{underweight['twoway_rho']} dengan 95% CI bootstrap per wilayah "
                 f"[{underweight['ci95_low']}, {underweight['ci95_high']}] "
-                f"(efek {underweight['effect']}; n={underweight['n']}; "
+                f"(efek {underweight['effect_note']}; n={underweight['n']}; "
                 f"{underweight['n_regions']} wilayah)."
             ),
             evidence=underweight,
@@ -422,7 +434,7 @@ def build_insights(engine: Engine) -> list[InsightRecord]:
                 f"Pooled rho {bblr['pooled_rho']}; two-way {bblr['twoway_rho']} "
                 f"dengan 95% CI bootstrap per wilayah "
                 f"[{bblr['ci95_low']}, {bblr['ci95_high']}] "
-                f"(efek {bblr['effect']}; n={bblr['n']}; {bblr['n_regions']} wilayah); "
+                f"(efek {bblr['effect_note']}; n={bblr['n']}; {bblr['n_regions']} wilayah); "
                 "asosiasi tidak terdeteksi."
             ),
             evidence=bblr,
@@ -442,7 +454,7 @@ def build_insights(engine: Engine) -> list[InsightRecord]:
                 f"Pooled rho {sanitation['pooled_rho']}; two-way "
                 f"{sanitation['twoway_rho']} dengan 95% CI bootstrap per wilayah "
                 f"[{sanitation['ci95_low']}, {sanitation['ci95_high']}] "
-                f"(efek {sanitation['effect']}; n={sanitation['n']}; "
+                f"(efek {sanitation['effect_note']}; n={sanitation['n']}; "
                 f"{sanitation['n_regions']} wilayah); asosiasi tidak terdeteksi."
             ),
             evidence=sanitation,
@@ -509,7 +521,7 @@ def build_insights(engine: Engine) -> list[InsightRecord]:
                 f"Pooled rho {puskesmas['pooled_rho']}; two-way "
                 f"{puskesmas['twoway_rho']} dengan 95% CI bootstrap per wilayah "
                 f"[{puskesmas['ci95_low']}, {puskesmas['ci95_high']}] "
-                f"(efek {puskesmas['effect']}; n={puskesmas['n']}; "
+                f"(efek {puskesmas['effect_note']}; n={puskesmas['n']}; "
                 f"{puskesmas['n_regions']} wilayah); asosiasi tidak terdeteksi."
             ),
             evidence=puskesmas,

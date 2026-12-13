@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     denominator_volatility_max_ratio: float = 4.0
     bootstrap_reps: int = 1000
     bootstrap_seed: int = 20261213
+    ceiling_auto_min_regions: int = 20
+    ceiling_auto_share: float = 0.9
 
 
 @lru_cache

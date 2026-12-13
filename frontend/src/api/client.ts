@@ -21,9 +21,12 @@ export type Envelope<T> = {
 export type TrendPoint = {
   year: number
   n: number
+  n_total?: number
+  n_excluded?: number
   median: number
   q1: number
   q3: number
+  flags?: Record<string, number>
 }
 
 export type ChangeRow = {

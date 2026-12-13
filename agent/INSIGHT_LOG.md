@@ -69,7 +69,7 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 - Pertanyaan: Seberapa kuat underweight (BB/U) berkaitan dengan stunting?
 - Data/indikator: `mart.v_underweight_pct` vs `stunting_pct`, 2019–2024; 158 pasangan.
 - Metode: Spearman pooled, within-region, two-way (wilayah+tahun); cluster bootstrap per wilayah 1.000 ulangan.
-- Hasil: pooled **rho 0,679**; within-region **0,307**; two-way **0,369** dengan 95% CI **[0,2115; 0,5321]** (efek sedang; n=158; 27 wilayah).
+- Hasil: pooled **rho 0,679**; within-region **0,307**; two-way **0,369** dengan 95% CI **[0,2115; 0,5321]** (efek sedang; **CI lebar 0,32**; n=158; 27 wilayah).
 - Uji ketahanan: konsisten di tiga pendekatan; CI bootstrap tidak mencakup 0; flag kualitas dikeluarkan.
 - Batasan: keduanya indikator kekurangan gizi dan memakai penyebut penimbangan yang sama; bukan determinan independen.
 - Implikasi/aksi: gunakan sebagai sinyal beban gizi berganda, bukan klaim sebab-akibat.
@@ -237,7 +237,7 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Pertanyaan: Bagaimana tren dan ketimpangan sanitasi layak?
 - Data/indikator: `sanitasi_layak_pct`, 2014–2025, 27 wilayah.
 - Metode: median, gap 100−x, perubahan absolut; CV mentah hanya diagnostik; cek nilai 2025.
-- Hasil: median **62,29% → 95,78%** (2014→2024); **gap 100−x turun 37,71 → 4,22 pp**; CV mentah **0,344 → 0,167** hanya diagnostik; 2 nilai 2019 >100% (maks 173%); **2025 = 100,00% di 27/27 wilayah**.
+- Hasil: median **62,29% → 95,78%** (2014→2024); **gap 100−x turun 37,71 → 4,22 pp**; kenaikan terbesar **2020→2021 +6,39 pp**, lalu melambat; CV mentah **0,344 → 0,167** hanya diagnostik; 2 nilai 2019 >100% (maks 173%); **2025 = 100,00% di 27/27 wilayah**.
 - Uji ketahanan: tren 2014–2024 konsisten; gap absolut dan median searah; 2025 tidak dipakai karena ceiling.
 - Batasan: definisi administratif; >100%; 2025 belum ber-flag.
 - Implikasi/aksi: capaian membaik dan gap absolut menyempit; tandai 2025 tidak dapat dipakai sampai verifikasi.
