@@ -2,10 +2,10 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3b Tahap 2c-1 — fondasi UI (branch `phase3b-2c-1`, belum merge)**
+- Fase aktif: **3b Tahap 2c-1 — PR #1 terbuka, CI hijau, menunggu preview Vercel**
 - Tugas berikutnya: review preview Vercel; setelah disetujui, 2c-2 Status Gizi
 - Blocker: **jangan merge ke main sebelum preview Vercel disetujui**
-- Terakhir diverifikasi: 2026-12-13 (backend 59 passed/1 skipped; frontend build + 16 e2e passed; security grants dicek)
+- Terakhir diverifikasi: 2026-12-13 (CI run `49104104696` sukses: lint, migrasi, seed sintetis, 59 contract + 1 ingestion; frontend build + 16 e2e lokal)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
@@ -18,7 +18,8 @@ File diubah: `.github/workflows/ci.yml`, `scripts/seed_ci_db.py`, `backend/app/{
 Verifikasi: simulasi CI di DB baru `jabar_tumbuh_ci_test` → migrasi 0004, seed, **59 contract passed**, **1 ingestion passed**; `make lint` bersih; production build redirect `/status-gizi` → `/peta` dan nav lama; CORS preview scoped 200, `evil.vercel.app` 400; `npx playwright test` 16 passed (dev flag).
 Asumsi/keputusan: seed sintetis hanya CI; bukan data Galura. Preview memakai API produksi lewat fallback/env; production flag harus tetap false sampai approval.
 Risiko/catatan: PR belum dibuat dari mesin ini (butuh autentikasi GitHub); branch sudah di-push. Render/Vercel dashboard env tetap perlu diset bila fallback tidak dipakai.
-Berikutnya: buat PR + review preview; 2c-2 Status Gizi setelah disetujui.
+PR: **#1** <https://github.com/YogiFadliSujila/jabar-tumbuh/pull/1> (draft). CI **sukses** (`49104104696`): langkah migrasi, seed sintetis, contract tests, dan ingestion test semuanya hijau. **Belum merge**; menunggu approval preview Vercel.
+Berikutnya: review preview; 2c-2 Status Gizi setelah disetujui.
 
 ### [T3b.2c-1] prasyarat 2c & fondasi UI — 2026-12-13
 Selesai: (1) `test_ingestion_db.py` dijalankan terhadap DB dev → **1 passed**; CI diberi service `postgres:16`, migrasi 0004, dan `TEST_DATABASE_URL` agar tes integrasi jalan tiap PR (API tests tetap skip tanpa `DATABASE_URL` berisi data). (2) Rasio 2024 tidak dapat dihitung: `bayi_lahir_count` berakhir 2023 (0 baris 2024); dengan penyebut 2023 (bukan tahun sama) median 3,51 vs 3,82 (2023), ditimbang 2024 vs 2023 −6,8% (19/27 turun) → 2024 ditandai **diduga undercount** di G2/G4/KPI; G4 tetap 2024 dengan pembanding 2023. (3) L3 memakai 2023, **26 dari 27 wilayah**; Kab. Tasikmalaya keluar karena `denominator_volatility` (26.472/6.270 = 4,22×); aturan ditulis di docs/02 + Metodologi. (4) Deteksi ceiling otomatis: ≥90% baris 100 (min. 20 wilayah) → flag + warning sync, selain `ceiling_years`. (5) RLS `meta.derived_indicator` aktif; `anon`/`authenticated` tidak punya USAGE `meta`/`mart` atau SELECT view baru (uji SQL setara Security Advisor). (6) S1: kenaikan terbesar 2020→2021 +6,39 pp, lalu melambat; catatan data administratif. (7) Komponen `NullFindingsBox` + label efek INS-006 “sedang; CI lebar 0,32”. Fondasi UI: rute 5 tema + Dashboard/Metodologi, nav baru + tautan halaman lama, `useUrlFilters` (`?tahun=&wilayah=`), `FilterBar`, `TrendBand`, `ChangeDumbbell`, `IndicatorMapRank`, `ThemePlaceholder`.
