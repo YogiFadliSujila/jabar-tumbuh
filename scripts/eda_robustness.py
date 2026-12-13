@@ -32,6 +32,7 @@ EXCLUDE = {
     "bad_denominator",
     "denominator_volatility",
     "over_100_invalid",
+    "ceiling_100",
 }
 
 

@@ -30,6 +30,7 @@ class Dataset:
     value_field: str
     category_field: str | None
     years: tuple[int, int] | None
+    ceiling_years: tuple[int, ...] | None
     schema_verified: bool
     notes: str | None
 
@@ -70,6 +71,11 @@ def load_datasets(path: Path | None = None) -> list[Dataset]:
                 value_field=item["value_field"],
                 category_field=item.get("category_field"),
                 years=(int(years[0]), int(years[1])) if years else None,
+                ceiling_years=(
+                    tuple(int(year) for year in item["ceiling_years"])
+                    if item.get("ceiling_years")
+                    else None
+                ),
                 schema_verified=bool(item.get("schema_verified")),
                 notes=item.get("notes"),
             )

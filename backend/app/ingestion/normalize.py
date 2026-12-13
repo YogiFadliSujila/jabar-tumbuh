@@ -11,6 +11,7 @@ from app.core.config import get_settings
 from app.ingestion.manifest import Dataset, Regions
 from app.ingestion.quality import (
     BAD_DENOMINATOR,
+    CEILING_100,
     DENOMINATOR_VOLATILITY,
     classify_denominator,
     classify_denominator_change,
@@ -196,6 +197,8 @@ def normalize_dataset(
             )
             if over_flag:
                 flags.append(over_flag)
+            if dataset.ceiling_years and year in dataset.ceiling_years and value == 100:
+                flags.append(CEILING_100)
         observations.append(
             Observation(
                 dataset_key=dataset.key,

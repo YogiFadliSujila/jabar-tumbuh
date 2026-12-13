@@ -32,6 +32,33 @@ def test_meta_endpoints() -> None:
     assert 2014 in years.json()["data"]
 
 
+def test_derived_indicator_endpoints() -> None:
+    derived = client.get("/api/v1/meta/derived")
+    assert derived.status_code == 200
+    assert derived.json()["meta"]["n"] >= 13
+
+    underweight = client.get("/api/v1/indicators/underweight_pct/summary?year=2024")
+    assert underweight.status_code == 200
+    assert underweight.json()["data"]["n"] == 27
+    assert underweight.json()["data"]["median"] > 0
+
+    trend = client.get("/api/v1/indicators/underweight_pct/trend")
+    assert trend.status_code == 200
+    assert {point["year"] for point in trend.json()["data"]} >= {2019, 2024}
+
+    map_response = client.get("/api/v1/indicators/puskesmas_per_10000_balita/map?year=2024")
+    assert map_response.status_code == 200
+    assert map_response.json()["meta"]["n"] == 27
+
+    gap = client.get("/api/v1/indicators/sanitasi_gap_pct/summary?year=2024")
+    assert gap.status_code == 200
+    assert 4 <= gap.json()["data"]["median"] <= 5
+
+    years = client.get("/api/v1/meta/years?indicator=underweight_pct")
+    assert years.status_code == 200
+    assert 2024 in years.json()["data"]
+
+
 def test_indicator_endpoints_and_cache() -> None:
     path = "/api/v1/indicators/stunting_pct/summary?year=2024"
     first = client.get(path)
@@ -124,7 +151,11 @@ def test_insights() -> None:
     detail = client.get("/api/v1/insights/INS-001")
 
     assert listing.status_code == 200
-    assert listing.json()["meta"]["n"] == 13
+    assert listing.json()["meta"]["n"] == 9
+    assert all(row["status"] == "validated" for row in listing.json()["data"])
+    candidates = client.get("/api/v1/insights?status=candidate")
+    assert candidates.status_code == 200
+    assert candidates.json()["meta"]["n"] >= 4
     assert detail.status_code == 200
     assert detail.json()["data"]["id"] == "INS-001"
 

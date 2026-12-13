@@ -22,6 +22,13 @@ def datasets(request: Request, response: Response) -> dict:
     return finalize(request, response, data, payload_meta)
 
 
+@router.get("/derived")
+def derived(request: Request, response: Response) -> dict:
+    version = queries.data_version()
+    data = queries.list_derived_indicators()
+    return finalize(request, response, data, meta(version, n=len(data)))
+
+
 @router.get("/regions")
 def regions(request: Request, response: Response) -> dict:
     version = queries.data_version()

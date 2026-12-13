@@ -23,15 +23,15 @@ Filter global di URL: `?tahun=&wilayah=`. Navigasi tetap di semua halaman. Setia
 - **Konteks** — deskriptif (peta, tren, peringkat satu indikator). Boleh ada, tetapi: punya satu pertanyaan, **kalimat temuan dibangkitkan dari data oleh API** (mis. "Tertinggi: X (nn %); terendah: Y; perubahan vs tahun sebelumnya …"), bukan ditulis tangan, dan lolos "uji hapus".
 - **Kualitas** — memperlihatkan keandalan data (heatmap sel tak tersedia, konsistensi). Ditaruh di halaman tema terkait atau Metodologi.
 
-Batas per halaman tema: **5–8 chart**, minimal **2 Inti**, maksimal **4 Konteks**. Quality Gate (`06-CHART-CATALOG.md`) berlaku untuk semuanya; untuk Konteks, butir 2 dipenuhi oleh kalimat temuan otomatis.
+Batas per halaman tema: **5–8 chart**, maksimal **4 Konteks**. Jumlah **Inti** mengikuti data: minimal 2 bila ada cukup insight tervalidasi; jangan memaksakan chart Inti atau menaikkan status insight hanya untuk memenuhi kuota. Halaman boleh memiliki 1 Inti bila bukti memang terbatas, dengan catatan eksplisit. Quality Gate (`06-CHART-CATALOG.md`) berlaku untuk semuanya; untuk Konteks, butir 2 dipenuhi oleh kalimat temuan otomatis.
 
 ## 3. Aturan Dashboard (promosi, bukan duplikasi)
 - Dashboard **hanya** memuat chart yang sudah ada di halaman tema (komponen & endpoint sama) + strip KPI + kartu insight.
-- Skor promosi: kekuatan bukti (insight validated, ukuran efek, n) · cakupan (tahun & wilayah) · relevansi keputusan · tidak redundan. Maks. **2 chart per tema**, total **6–8**, tiap chart punya tautan "Lihat detail →" ke halaman tema.
+- Skor promosi: kekuatan bukti (insight validated, ukuran efek, n) · cakupan (tahun & wilayah) · relevansi keputusan · tidak redundan. Maks. **2 chart per tema**, dengan **pengecualian eksplisit Status Gizi maks. 3**, total **6–8**, tiap chart punya tautan "Lihat detail →" ke halaman tema. Komposisi final 2026-12-13: **G1, G2, G4, M1, B1, S1** (+ **L3** setelah ADR-012); G3 tetap di Status Gizi, B2 tidak masuk Dashboard.
 - KPI hanya dari indikator yang datanya solid; selalu tampilkan tahun & status (mis. "median 27 wilayah, 2024"). Nilai 0 stunting = tidak tersedia, bukan 0 %.
 
 ## 4. Slot chart per halaman (semua `candidate` sampai diuji di Fase 3b)
-Kode: D=Dashboard, G=Gizi, M=Maternal, B=Bayi, S=Sanitasi, L=Layanan. "Jika valid" = tampil hanya bila uji menunjukkan pola yang bermakna.
+Kode: D=Dashboard, G=Gizi, M=Maternal, B=Bayi, S=Sanitasi, L=Layanan. "Jika valid" = tampil hanya bila uji menunjukkan pola yang bermakna. **Status final per slot (approved/rejected, tingkat, dan alasan) ada di `docs/11-PHASE3B-AUDIT.md` §4; tabel ini adalah slot awal.**
 
 ### Status Gizi (`/status-gizi`)
 | ID | Chart | Data | Tingkat | Catatan |
@@ -92,8 +92,8 @@ Kode: D=Dashboard, G=Gizi, M=Maternal, B=Bayi, S=Sanitasi, L=Layanan. "Jika vali
 | L7 | Tren stok puskesmas & posyandu | #17,#21 | Konteks | |
 
 ### Dashboard (`/`) — dipromosikan
-D0 strip KPI · D1 peta stunting (G1) · D2 tren (G2) · D3 bubble (G4) · D4 kuadran kapasitas (L3) · D5 determinan teratas (bar rho terurut, C13) · D6 cascade layanan ibu (M1) · D7 kartu insight 3–6 · D8 ringkasan kualitas data → `/metodologi`.
-Daftar D ini **usulan awal**; yang final ditentukan skor promosi setelah uji.
+D0 strip KPI · D1 peta stunting (G1) · D2 tren (G2) · D3 bubble (G4) · D4 cascade layanan ibu (M1) · D5 ASI eksklusif (B1) · D6 sanitasi (S1) · D7 kuadran kapasitas (L3, setelah ADR-012) · D8 kartu insight 3–6 · D9 ringkasan kualitas data → `/metodologi`.
+G3 tetap di Status Gizi; B2 tidak masuk Dashboard. Daftar ini final untuk Fase 3b; perubahan berikutnya harus lewat review.
 
 ## 5. Strategi komponen (agar cepat & konsisten)
 Bangun ±7 komponen chart yang dikonfigurasi lewat props, lalu halaman = komposisi:

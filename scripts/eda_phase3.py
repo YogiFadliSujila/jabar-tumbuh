@@ -32,6 +32,7 @@ BAD_FLAGS = {
     "bad_denominator",
     "denominator_volatility",
     "over_100_invalid",
+    "ceiling_100",
     "number_format_repaired",
 }
 

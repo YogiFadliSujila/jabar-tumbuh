@@ -19,6 +19,7 @@ import pandas as pd
 from scipy import stats
 from sqlalchemy import Engine, text
 
+from app.core.config import get_settings
 from app.db.database import get_engine
 
 logger = logging.getLogger(__name__)
@@ -28,6 +29,7 @@ EXCLUDE = {
     "bad_denominator",
     "denominator_volatility",
     "over_100_invalid",
+    "ceiling_100",
 }
 
 
@@ -41,6 +43,7 @@ class InsightRecord:
     n_obs: int | None
     confidence: str
     chart_id: str | None
+    status: str = "validated"
 
 
 def read(engine: Engine, query: str) -> pd.DataFrame:
@@ -96,32 +99,75 @@ def yearly_stats(pct: pd.DataFrame) -> dict[int, dict[str, float]]:
     return result
 
 
+def _effect_label(rho: float) -> str:
+    magnitude = abs(rho)
+    if magnitude < 0.2:
+        return "lemah"
+    if magnitude < 0.4:
+        return "sedang"
+    return "kuat"
+
+
+def _two_way_rho(frame: pd.DataFrame, *, region_column: str = "region_code") -> float:
+    grand_y = frame["value_y"].mean()
+    grand_x = frame["value_x"].mean()
+    y_two = (
+        frame["value_y"]
+        - frame.groupby(region_column)["value_y"].transform("mean")
+        - frame.groupby("year")["value_y"].transform("mean")
+        + grand_y
+    )
+    x_two = (
+        frame["value_x"]
+        - frame.groupby(region_column)["value_x"].transform("mean")
+        - frame.groupby("year")["value_x"].transform("mean")
+        + grand_x
+    )
+    return float(stats.spearmanr(y_two, x_two).statistic)
+
+
+def _cluster_bootstrap(frame: pd.DataFrame, *, reps: int, seed: int) -> tuple[float, float] | None:
+    regions = np.array(sorted(frame["region_code"].unique()))
+    if len(regions) < 3:
+        return None
+    rng = np.random.default_rng(seed)
+    values: list[float] = []
+    for _ in range(reps):
+        sample = rng.choice(regions, size=len(regions), replace=True)
+        parts = []
+        for index, region_code in enumerate(sample):
+            part = frame[frame["region_code"] == region_code].copy()
+            part["boot_region"] = index
+            parts.append(part)
+        boot = pd.concat(parts, ignore_index=True)
+        rho = _two_way_rho(boot, region_column="boot_region")
+        if math.isfinite(rho):
+            values.append(rho)
+    if len(values) < max(20, reps // 2):
+        return None
+    low, high = np.percentile(values, [2.5, 97.5])
+    return round(float(low), 4), round(float(high), 4)
+
+
 def panel_stats(engine: Engine, pct: pd.DataFrame, query: str) -> dict[str, Any]:
     predictor = clean(read(engine, query))
     merged = pct.merge(predictor, on=["region_code", "year"], suffixes=("_y", "_x")).dropna()
     if len(merged) < 20:
         return {"n": len(merged)}
     pooled = stats.spearmanr(merged["value_y"], merged["value_x"])
-    grand_y, grand_x = merged["value_y"].mean(), merged["value_x"].mean()
-    merged["y_two"] = (
-        merged["value_y"]
-        - merged.groupby("region_code")["value_y"].transform("mean")
-        - merged.groupby("year")["value_y"].transform("mean")
-        + grand_y
-    )
-    merged["x_two"] = (
-        merged["value_x"]
-        - merged.groupby("region_code")["value_x"].transform("mean")
-        - merged.groupby("year")["value_x"].transform("mean")
-        + grand_x
-    )
-    two = stats.spearmanr(merged["y_two"], merged["x_two"])
+    two_way = _two_way_rho(merged)
+    settings = get_settings()
+    ci = _cluster_bootstrap(merged, reps=settings.bootstrap_reps, seed=settings.bootstrap_seed)
+    ci_low, ci_high = ci if ci is not None else (None, None)
     return {
         "n": len(merged),
+        "n_regions": int(merged["region_code"].nunique()),
         "pooled_rho": round(float(pooled.statistic), 4),
-        "pooled_p": round(float(pooled.pvalue), 6),
-        "twoway_rho": round(float(two.statistic), 4),
-        "twoway_p": round(float(two.pvalue), 6),
+        "twoway_rho": round(two_way, 4),
+        "ci95_low": ci_low,
+        "ci95_high": ci_high,
+        "bootstrap_reps": settings.bootstrap_reps,
+        "effect": _effect_label(two_way),
     }
 
 
@@ -349,39 +395,65 @@ def build_insights(engine: Engine) -> list[InsightRecord]:
             title="Underweight dan stunting bergerak bersama, bukan hubungan independen",
             statement=(
                 f"Pooled rho {underweight['pooled_rho']}; two-way "
-                f"{underweight['twoway_rho']} (p={underweight['twoway_p']})."
+                f"{underweight['twoway_rho']} dengan 95% CI bootstrap per wilayah "
+                f"[{underweight['ci95_low']}, {underweight['ci95_high']}] "
+                f"(efek {underweight['effect']}; n={underweight['n']}; "
+                f"{underweight['n_regions']} wilayah)."
             ),
             evidence=underweight,
-            method="Spearman pooled & two-way (wilayah+tahun); keduanya indikator gizi.",
+            method=(
+                "Spearman pooled & two-way (wilayah+tahun); cluster bootstrap per wilayah "
+                f"{underweight['bootstrap_reps']} ulangan; tanpa p-value."
+            ),
             n_obs=underweight.get("n"),
             confidence="medium",
             chart_id="C13",
+            status=(
+                "validated"
+                if underweight.get("ci95_low") is not None
+                and (underweight["ci95_low"] > 0 or underweight["ci95_high"] < 0)
+                else "candidate"
+            ),
         ),
         InsightRecord(
             id="INS-007",
             title="Asosiasi BBLR dengan stunting hilang setelah kontrol wilayah dan tahun",
             statement=(
                 f"Pooled rho {bblr['pooled_rho']}; two-way {bblr['twoway_rho']} "
-                f"(p={bblr['twoway_p']})."
+                f"dengan 95% CI bootstrap per wilayah "
+                f"[{bblr['ci95_low']}, {bblr['ci95_high']}] "
+                f"(efek {bblr['effect']}; n={bblr['n']}; {bblr['n_regions']} wilayah); "
+                "asosiasi tidak terdeteksi."
             ),
             evidence=bblr,
-            method="Spearman pooled & two-way; cross-section dilaporkan di INSIGHT_LOG.",
+            method=(
+                "Spearman pooled & two-way; cluster bootstrap per wilayah "
+                f"{bblr['bootstrap_reps']} ulangan; tanpa p-value."
+            ),
             n_obs=bblr.get("n"),
-            confidence="medium",
+            confidence="low",
             chart_id="C11",
+            status="candidate",
         ),
         InsightRecord(
             id="INS-008",
             title="Tidak ada asosiasi sanitasi-stunting yang bertahan setelah kontrol tahun",
             statement=(
                 f"Pooled rho {sanitation['pooled_rho']}; two-way "
-                f"{sanitation['twoway_rho']} (p={sanitation['twoway_p']})."
+                f"{sanitation['twoway_rho']} dengan 95% CI bootstrap per wilayah "
+                f"[{sanitation['ci95_low']}, {sanitation['ci95_high']}] "
+                f"(efek {sanitation['effect']}; n={sanitation['n']}; "
+                f"{sanitation['n_regions']} wilayah); asosiasi tidak terdeteksi."
             ),
             evidence=sanitation,
-            method="Spearman pooled & two-way (wilayah+tahun).",
+            method=(
+                "Spearman pooled & two-way (wilayah+tahun); cluster bootstrap per wilayah "
+                f"{sanitation['bootstrap_reps']} ulangan; tanpa p-value."
+            ),
             n_obs=sanitation.get("n"),
-            confidence="medium",
+            confidence="low",
             chart_id="C10",
+            status="candidate",
         ),
         InsightRecord(
             id="INS-009",
@@ -389,14 +461,21 @@ def build_insights(engine: Engine) -> list[InsightRecord]:
                 "Cakupan ANC K4 dan persalinan fasyankes tidak berkorelasi robust dengan stunting"
             ),
             statement=(
-                f"ANC K4 two-way {anc['twoway_rho']} (p={anc['twoway_p']}); "
-                f"persalinan {persalinan['twoway_rho']} (p={persalinan['twoway_p']})."
+                f"ANC K4 two-way {anc['twoway_rho']} "
+                f"[95% CI {anc['ci95_low']}, {anc['ci95_high']}]; persalinan "
+                f"{persalinan['twoway_rho']} "
+                f"[95% CI {persalinan['ci95_low']}, {persalinan['ci95_high']}]; "
+                "keduanya tidak terdeteksi."
             ),
             evidence={"anc_k4": anc, "persalinan": persalinan},
-            method="Spearman two-way (wilayah+tahun).",
+            method=(
+                "Spearman two-way (wilayah+tahun); cluster bootstrap per wilayah "
+                f"{anc['bootstrap_reps']} ulangan; tanpa p-value."
+            ),
             n_obs=anc.get("n"),
-            confidence="medium",
+            confidence="low",
             chart_id="C17",
+            status="candidate",
         ),
         InsightRecord(
             id="INS-010",
@@ -428,13 +507,20 @@ def build_insights(engine: Engine) -> list[InsightRecord]:
             ),
             statement=(
                 f"Pooled rho {puskesmas['pooled_rho']}; two-way "
-                f"{puskesmas['twoway_rho']} (p={puskesmas['twoway_p']})."
+                f"{puskesmas['twoway_rho']} dengan 95% CI bootstrap per wilayah "
+                f"[{puskesmas['ci95_low']}, {puskesmas['ci95_high']}] "
+                f"(efek {puskesmas['effect']}; n={puskesmas['n']}; "
+                f"{puskesmas['n_regions']} wilayah); asosiasi tidak terdeteksi."
             ),
             evidence=puskesmas,
-            method="Spearman pooled & two-way.",
+            method=(
+                "Spearman pooled & two-way; cluster bootstrap per wilayah "
+                f"{puskesmas['bootstrap_reps']} ulangan; tanpa p-value."
+            ),
             n_obs=puskesmas.get("n"),
-            confidence="medium",
+            confidence="low",
             chart_id="C19",
+            status="candidate",
         ),
         InsightRecord(
             id="INS-012",
@@ -495,7 +581,7 @@ def upsert_insights(engine: Engine, records: list[InsightRecord]) -> int:
                       chart_id, status, data_version, computed_at
                     ) values (
                       :id, :title, :statement, cast(:evidence as jsonb), :method,
-                      :n_obs, :confidence, :chart_id, 'validated', :data_version, now()
+                      :n_obs, :confidence, :chart_id, :status, :data_version, now()
                     )
                     on conflict (id) do update set
                       title = excluded.title,
@@ -519,6 +605,7 @@ def upsert_insights(engine: Engine, records: list[InsightRecord]) -> int:
                     "n_obs": record.n_obs,
                     "confidence": record.confidence,
                     "chart_id": record.chart_id,
+                    "status": record.status,
                     "data_version": data_version,
                 },
             )

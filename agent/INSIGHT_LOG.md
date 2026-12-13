@@ -68,45 +68,45 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 - Status: validated
 - Pertanyaan: Seberapa kuat underweight (BB/U) berkaitan dengan stunting?
 - Data/indikator: `mart.v_underweight_pct` vs `stunting_pct`, 2019–2024; 158 pasangan.
-- Metode: Spearman pooled, within-region, two-way (wilayah+tahun).
-- Hasil: pooled **rho 0,679**; within-region **0,307**; two-way **0,369** (p≈2e-6).
-- Uji ketahanan: konsisten di tiga pendekatan; flag kualitas dikeluarkan.
+- Metode: Spearman pooled, within-region, two-way (wilayah+tahun); cluster bootstrap per wilayah 1.000 ulangan.
+- Hasil: pooled **rho 0,679**; within-region **0,307**; two-way **0,369** dengan 95% CI **[0,2115; 0,5321]** (efek sedang; n=158; 27 wilayah).
+- Uji ketahanan: konsisten di tiga pendekatan; CI bootstrap tidak mencakup 0; flag kualitas dikeluarkan.
 - Batasan: keduanya indikator kekurangan gizi dan memakai penyebut penimbangan yang sama; bukan determinan independen.
 - Implikasi/aksi: gunakan sebagai sinyal beban gizi berganda, bukan klaim sebab-akibat.
 - Chart terkait: C13 (dan C11 bila diperluas)
 - Referensi kode: `scripts/eda_robustness.py`.
 
-### INS-007 — Asosiasi BBLR dengan stunting hilang setelah kontrol wilayah dan tahun
-- Status: validated
+### INS-007 - Asosiasi BBLR dengan stunting hilang setelah kontrol wilayah dan tahun
+- Status: candidate (menunggu bootstrap per wilayah selesai)
 - Pertanyaan: Apakah BBLR berkaitan dengan stunting?
-- Data/indikator: `bblr_pct` vs `stunting_pct`, 2019–2024; 154 pasangan.
-- Metode: Spearman pooled/within-region/two-way; cross-section 2024.
-- Hasil: 2024 rho **0,425** (n=26, p=0,030); pooled 0,221; within-region **−0,142** (p=0,079); two-way **0,030** (p=0,711).
-- Uji ketahanan: asosiasi cross-section tidak bertahan pada kontrol wilayah+tahun.
+- Data/indikator: `bblr_pct` vs `stunting_pct`, 2019-2024; 154 pasangan.
+- Metode: Spearman pooled/within-region/two-way; cross-section 2024; cluster bootstrap per wilayah 1.000 ulangan.
+- Hasil: 2024 rho **0,425** (n=26); pooled 0,221; within-region **-0,142**; two-way **0,030** dengan 95% CI **[-0,1928; 0,2662]** (efek lemah; n=154; 27 wilayah); asosiasi tidak terdeteksi.
+- Uji ketahanan: CI bootstrap mencakup 0; asosiasi cross-section tidak bertahan pada kontrol wilayah+tahun.
 - Batasan: data ekologis; BBLR dan stunting berbagi faktor ibu/layanan; tidak boleh diklaim sebab-akibat.
 - Implikasi/aksi: jangan menjadikan BBLR sebagai prediktor utama tanpa analisis lanjutan; tampilkan sebagai hipotesis bila dipakai.
 - Chart terkait: C11 (rejected/limited), C13
 - Referensi kode: `scripts/eda_robustness.py`.
 
-### INS-008 — Tidak ada asosiasi sanitasi–stunting yang bertahan setelah kontrol tahun
-- Status: validated
+### INS-008 - Tidak ada asosiasi sanitasi-stunting yang bertahan setelah kontrol tahun
+- Status: candidate (menunggu bootstrap per wilayah selesai)
 - Pertanyaan: Apakah sanitasi layak berkaitan dengan stunting?
-- Data/indikator: `sanitasi_layak_pct` vs `stunting_pct`, 2019–2024; 293 pasangan.
-- Metode: Spearman pooled/within-region/two-way.
-- Hasil: pooled **−0,248** (p<0,001); within-region **−0,337**; two-way **+0,068** (p=0,246). Cross-section 2024 −0,167 (p=0,406).
-- Uji ketahanan: sinyal negatif hilang saat tren tahun dikontrol; tidak konsisten.
+- Data/indikator: `sanitasi_layak_pct` vs `stunting_pct`, 2019-2024; 293 pasangan.
+- Metode: Spearman pooled/within-region/two-way; cluster bootstrap per wilayah 1.000 ulangan.
+- Hasil: pooled **-0,248**; within-region **-0,337**; two-way **+0,068** dengan 95% CI **[-0,0852; 0,2075]** (efek lemah; n=293; 27 wilayah); asosiasi tidak terdeteksi. Cross-section 2024 rho **-0,167** (n=27).
+- Uji ketahanan: CI bootstrap mencakup 0; sinyal negatif hilang saat tren tahun dikontrol.
 - Batasan: agregat kab/kota; sanitasi "layak" menurut definisi administratif; ekologis.
 - Implikasi/aksi: chart sanitasi–stunting cross-section berisiko menyesatkan; sajikan sebagai eksplorasi dengan catatan, atau tolak.
 - Chart terkait: C10 (rejected)
 - Referensi kode: `scripts/eda_robustness.py`.
 
-### INS-009 — Cakupan ANC K4 dan persalinan fasyankes tidak berkorelasi robust dengan stunting
-- Status: validated
+### INS-009 - Cakupan ANC K4 dan persalinan fasyankes tidak berkorelasi robust dengan stunting
+- Status: candidate (menunggu bootstrap per wilayah selesai)
 - Pertanyaan: Apakah layanan ibu hamil berkaitan dengan stunting?
-- Data/indikator: `anc_visit_pct` K4, `persalinan_fasyankes_pct` vs `stunting_pct`, 2019–2024.
-- Metode: Spearman two-way (wilayah+tahun); cross-section 2024 semua nilai.
-- Hasil: ANC K4 two-way **−0,069** (p=0,381); persalinan **−0,043** (p=0,656); 2024 cross-section ANC −0,165 (p=0,411), persalinan −0,237 (p=0,235).
-- Uji ketahanan: tidak ada arah konsisten; CI lebar; n kecil.
+- Data/indikator: `anc_visit_pct` K4, `persalinan_fasyankes_pct` vs `stunting_pct`, 2019-2024.
+- Metode: Spearman two-way (wilayah+tahun); cross-section 2024; cluster bootstrap per wilayah 1.000 ulangan.
+- Hasil: ANC K4 two-way **-0,069** dengan 95% CI **[-0,2282; 0,1394]**; persalinan **-0,043** dengan 95% CI **[-0,2678; 0,2165]**; efek lemah; n=162/108; 27 wilayah; keduanya tidak terdeteksi.
+- Uji ketahanan: CI lebar dan mencakup 0; tidak ada arah konsisten.
 - Batasan: cakupan layanan bukan kualitas layanan; indikator >100% (estimasi) dan data administratif.
 - Implikasi/aksi: jangan mengklaim layanan ibu hamil sebagai penjelas tunggal stunting; perlu analisis per wilayah/waktu.
 - Chart terkait: C17 (rejected), C15 (deskriptif tetap)
@@ -124,13 +124,13 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 - Chart terkait: C16 (approved, limited)
 - Referensi kode: `scripts/eda_robustness.py`.
 
-### INS-011 — Rasio puskesmas per 10.000 balita tidak menunjukkan daerah kekurangan kapasitas justru stunting tinggi
-- Status: validated
+### INS-011 - Rasio puskesmas per 10.000 balita tidak menunjukkan daerah kekurangan kapasitas justru stunting tinggi
+- Status: candidate (menunggu bootstrap per wilayah selesai)
 - Pertanyaan: Apakah kapasitas puskesmas sebanding dengan beban?
-- Data/indikator: `mart.v_capacity_ratios` puskesmas per 10.000 balita vs `stunting_pct`, 2019–2024; 158 pasangan.
-- Metode: Spearman pooled/within-region/two-way.
-- Hasil: pooled **+0,222** (p=0,005); within-region +0,060 (p=0,458); two-way **−0,094** (p=0,241). Cross-section 2019 +0,499 (p=0,008), 2024 +0,205 (p=0,306).
-- Uji ketahanan: asosiasi positif cross-section tidak bertahan; kemungkinan confound ukuran/urbanisasi.
+- Data/indikator: `mart.v_capacity_ratios` puskesmas per 10.000 balita vs `stunting_pct`, 2019-2024; 158 pasangan.
+- Metode: Spearman pooled/within-region/two-way; cluster bootstrap per wilayah 1.000 ulangan.
+- Hasil: pooled **+0,222**; within-region +0,060; two-way **-0,094** dengan 95% CI **[-0,2810; 0,1310]** (efek lemah; n=158; 27 wilayah); asosiasi tidak terdeteksi. Cross-section 2019 rho **+0,499** (n=27), 2024 **+0,205** (n=27).
+- Uji ketahanan: CI bootstrap mencakup 0; asosiasi positif cross-section tidak bertahan; kemungkinan confound ukuran/urbanisasi.
 - Batasan: rasio fasilitas bukan kualitas/akses; denominators penimbangan.
 - Implikasi/aksi: jangan membuat klaim "kapasitas rendah → stunting tinggi" dari rasio mentah; chart C19 ditolak.
 - Chart terkait: C19 (rejected)
@@ -164,9 +164,9 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 - Status: candidate
 - Pertanyaan: Apakah ASI eksklusif berkaitan dengan stunting?
 - Data/indikator: `asi_eksklusif_pct` vs `stunting_pct`, 2019–2024; 188 pasangan.
-- Metode: Spearman pooled/within-region/two-way.
-- Hasil: pooled −0,109 (p=0,136); within-region −0,270 (p<0,001); two-way **−0,143** (p=0,050).
-- Uji ketahanan: arah negatif konsisten, tetapi pooled tidak signifikan dan batas p=0,05.
+- Metode: Spearman pooled/within-region/two-way; cluster bootstrap per wilayah belum dihitung.
+- Hasil: pooled **-0,109**; within-region **-0,270**; two-way **-0,143**; efek lemah; p-value tidak ditampilkan sampai bootstrap per wilayah selesai.
+- Uji ketahanan: arah negatif konsisten, tetapi pooled lemah; status candidate.
 - Batasan: denominator ASI tidak tersedia; banyak nilai >100%; ekologis.
 - Implikasi/aksi: kandidat untuk analisis lanjutan; belum layak chart final.
 - Chart terkait: C11 (candidate)
@@ -214,9 +214,9 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Status: validated
 - Pertanyaan: Apakah IMD berkaitan dengan ASI eksklusif?
 - Data/indikator: `imd_pct` vs `asi_eksklusif_pct`, 2019–2025; 189 pasangan.
-- Metode: Spearman pooled/within-region/two-way; ulangi tanpa >100%.
-- Hasil: pooled **0,241**; within-region **0,252**; two-way **0,197** (p=0,0066); tanpa >100% two-way **0,224** (p=0,0021; n=185).
-- Uji ketahanan: tiga pendekatan searah; flag tidak membalik.
+- Metode: Spearman pooled/within-region/two-way; cluster bootstrap per wilayah 1.000 ulangan; ulangi tanpa >100%.
+- Hasil: pooled **0,241**; within-region **0,252**; two-way **0,197** dengan 95% CI **[0,0049; 0,3556]** (efek lemah; n=189; 27 wilayah); tanpa >100% two-way **0,224** (n=185).
+- Uji ketahanan: tiga pendekatan searah; CI bootstrap tidak mencakup 0, tetapi batas bawah mendekati 0; flag tidak membalik.
 - Batasan: ekologis; kedua praktik dilaporkan; bukan sebab-akibat.
 - Implikasi/aksi: wilayah IMD rendah cenderung ASI rendah; paket promosi menyusui digabung.
 - Chart terkait: B2.
@@ -288,15 +288,15 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Status: rejected
 - Pertanyaan: Apakah persalinan fasyankes berkaitan dengan BBLR?
 - Data/indikator: `persalinan_fasyankes_pct` vs `bblr_pct`, 2021–2025.
-- Hasil: two-way rho **−0,138** (p=0,121; n=127); tanpa >100% n=100, rho **−0,397** (p<0,001).
-- Alasan rejected: signifikansi berubah drastis saat nilai >100% dikeluarkan; tidak robust (QG2).
+- Hasil: two-way rho **-0,138** (n=127); tanpa >100% n=100, rho **-0,397**; p-value tidak ditampilkan.
+- Alasan rejected: arah/ukuran berubah drastis saat nilai >100% dikeluarkan; tidak robust (QG2).
 - Chart terkait: M6.
 
 ### INS-026 — Praktik bayi tidak menunjukkan asosiasi robust dengan stunting
 - Status: rejected
 - Pertanyaan: Apakah ASI/IMD/BBLR berkaitan dengan stunting?
 - Data/indikator: `asi_eksklusif_pct`, `imd_pct`, `bblr_pct` vs `stunting_pct`, 2019–2025.
-- Hasil: ASI two-way **−0,143** (p=0,050); IMD **+0,040** (p=0,613); BBLR **+0,030** (p=0,711); n=188/162/154.
+- Hasil: ASI two-way **-0,143**; IMD **+0,040**; BBLR **+0,030**; n=188/162/154; p-value tidak ditampilkan.
 - Alasan rejected: tidak ada asosiasi yang konsisten dan cukup kuat; BBLR cross-section hilang setelah kontrol (INS-007); ASI lemah (INS-014).
 - Chart terkait: B5.
 
@@ -304,7 +304,7 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Status: rejected
 - Pertanyaan: Apakah sanitasi berkaitan dengan diare?
 - Data/indikator: `sanitasi_layak_pct` vs `diare_per_1000`, 2019–2024; n=184.
-- Hasil: pooled **−0,092** (p=0,215); within **−0,179** (p=0,015); two-way **+0,013** (p=0,863).
+- Hasil: pooled **-0,092**; within **-0,179**; two-way **+0,013**; p-value tidak ditampilkan.
 - Alasan rejected: arah tidak konsisten setelah kontrol tahun; tidak bisa menjadi dasar jalur sanitasi→diare.
 - Chart terkait: S4, S7.
 
@@ -312,7 +312,7 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Status: rejected
 - Pertanyaan: Apakah kapasitas posyandu/nakes gizi berkaitan dengan stunting?
 - Data/indikator: `mart.v_posyandu_active_pct`, `nakes_gizi_per_10000_balita` vs `stunting_pct`, 2019–2024.
-- Hasil: posyandu two-way **−0,122** (p=0,125; n=160); nakes gizi **−0,004** (p=0,958; n=157).
+- Hasil: posyandu two-way **-0,122** (n=160); nakes gizi **-0,004** (n=157); p-value tidak ditampilkan.
 - Alasan rejected: tidak robust; indikator % aktif juga invalid (lihat INS-029).
 - Chart terkait: L6.
 
@@ -335,6 +335,7 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Chart terkait: S9.
 
 ## Ringkasan status
-- **Validated: 22** (INS-001 s.d. INS-012, INS-015; INS-006/007/008/009/011 adalah temuan asosiasi/null yang tahan uji; INS-016…INS-023 dan INS-030 dari audit 3b).
-- **Candidate: 2** (INS-013, INS-014).
+- **Validated: 18** (INS-001 s.d. INS-012 kecuali INS-007/008/009/011, ditambah INS-015; INS-016…INS-023 dan INS-030 dari audit 3b). INS-006 tetap validated karena CI bootstrap per wilayah tidak mencakup 0.
+- **Candidate: 6** (INS-007, INS-008, INS-009, INS-011, INS-013, INS-014). Empat yang pertama adalah insight korelasi panel yang menunggu promosi setelah bootstrap; p-value tidak lagi ditampilkan.
 - **Rejected: 6** (INS-024…INS-029; chart yang ditolak juga dicatat di `docs/06-CHART-CATALOG.md`).
+- **Di `mart.insight` (API):** 9 `validated` + 4 `candidate` (INS-007/008/009/011) karena bootstrap per wilayah; entri log di luar modul analytics belum dipromosikan.

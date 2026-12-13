@@ -16,6 +16,8 @@ dist/
 # data (snapshot mentah tidak di-commit; fixture kecil di backend/tests/fixtures boleh)
 data/raw/*
 !data/raw/.gitkeep
+# database dumps (berisi data; jangan di-commit)
+backups/
 # notebooks & OS
 .ipynb_checkpoints/
 .DS_Store

@@ -20,6 +20,19 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "supabase" / "migrations" / "0002_seed_catalog.sql"
 
+# 0002 is a historical migration and must not be rewritten after it has been
+# applied. New theme groups live in 0004; the generator keeps the legacy group
+# names here so `--check` remains a parity test for the frozen seed.
+LEGACY_GROUPS = {
+    "status_gizi": "outcome",
+    "ibu_hamil_persalinan": "maternal",
+    "bayi_asi": "infant",
+    "sanitasi_infeksi": "environment",
+    "layanan_pemantauan": "capacity",
+}
+# #22 was originally in the outcome group before moving to Layanan dan Pemantauan.
+LEGACY_GROUP_BY_KEY = {"balita_ditimbang_count": "outcome"}
+
 
 def sql_text(value: Any) -> str:
     if value is None:
@@ -48,7 +61,12 @@ def render_sql(manifest: dict[str, Any], regions_config: dict[str, Any]) -> str:
                     str(dataset["seq"]),
                     sql_text(dataset["slug"]),
                     sql_text(dataset["title"]),
-                    sql_text(dataset["group"]),
+                    sql_text(
+                        LEGACY_GROUP_BY_KEY.get(
+                            dataset["key"],
+                            LEGACY_GROUPS.get(dataset["group"], dataset["group"]),
+                        )
+                    ),
                     sql_text(dataset["role"]),
                     sql_text(dataset["value_type"]),
                     sql_text(dataset["direction"]),

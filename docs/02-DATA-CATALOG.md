@@ -65,6 +65,9 @@ Berlaku untuk `balita_ditimbang_count`, `ibu_hamil_count`, `bayi_lahir_count` (A
 - `denominator_volatility`: perubahan tahun-ke-tahun <0,25× atau >4× (turun >75% / naik >300%). Ini sinyal review, bukan vonis error.
 - Kedua flag dipropagasikan ke **semua indikator turunan** yang memakai penyebut tersebut: stunting hitung-ulang, gizi buruk/underweight/diare per penyebut, cakupan Fe, komplikasi per ibu hamil, BBLR absolut, rasio kapasitas. Baris turunan ber-flag tidak masuk analitik default.
 
+### Flag `ceiling_100` (2026-12-13)
+`sanitasi_layak_pct` 2025 bernilai tepat **100,00% di 27/27 wilayah** (min=max). Ini bukan capaian bertahap, melainkan artefak ceiling/pelaporan. Normalizer menandai `ceiling_100` hanya untuk tahun yang tercantum di `config/datasets.yaml` (`ceiling_years`), dan migrasi `0004` mem-backfill baris yang sudah ada. Flag ini dianggap flag inti: dikeluarkan dari tren/KPI, tidak dipotong dari database.
+
 Hasil audit (`scripts/audit_denominators.py`, `notebooks/denominator_audit.md`):
 | Dataset | bad_denominator | denominator_volatility | Temuan |
 |---|---:|---:|---|
@@ -133,7 +136,7 @@ Catatan metode: nilai string dikonversi ke angka (termasuk desimal koma); outlie
 6. **Rentang tahun berbeda.** Terpendek 2019–2023 (`komplikasi`, `bayi_lahir_count`), terpanjang 2005–2023 (`tablet_fe`) dan 2014–2025 (`stunting_count`, `sanitasi`). Analisis lintas-dataset memakai irisan tahun; `stunting_count` 2025 tidak punya pasangan `stunting_pct` (berakhir 2024).
 7. **Outlier ukuran wilayah.** Hitungan mentah (Bogor, Bandung, dll.) wajar lebih besar; normalisasi dengan penyebut sebelum membandingkan. Outlier IQR di sini adalah sinyal untuk diperiksa, bukan bukti kesalahan.
 
-Implikasi teknis: flag kualitas (`suspect_zero`, `over_100`, `outlier`) disimpan di `core.observation.flags`; nilai asli tetap disimpan; analitik default mengecualikan baris ber-flag kecuali dinyatakan lain (`include_flagged`).
+Implikasi teknis: flag kualitas (`suspect_zero`, `over_100_*`, `bad_denominator`, `denominator_volatility`, `ceiling_100`, `outlier`) disimpan di `core.observation.flags`; nilai asli tetap disimpan; analitik default mengecualikan baris ber-flag inti kecuali dinyatakan lain (`include_flagged`).
 
 ## Pertanyaan terbuka untuk Fase 1
 1. ~~Parameter paginasi apa yang dipakai API (`page`, `per_page`, lainnya)? Batas `per_page`?~~ **Terverifikasi:** `page` + `per_page`; per_page=300/1000 diterima, batas atas belum diketahui. Lihat §Format respons umum.

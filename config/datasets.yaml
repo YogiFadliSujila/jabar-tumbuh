@@ -8,7 +8,7 @@ datasets:
     key: stunting_pct
     title: "Persentase Balita Stunting per Kabupaten/Kota"
     slug: persentase-balita-stunting-berdasarkan-kabupatenkota-di-jawa-barat
-    group: outcome
+    group: status_gizi
     role: outcome
     value_type: percent
     direction: lower_better
@@ -23,7 +23,7 @@ datasets:
     key: stunting_count
     title: "Jumlah Balita Stunting per Kabupaten/Kota"
     slug: jumlah-balita-stunting-berdasarkan-kabupatenkota-di-jawa-barat
-    group: outcome
+    group: status_gizi
     role: outcome
     value_type: count
     direction: lower_better
@@ -38,7 +38,7 @@ datasets:
     key: gizi_buruk_by_category
     title: "Jumlah Balita per Kategori Gizi Buruk"
     slug: jumlah-balita-berdasarkan-kategori-balita-gizi-buruk-di-jawa-barat
-    group: outcome
+    group: status_gizi
     role: outcome
     value_type: count
     direction: lower_better
@@ -54,7 +54,7 @@ datasets:
     key: underweight_bbu_count
     title: "Jumlah Balita Kurang Gizi (BB/U) per Kabupaten/Kota"
     slug: jumlah-balita-kurang-gizi-dengan-indeks-bbu-berdasarkan-kabupatenkota-di-jawa-barat
-    group: outcome
+    group: status_gizi
     role: outcome
     value_type: count
     direction: lower_better
@@ -69,7 +69,7 @@ datasets:
     key: ibu_hamil_count
     title: "Jumlah Ibu Hamil per Kabupaten/Kota"
     slug: jumlah-ibu-hamil-berdasarkan-kabupatenkota-di-jawa-barat
-    group: maternal
+    group: ibu_hamil_persalinan
     role: denominator
     value_type: count
     direction: neutral
@@ -84,7 +84,7 @@ datasets:
     key: persalinan_fasyankes_pct
     title: "Persentase Persalinan di Fasyankes per Kabupaten/Kota"
     slug: persentase-ibu-bersalin-dengan-persalinan-di-fasyankes-berdasarkan-kabupatenkota-di-jawa-barat
-    group: maternal
+    group: ibu_hamil_persalinan
     role: service
     value_type: percent
     direction: higher_better
@@ -99,7 +99,7 @@ datasets:
     key: tablet_fe_by_type
     title: "Jumlah Ibu Hamil Mendapat Tablet Zat Besi per Jenis Tablet"
     slug: jumlah-ibu-hamil-mendapatkan-tablet-zat-besi-berdasarkan-jenis-tablet-di-jawa-barat
-    group: maternal
+    group: ibu_hamil_persalinan
     role: service
     value_type: count
     direction: higher_better
@@ -115,7 +115,7 @@ datasets:
     key: anc_visit_pct
     title: "Persentase Pelayanan Kesehatan Ibu Hamil per Jenis Kunjungan"
     slug: persentase-pelayanan-kesehatan-pada-ibu-hamil-berdasarkan-jenis-kunjungan-di-jawa-barat
-    group: maternal
+    group: ibu_hamil_persalinan
     role: service
     value_type: percent
     direction: higher_better
@@ -131,7 +131,7 @@ datasets:
     key: komplikasi_ibu_hamil_est
     title: "Perkiraan Ibu Hamil dengan Komplikasi per Kabupaten/Kota"
     slug: jumlah-perkiraan-ibu-hamil-dengan-komplikasi-bidan-berdasarkan-kabupatenkota-di-jawa-barat
-    group: maternal
+    group: ibu_hamil_persalinan
     role: determinant
     value_type: count
     direction: lower_better
@@ -146,7 +146,7 @@ datasets:
     key: asi_eksklusif_pct
     title: "Persentase ASI Eksklusif Bayi 6 Bulan per Kabupaten/Kota"
     slug: persentase-pemberian-air-susu-ibu-asi-eksklusif-pada-bayi-6-bulan-berdasarkan-kabupatenkota-di-jawa-barat
-    group: infant
+    group: bayi_asi
     role: determinant
     value_type: percent
     direction: higher_better
@@ -161,7 +161,7 @@ datasets:
     key: bblr_pct
     title: "Persentase BBLR per Kabupaten/Kota"
     slug: persentase-bayi-berat-badan-lahir-rendah-bblr-berdasarkan-kabupatenkota-di-jawa-barat
-    group: infant
+    group: bayi_asi
     role: determinant
     value_type: percent
     direction: lower_better
@@ -176,7 +176,7 @@ datasets:
     key: asi_eksklusif_count
     title: "Jumlah Bayi di Bawah 6 Bulan Penerima ASI Eksklusif per Kabupaten/Kota"
     slug: jumlah-bayi-usia-dibawah-6-bulan-penerima-asi-eksklusif-berdasarkan-kabupatenkota-di-jawa-barat
-    group: infant
+    group: bayi_asi
     role: determinant
     value_type: count
     direction: higher_better
@@ -191,7 +191,7 @@ datasets:
     key: bayi_lahir_count
     title: "Jumlah Bayi Baru Lahir per Kabupaten/Kota"
     slug: jumlah-bayi-baru-lahir-berdasarkan-kabupatenkota-di-jawa-barat
-    group: infant
+    group: bayi_asi
     role: denominator
     value_type: count
     direction: neutral
@@ -206,7 +206,7 @@ datasets:
     key: imd_pct
     title: "Persentase Bayi Menerima Inisiasi Menyusui Dini per Kabupaten/Kota"
     slug: persentase-bayi-menerima-inisiasi-menyusui-dini-imd-berdasarkan-kabupatenkota-di-jawa-barat
-    group: infant
+    group: bayi_asi
     role: determinant
     value_type: percent
     direction: higher_better
@@ -221,7 +221,7 @@ datasets:
     key: diare_balita_count
     title: "Jumlah Kasus Diare Balita yang Dilayani per Kabupaten/Kota"
     slug: jumlah-kasus-diare-pada-balita-yang-dilayani-berdasarkan-kabupatenkota-di-jawa-barat
-    group: environment
+    group: sanitasi_infeksi
     role: determinant
     value_type: count
     direction: lower_better
@@ -236,7 +236,7 @@ datasets:
     key: sanitasi_layak_pct
     title: "Persentase Keluarga dengan Akses Sanitasi Layak per Kabupaten/Kota"
     slug: persentase-keluarga-dengan-akses-sanitasi-layak-jamban-sehat-berdasarkan-kabupatenkota-di-jawa-barat
-    group: environment
+    group: sanitasi_infeksi
     role: determinant
     value_type: percent
     direction: higher_better
@@ -246,12 +246,13 @@ datasets:
     schema_verified: true
     value_field: persentase_sanitasi_layak
     years: [2014, 2025]
+    ceiling_years: [2025]
     notes: "VERIFIED 2026-12-12. value_field=persentase_sanitasi_layak; 324 baris = 27 x 12 tahun; 2 nilai nol, 2 nilai >100% (maks 173), 24 nilai memakai desimal koma. Satuan API PERSEN."
   - seq: 17
     key: puskesmas_count
     title: "Jumlah Puskesmas per Kabupaten/Kota"
     slug: jumlah-puskesmas-berdasarkan-kabupatenkota-di-jawa-barat
-    group: capacity
+    group: layanan_pemantauan
     role: capacity
     value_type: count
     direction: higher_better
@@ -266,7 +267,7 @@ datasets:
     key: posyandu_aktif_count
     title: "Jumlah Posyandu Aktif per Kabupaten/Kota"
     slug: jumlah-posyandu-aktif-berdasarkan-kabupatenkota-di-jawa-barat
-    group: capacity
+    group: layanan_pemantauan
     role: capacity
     value_type: count
     direction: higher_better
@@ -281,7 +282,7 @@ datasets:
     key: bidan_count
     title: "Jumlah Tenaga Kebidanan per Kabupaten/Kota"
     slug: jumlah-tenaga-kebidanan-berdasarkan-kabupatenkota-di-jawa-barat
-    group: capacity
+    group: layanan_pemantauan
     role: capacity
     value_type: count
     direction: higher_better
@@ -296,7 +297,7 @@ datasets:
     key: nakes_gizi_count
     title: "Jumlah Tenaga Kesehatan Gizi per Kabupaten/Kota"
     slug: jumlah-tenaga-kesehatan-gizi-berdasarkan-kabupatenkota-di-jawa-barat
-    group: capacity
+    group: layanan_pemantauan
     role: capacity
     value_type: count
     direction: higher_better
@@ -311,7 +312,7 @@ datasets:
     key: posyandu_count
     title: "Jumlah Posyandu per Kabupaten/Kota"
     slug: jumlah-pos-pelayanan-terpadu-posyandu-berdasarkan-kabupatenkota-di-jawa-barat
-    group: capacity
+    group: layanan_pemantauan
     role: capacity
     value_type: count
     direction: neutral
@@ -326,7 +327,7 @@ datasets:
     key: balita_ditimbang_count
     title: "Jumlah Balita Ditimbang per Kabupaten/Kota"
     slug: jumlah-balita-ditimbang-berdasarkan-kabupatenkota-di-jawa-barat
-    group: outcome
+    group: layanan_pemantauan
     role: denominator
     value_type: count
     direction: neutral

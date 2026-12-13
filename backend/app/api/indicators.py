@@ -32,6 +32,14 @@ def observations(
     per_page: int = Query(100, ge=1, le=500),
 ) -> dict:
     indicator_meta = _indicator(indicator)
+    if indicator_meta.get("kind") == "derived":
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "Endpoint observations hanya untuk dataset mentah; "
+                "gunakan summary/trend/map untuk indikator turunan."
+            ),
+        )
     version = queries.data_version()
     result = queries.observations(
         indicator,
@@ -68,10 +76,11 @@ def summary(
     request: Request,
     response: Response,
     year: int | None = None,
+    category: str | None = None,
 ) -> dict:
     indicator = _indicator(key)
     version = queries.data_version()
-    data = queries.summary(key, year=year)
+    data = queries.summary(key, year=year, category=category)
     return finalize(
         request,
         response,
@@ -93,19 +102,20 @@ def trend(
     request: Request,
     response: Response,
     region: int | None = None,
+    category: str | None = None,
     agg: Literal["median", "weighted"] = "median",
 ) -> dict:
     indicator = _indicator(key)
     version = queries.data_version()
     if agg == "weighted":
-        if key != "stunting_pct":
+        if key != "stunting_pct" or indicator.get("kind") != "raw":
             raise HTTPException(
                 status_code=422,
                 detail="agg=weighted hanya tersedia untuk stunting_pct",
             )
         data = queries.weighted_stunting_trend(region=region)
     else:
-        data = queries.trend(key, region=region)
+        data = queries.trend(key, region=region, category=category)
     flag_counts: dict[str, int] = {}
     for item in data:
         for flag, count in (item.get("flags") or {}).items():
@@ -130,10 +140,11 @@ def map_values(
     request: Request,
     response: Response,
     year: int = Query(..., ge=1900, le=2100),
+    category: str | None = None,
 ) -> dict:
     indicator = _indicator(key)
     version = queries.data_version()
-    data = queries.map_values(key, year)
+    data = queries.map_values(key, year, category=category)
     return finalize(
         request,
         response,

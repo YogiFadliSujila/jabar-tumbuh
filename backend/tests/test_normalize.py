@@ -105,6 +105,22 @@ def test_normalize_stunting_zeros_are_flagged() -> None:
     assert all(item.unit == "persen" for item in observations)
 
 
+def test_ceiling_100_is_flagged_only_in_configured_years() -> None:
+    sanitasi = dataset("sanitasi_layak_pct")
+    rows = [
+        {"id": 1, "kode_kabupaten_kota": 3201, "tahun": 2024, "persentase_sanitasi_layak": 100},
+        {"id": 2, "kode_kabupaten_kota": 3201, "tahun": 2025, "persentase_sanitasi_layak": 100},
+        {"id": 3, "kode_kabupaten_kota": 3202, "tahun": 2025, "persentase_sanitasi_layak": 99.5},
+    ]
+
+    observations = normalize_dataset(sanitasi, rows, regions=load_regions())
+    flags = {(item.region_code, item.year): item.flags for item in observations}
+
+    assert "ceiling_100" not in flags[(3201, 2024)]
+    assert "ceiling_100" in flags[(3201, 2025)]
+    assert "ceiling_100" not in flags[(3202, 2025)]
+
+
 def test_normalize_denominator_flags_and_propagation() -> None:
     balita = dataset("balita_ditimbang_count")
     rows = [

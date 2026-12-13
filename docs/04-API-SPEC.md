@@ -27,16 +27,18 @@ Error seragam: `{"error": {"code": "invalid_param", "message": "...", "details":
 - `POST /api/v1/admin/sync?dataset=<key|all>` → **hanya development**; header `X-Admin-Token`. Di produksi/`SYNC_ENABLED=false` → 403; bila diaktifkan → 501 dengan instruksi menjalankan CLI. API **tidak pernah** fetch Galura (ADR-008).
 
 **Metadata**
-- `GET /api/v1/meta/datasets` → 22 indikator (key, judul, kelompok, peran, unit, arah, ketersediaan tahun).
+- `GET /api/v1/meta/datasets` → 22 indikator mentah (key, judul, kelompok tema, peran, unit, arah, ketersediaan tahun).
+- `GET /api/v1/meta/derived` → registri indikator turunan (`source_view`, `value_column`, filter, deskripsi).
 - `GET /api/v1/meta/regions` → 27 wilayah.
-- `GET /api/v1/meta/years?indicator=` → tahun tersedia.
+- `GET /api/v1/meta/years?indicator=` → tahun tersedia, termasuk indikator turunan.
 - `GET /api/v1/meta/last-sync` → waktu & status sinkronisasi terakhir.
 
 **Indikator (generik)**
 - `GET /api/v1/observations?indicator=&year=&region=&category=&include_flagged=false&page=&per_page=` → baris tidy (batasi `per_page`).
-- `GET /api/v1/indicators/{key}/summary?year=` → min/median/max, rata-rata tak berbobot & berbobot (bila penyebut tersedia), n, `n_total`, `n_excluded`, flag. Statistik hanya memakai baris tanpa flag inti.
-- `GET /api/v1/indicators/{key}/trend?region=&agg=median|weighted` → deret waktu (+ pita IQR bila `agg` dipilih); tiap titik memuat `n`, `n_total`, `n_excluded`, dan `flags` per tahun. Baris ber-flag inti dikeluarkan dari median/IQR; `meta.flags` menjumlahkan flag yang terlihat.
-- `GET /api/v1/indicators/{key}/map?year=` → nilai per kode wilayah untuk koroplet; `value=null` + `usable=false` untuk baris ber-flag inti, `raw_value` disertakan, `flags` per baris.
+- `GET /api/v1/observations?...` hanya untuk dataset mentah; indikator turunan memakai summary/trend/map.
+- `GET /api/v1/indicators/{key}/summary?year=&category=` → min/median/max, rata-rata tak berbobot & berbobot (bila penyebut tersedia), n, `n_total`, `n_excluded`, flag. Statistik hanya memakai baris tanpa flag inti; `key` boleh dataset mentah atau indikator turunan.
+- `GET /api/v1/indicators/{key}/trend?region=&category=&agg=median|weighted` → deret waktu (+ pita IQR bila `agg` dipilih); tiap titik memuat `n`, `n_total`, `n_excluded`, dan `flags` per tahun. Baris ber-flag inti dikeluarkan dari median/IQR; `meta.flags` menjumlahkan flag yang terlihat.
+- `GET /api/v1/indicators/{key}/map?year=&category=` → nilai per kode wilayah untuk koroplet; `value=null` + `usable=false` untuk baris ber-flag inti, `raw_value` disertakan, `flags` per baris. Indikator turunan memakai `source_view` dari registri.
 
 **Analitik** (dibuat sesuai chart *approved*; contoh)
 - `GET /api/v1/analytics/inequality?indicator=` → per tahun: rentang, CV, Gini, rasio P90/P10.
@@ -50,6 +52,7 @@ Error seragam: `{"error": {"code": "invalid_param", "message": "...", "details":
 - `GET /api/v1/analytics/capacity-ratio?year=` → rasio kapasitas per beban. *(belum; C19 rejected)*
 - `GET /api/v1/analytics/consistency/stunting` → resmi vs hitung-ulang + selisih.
 - `GET /api/v1/data-quality` → ringkasan flag per dataset (bukan di bawah `/analytics`).
+- Flag inti: `suspect_zero`, `negative`, `bad_denominator`, `denominator_volatility`, `over_100_invalid`, `ceiling_100`. `over_100_target_estimate` tetap dipakai dengan label. Registri turunan: `meta.derived_indicator` (0004).
 
 **Insight & kualitas**
 - `GET /api/v1/insights?status=validated` · `GET /api/v1/insights/{id}`

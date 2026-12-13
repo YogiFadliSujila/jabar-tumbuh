@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     bad_denominator_min_balita_ditimbang: int = 1000
     denominator_volatility_min_ratio: float = 0.25
     denominator_volatility_max_ratio: float = 4.0
+    bootstrap_reps: int = 1000
+    bootstrap_seed: int = 20261213
 
 
 @lru_cache

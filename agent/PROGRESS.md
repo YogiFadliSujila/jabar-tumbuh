@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3b Tahap 2a — selesai & live di produksi**
-- Tugas berikutnya: **2b** — migrasi 0004 (grup + flag ceiling + registri turunan), di branch baru
-- Blocker: perubahan skema ter-deploy butuh persetujuan manusia (AGENTS §8)
-- Terakhir diverifikasi: 2026-12-13 (produksi API: 2014 n=25/median 10,43; peta 2014 2 null; cascade flags; burden 27 baris)
+- Fase aktif: **3b Tahap 2b — selesai (migrasi 0004 + registri turunan)**
+- Tugas berikutnya: **2c** — UI 7 halaman + Dashboard final + Metodologi
+- Blocker: —
+- Terakhir diverifikasi: 2026-12-13 (migrasi 0004 di DB dev + produksi; `make lint` bersih; `make test` 57 passed/1 skipped)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T3b.2b] migrasi 0004, registri turunan, bootstrap — 2026-12-13
+Selesai: migrasi `0004_phase3b_catalog.sql` (longgarkan `grp`, 5 grup tema, backfill `ceiling_100` 27 baris sanitasi 2025, `meta.derived_indicator` 13 keys, `mart.v_sanitasi_gap_pct`, `mart.v_capacity_per_1000_births`). `normalize.py` menandai `ceiling_100` untuk `ceiling_years` di YAML; `config/datasets.yaml` memakai grup tema + `ceiling_years: [2025]`; generator membekukan 0002 dengan mapping legacy. Endpoint generik (`summary/trend/map`) melayani indikator turunan + `/meta/derived` + `category`; tests paritas YAML↔`meta.dataset`. Bootstrap per wilayah 1.000 ulangan untuk 5 insight korelasi; p-value dihapus; 4 insight menjadi `candidate`, INS-006 tetap `validated` (CI 0,2115–0,5321). ADR-012 diterima sementara; ADR-013 BPS diusulkan.
+File diubah: `supabase/migrations/0004_phase3b_catalog.sql`, `config/datasets.yaml`, `scripts/generate_seed_sql.py`, `backend/app/{db/queries.py,api/indicators.py,api/meta.py,ingestion/manifest.py,ingestion/normalize.py,ingestion/quality.py,analytics/insights.py,core/config.py}`, `backend/tests/{test_api.py,test_normalize.py,test_catalog_parity.py}`, `docs/{02,03,04,10,11}`, `agent/{DECISIONS.md,INSIGHT_LOG.md,PROGRESS.md}`, `.gitignore`.
+Verifikasi: backup `backups/pre_3b_20261213T105655Z.dump` (meta/core/mart); uji migrasi di DB dev `jabar_tumbuh_3b_test` (22 dataset/6.053 baris) lalu produksi; `make migrate` → 0004 applied; `make lint` bersih; `make test` → **57 passed, 1 skipped**; 9 validated/4 candidate di `mart.insight`; derived `sanitasi_gap_pct` median 2024 ≈ 4,22; `puskesmas_per_10000_balita` map 27 baris.
+Asumsi/keputusan: `ceiling_100` hanya untuk tahun config; L3 memakai `bayi_lahir_count` 2023 (n=26) dan label "bayi lahir ≠ populasi balita"; tren kapasitas sebagai jumlah absolut; rule Inti mengikuti data.
+Risiko/catatan: **1 tes dilewati**: `test_ingestion_db.py` karena `TEST_DATABASE_URL` tidak diset (tes integrasi DB); frontend belum memakai field/indikator baru (2c); migrasi 0005 pengetatan `grp` belum dibuat; `curl_cffi` tidak ada di `requirements.txt` dan Render tidak memanggil Galura (diverifikasi).
+Berikutnya: **2c UI**.
+
 ### [T3b.2a] hotfix endpoint flag-aware — 2026-12-13
 Selesai: `trend`/`summary`/`map` dan endpoint analitik kini memakai flag inti; respons menambah `n_total`, `n_excluded`, `flags` per titik/baris, `usable`/`raw_value` untuk peta, serta `category_flags` cascade. INS-012 dihitung ulang dengan sensitivitas tanpa >100% (n=19; gap 1,72 pp).
 File diubah: `backend/app/db/queries.py`, `backend/app/api/indicators.py`, `backend/app/api/analytics.py`, `backend/app/analytics/insights.py`, `backend/tests/test_api.py`, `docs/04-API-SPEC.md`, `agent/PROGRESS.md`.
@@ -24,7 +32,7 @@ Berikutnya: **2b** — migrasi 0004 + registri turunan (branch baru, butuh perse
 Selesai: menindaklanjuti 7 syarat review. Persalinan: median per wilayah −8,14 pp (2021→2024), 18/27 turun; 2023→2024 −7,64 pp, 16/27 turun; 2024 perlu verifikasi pelaporan. Balita ditimbang: median per wilayah −6,7% (2019→2023; 23/27 turun), sejalan dengan penurunan kelahiran (rasio ditimbang/bayi lahir 3,72→3,78); 2024 turun tajam di luar pola. Kapasitas: `balita_ditimbang_count` bukan populasi; `ibu_hamil_count`/`bayi_lahir_count` median 1,08 (P10 0,96; P90 1,18); ADR-012 diusulkan. Sanitasi 2025 ceiling 100% wajib di-flag dan dikeluarkan dari tren/KPI; indikator mendekati 100% memakai selisih 100−x.
 File diubah: `docs/11-PHASE3B-AUDIT.md` (bagian revisi), `agent/DECISIONS.md` (ADR-012), `agent/INSIGHT_LOG.md` (INS-016/021), `agent/PROGRESS.md`.
 Verifikasi: query DB read-only; angka dihitung ulang dari `core.observation`; `make test` masih 54 passed/1 skipped.
-Asumsi/keputusan: L4 memakai 2019–2023 untuk tren utama; 2024 provisional; M3/L4 label "tercatat"; S5 label prioritas deskriptif; Dashboard literal 4 Gizi melanggar batas 2/tema — menunggu keputusan.
+Asumsi/keputusan: L4 memakai 2019–2023 untuk tren utama; 2024 **diduga** belum lengkap (belum ada konfirmasi sumber, bukan label "provisional"); M3/L4 label "tercatat"; S5 label prioritas deskriptif; Dashboard final G1,G2,G4,M1,B1,S1 (+L3) dengan pengecualian Status Gizi maks. 3.
 Risiko/catatan: ADR-012 belum diterima; data populasi balita eksternal belum ada; flag `ceiling_100` belum masuk migrasi.
 Berikutnya: **2b** — migrasi 0004 (grup, `ceiling_100`, registri turunan) di branch baru.
 

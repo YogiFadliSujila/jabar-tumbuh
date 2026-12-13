@@ -4,6 +4,7 @@ OVER_100_TARGET_ESTIMATE = "over_100_target_estimate"
 OVER_100_INVALID = "over_100_invalid"
 BAD_DENOMINATOR = "bad_denominator"
 DENOMINATOR_VOLATILITY = "denominator_volatility"
+CEILING_100 = "ceiling_100"
 
 
 def classify_over_100(value: float | None, *, max_estimate_pct: float) -> str | None:

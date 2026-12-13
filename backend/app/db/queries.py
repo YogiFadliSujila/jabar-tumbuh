@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 import numpy as np
@@ -18,9 +19,11 @@ SEVERE_FLAGS = (
     "bad_denominator",
     "denominator_volatility",
     "over_100_invalid",
+    "ceiling_100",
 )
 FLAG_SQL = (
-    "array['suspect_zero','negative','bad_denominator','denominator_volatility','over_100_invalid']"
+    "array['suspect_zero','negative','bad_denominator','denominator_volatility',"
+    "'over_100_invalid','ceiling_100']"
 )
 SEVERE_FLAGS_SET = frozenset(SEVERE_FLAGS)
 
@@ -73,9 +76,76 @@ def list_datasets() -> list[dict[str, Any]]:
     )
 
 
+_IDENTIFIER = re.compile(r"^[a-z_][a-z0-9_]*$")
+
+
+def _identifier(value: str, *, qualified: bool = False) -> str:
+    parts = value.split(".") if qualified else [value]
+    if not parts or any(not _IDENTIFIER.fullmatch(part) for part in parts):
+        raise ValueError(f"Unsafe SQL identifier: {value!r}")
+    return ".".join(parts)
+
+
 def get_indicator(key: str) -> dict[str, Any] | None:
     rows = _rows("select * from meta.dataset where key = :key", {"key": key})
-    return rows[0] if rows else None
+    if rows:
+        return {
+            **rows[0],
+            "kind": "raw",
+            "source_view": "core.observation",
+            "value_column": "value",
+            "category_column": "category",
+            "filter_column": None,
+            "filter_value": None,
+        }
+    derived = _rows("select * from meta.derived_indicator where key = :key", {"key": key})
+    if derived:
+        return {**derived[0], "kind": "derived"}
+    return None
+
+
+def list_derived_indicators() -> list[dict[str, Any]]:
+    return _rows(
+        """
+        select key, title, grp as "group", role, unit, value_type, direction,
+               source_view, value_column, category_column, filter_column,
+               filter_value, description
+        from meta.derived_indicator
+        order by grp, key
+        """
+    )
+
+
+def _source(indicator: dict[str, Any]) -> tuple[str, str, str | None, str | None, str | None]:
+    source = _identifier(indicator["source_view"], qualified=True)
+    value = _identifier(indicator["value_column"])
+    category = (
+        _identifier(indicator["category_column"]) if indicator.get("category_column") else None
+    )
+    filter_column = (
+        _identifier(indicator["filter_column"]) if indicator.get("filter_column") else None
+    )
+    filter_value = indicator.get("filter_value")
+    return source, value, category, filter_column, filter_value
+
+
+def _source_conditions(
+    indicator: dict[str, Any],
+    *,
+    category: str | None,
+) -> tuple[list[str], dict[str, Any]]:
+    conditions: list[str] = []
+    params: dict[str, Any] = {}
+    if indicator["kind"] == "raw":
+        conditions.append("dataset_key = :indicator")
+        params["indicator"] = indicator["key"]
+    elif indicator.get("filter_column"):
+        conditions.append(f"{_identifier(indicator['filter_column'])} = :filter_value")
+        params["filter_value"] = indicator["filter_value"]
+    if category is not None and indicator.get("category_column"):
+        conditions.append(f"{_identifier(indicator['category_column'])} = :category")
+        params["category"] = category
+    return conditions, params
 
 
 def list_regions() -> list[dict[str, Any]]:
@@ -86,9 +156,15 @@ def list_regions() -> list[dict[str, Any]]:
 
 
 def list_years(indicator: str) -> list[int]:
+    indicator_meta = get_indicator(indicator)
+    if indicator_meta is None:
+        return []
+    source, _value, _category, _filter_column, _filter_value = _source(indicator_meta)
+    conditions, params = _source_conditions(indicator_meta, category=None)
+    where = (" where " + " and ".join(conditions)) if conditions else ""
     rows = _rows(
-        "select distinct year from core.observation where dataset_key = :key order by year",
-        {"key": indicator},
+        f"select distinct year from {source}{where} order by year",
+        params,
     )
     return [int(row["year"]) for row in rows]
 
@@ -146,15 +222,20 @@ def observations(
     return {"rows": rows, "total": total, "page": page, "per_page": per_page}
 
 
-def summary(indicator: str, *, year: int | None = None) -> dict[str, Any]:
-    conditions = ["dataset_key = :indicator"]
-    params: dict[str, Any] = {"indicator": indicator}
+def summary(
+    indicator: str, *, year: int | None = None, category: str | None = None
+) -> dict[str, Any]:
+    indicator_meta = get_indicator(indicator)
+    if indicator_meta is None:
+        return {"n": 0, "n_total": 0, "n_excluded": 0, "flags": {}}
+    source, value_column, _category, _filter_column, _filter_value = _source(indicator_meta)
+    conditions, params = _source_conditions(indicator_meta, category=category)
     if year is not None:
         conditions.append("year = :year")
         params["year"] = year
+    where = (" where " + " and ".join(conditions)) if conditions else ""
     rows = _rows(
-        "select year, value::float8 value, flags from core.observation "
-        "where " + " and ".join(conditions),
+        f"select year, {value_column}::float8 value, flags from {source}{where}",
         params,
     )
     usable = [row for row in rows if row["value"] is not None and _is_usable(row["flags"])]
@@ -189,16 +270,20 @@ def summary(indicator: str, *, year: int | None = None) -> dict[str, Any]:
     }
 
 
-def trend(indicator: str, *, region: int | None = None) -> list[dict[str, Any]]:
-    conditions = ["dataset_key = :indicator"]
-    params: dict[str, Any] = {"indicator": indicator}
+def trend(
+    indicator: str, *, region: int | None = None, category: str | None = None
+) -> list[dict[str, Any]]:
+    indicator_meta = get_indicator(indicator)
+    if indicator_meta is None:
+        return []
+    source, value_column, _category, _filter_column, _filter_value = _source(indicator_meta)
+    conditions, params = _source_conditions(indicator_meta, category=category)
     if region is not None:
         conditions.append("region_code = :region")
         params["region"] = region
+    where = (" where " + " and ".join(conditions)) if conditions else ""
     rows = _rows(
-        "select year, value::float8 value, flags from core.observation where "
-        + " and ".join(conditions)
-        + " order by year",
+        f"select year, {value_column}::float8 value, flags from {source}{where} order by year",
         params,
     )
     by_year: dict[int, list[float]] = {}
@@ -245,18 +330,31 @@ def weighted_stunting_trend(*, region: int | None = None) -> list[dict[str, Any]
     )
 
 
-def map_values(indicator: str, year: int) -> list[dict[str, Any]]:
-    rows = _rows(
-        """
-        select o.region_code, r.nama as region_name, o.value::float8 as raw_value,
-               o.flags
-        from core.observation o
-        join core.region r on r.kode_kabupaten_kota = o.region_code
-        where o.dataset_key = :indicator and o.year = :year and o.category = ''
-        order by o.value desc nulls last
-        """,
-        {"indicator": indicator, "year": year},
-    )
+def map_values(indicator: str, year: int, *, category: str | None = None) -> list[dict[str, Any]]:
+    indicator_meta = get_indicator(indicator)
+    if indicator_meta is None:
+        return []
+    source, value_column, _category_column, _filter_column, _filter_value = _source(indicator_meta)
+    conditions, params = _source_conditions(indicator_meta, category=category)
+    conditions.append("year = :year")
+    params["year"] = year
+    if indicator_meta["kind"] == "raw":
+        where = " and ".join(f"o.{item}" for item in conditions)
+        query = (
+            "select o.region_code, r.nama as region_name, "
+            f"o.{value_column}::float8 as raw_value, o.flags "
+            "from core.observation o "
+            "join core.region r on r.kode_kabupaten_kota = o.region_code "
+            f"where {where}"
+        )
+    else:
+        where = (" where " + " and ".join(conditions)) if conditions else ""
+        query = (
+            "select region_code, region_name, "
+            f"{value_column}::float8 as raw_value, flags "
+            f"from {source}{where}"
+        )
+    rows = _rows(query + " order by raw_value desc nulls last", params)
     for row in rows:
         row["usable"] = row["raw_value"] is not None and _is_usable(row["flags"])
         row["value"] = row["raw_value"] if row["usable"] else None
