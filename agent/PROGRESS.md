@@ -2,10 +2,10 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3b Tahap 2b — selesai (migrasi 0004 + registri turunan)**
+- Fase aktif: **3b Tahap 2b — selesai & live di produksi**
 - Tugas berikutnya: **2c** — UI 7 halaman + Dashboard final + Metodologi
 - Blocker: —
-- Terakhir diverifikasi: 2026-12-13 (migrasi 0004 di DB dev + produksi; `make lint` bersih; `make test` 57 passed/1 skipped)
+- Terakhir diverifikasi: 2026-12-13 (produksi: `/meta/derived` 13; underweight n=27; gap sanitasi median 4,22; sanitasi trend berakhir 2024; insight 9 validated/4 candidate; `make lint` bersih; `make test` 57 passed/1 skipped)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
@@ -15,7 +15,8 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 ### [T3b.2b] migrasi 0004, registri turunan, bootstrap — 2026-12-13
 Selesai: migrasi `0004_phase3b_catalog.sql` (longgarkan `grp`, 5 grup tema, backfill `ceiling_100` 27 baris sanitasi 2025, `meta.derived_indicator` 13 keys, `mart.v_sanitasi_gap_pct`, `mart.v_capacity_per_1000_births`). `normalize.py` menandai `ceiling_100` untuk `ceiling_years` di YAML; `config/datasets.yaml` memakai grup tema + `ceiling_years: [2025]`; generator membekukan 0002 dengan mapping legacy. Endpoint generik (`summary/trend/map`) melayani indikator turunan + `/meta/derived` + `category`; tests paritas YAML↔`meta.dataset`. Bootstrap per wilayah 1.000 ulangan untuk 5 insight korelasi; p-value dihapus; 4 insight menjadi `candidate`, INS-006 tetap `validated` (CI 0,2115–0,5321). ADR-012 diterima sementara; ADR-013 BPS diusulkan.
 File diubah: `supabase/migrations/0004_phase3b_catalog.sql`, `config/datasets.yaml`, `scripts/generate_seed_sql.py`, `backend/app/{db/queries.py,api/indicators.py,api/meta.py,ingestion/manifest.py,ingestion/normalize.py,ingestion/quality.py,analytics/insights.py,core/config.py}`, `backend/tests/{test_api.py,test_normalize.py,test_catalog_parity.py}`, `docs/{02,03,04,10,11}`, `agent/{DECISIONS.md,INSIGHT_LOG.md,PROGRESS.md}`, `.gitignore`.
-Verifikasi: backup `backups/pre_3b_20261213T105655Z.dump` (meta/core/mart); uji migrasi di DB dev `jabar_tumbuh_3b_test` (22 dataset/6.053 baris) lalu produksi; `make migrate` → 0004 applied; `make lint` bersih; `make test` → **57 passed, 1 skipped**; 9 validated/4 candidate di `mart.insight`; derived `sanitasi_gap_pct` median 2024 ≈ 4,22; `puskesmas_per_10000_balita` map 27 baris.
+Verifikasi: backup `backups/pre_3b_20261213T105655Z.dump` (meta/core/mart); uji migrasi di DB dev `jabar_tumbuh_3b_test` (22 dataset/6.053 baris) lalu produksi; `make migrate` → 0004 applied; deploy commit `4213dd5`; produksi `/meta/derived` 13, `underweight_pct/summary?year=2024` n=27, `sanitasi_gap_pct` median 4,22, `sanitasi_layak_pct/trend` berakhir 2024 (2025 `ceiling_100` 27/27), insights 9 validated/4 candidate; `make lint` bersih; `make test` → **57 passed, 1 skipped**.
+**Tes yang dilewati:** `backend/tests/test_ingestion_db.py` — `TEST_DATABASE_URL` tidak diset; ini tes integrasi sinkronisasi DB (bukan unit test). **curl_cffi:** hanya ada di `requirements-dev.txt` (0.17.1); tidak ada di `requirements.txt` produksi. **Render:** `SYNC_ENABLED=false`, tidak ada env `GALURA_*`; API hanya membaca DB/cache dan tidak memanggil Galura.
 Asumsi/keputusan: `ceiling_100` hanya untuk tahun config; L3 memakai `bayi_lahir_count` 2023 (n=26) dan label "bayi lahir ≠ populasi balita"; tren kapasitas sebagai jumlah absolut; rule Inti mengikuti data.
 Risiko/catatan: **1 tes dilewati**: `test_ingestion_db.py` karena `TEST_DATABASE_URL` tidak diset (tes integrasi DB); frontend belum memakai field/indikator baru (2c); migrasi 0005 pengetatan `grp` belum dibuat; `curl_cffi` tidak ada di `requirements.txt` dan Render tidak memanggil Galura (diverifikasi).
 Berikutnya: **2c UI**.

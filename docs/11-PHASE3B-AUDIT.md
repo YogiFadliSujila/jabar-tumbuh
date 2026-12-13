@@ -153,10 +153,11 @@ Usulan nama group = nama tema (bukan role). `role` tidak berubah. #22 pindah dar
 | 21 | `posyandu_count` | capacity | `layanan_pemantauan` | capacity | `/layanan-pemantauan` |
 | 22 | `balita_ditimbang_count` | outcome | `layanan_pemantauan` | denominator | `/layanan-pemantauan` |
 
-Implikasi implementasi (belum dikerjakan):
-- `group` tersimpan di `meta.dataset` lewat seed `0002_seed_catalog.sql`; perubahan YAML harus diikuti generate ulang seed + migrasi baru.
+Implikasi implementasi (sudah diterapkan di `0004`; pengetatan `0005` direncanakan):
+- `0004` mengubah `grp` di `meta.dataset`; `0002` dibekukan dan generator memetakan grup tema baru ke grup lama agar `--check` tetap sah.
+- `dataset_grp_check` dilonggarkan untuk menerima grup lama + baru; `0005` akan mengetatkan ke lima grup tema setelah UI tidak memakai grup lama.
 - Jangan mengubah `role`; #22 tetap `denominator` meski pindah tema.
-- Referensi UI ke `group` harus memakai nilai baru; route halaman mengikuti `docs/10`.
+- Referensi UI ke `group` memakai nilai baru; route halaman mengikuti `docs/10`.
 
 ---
 
@@ -259,7 +260,7 @@ Aturan: hanya chart yang sudah ada di halaman tema; setiap chart punya tautan "L
 | 4 | S1 Tren + gap sanitasi | Sanitasi | 4 | 5 | 4 | 5 | **18** | 2014-2024; gap 100−x turun; 2025 ceiling ditandai. |
 | 5 | G1 Peta + peringkat | Gizi | 4 | 4 | 4 | 5 | **17** | INS-005; 2024; pola spasial, bukan duplikat G4. |
 | 6 | M1 Cascade K1→K4→K6 | Maternal | 4 | 3 | 4 | 5 | **16** | INS-012; 2022-2024; gap K4→K6. |
-| 7 | L3 Kuadran beban-kapasitas | Layanan | 3 | 3 | 5 | 5 | **16** | 2023 (bayi lahir lengkap); label prioritas + ADR-012; bukan kausal. |
+| 7 | L3 Kuadran beban-kapasitas | Layanan | 3 | 3 | 5 | 5 | **16** | 2023 (bayi lahir; n=26 setelah flag volatility); label prioritas + ADR-012; bukan kausal. |
 
 Komposisi: Gizi **3** (pengecualian), Maternal 1, Bayi 1, Sanitasi 1, Layanan 1 — total **7 chart**.
 
