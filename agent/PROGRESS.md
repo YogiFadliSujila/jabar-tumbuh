@@ -18,7 +18,7 @@ File diubah: `.github/workflows/ci.yml`, `scripts/seed_ci_db.py`, `backend/app/{
 Verifikasi: simulasi CI di DB baru `jabar_tumbuh_ci_test` → migrasi 0004, seed, **59 contract passed**, **1 ingestion passed**; `make lint` bersih; production build redirect `/status-gizi` → `/peta` dan nav lama; CORS preview scoped 200, `evil.vercel.app` 400; `npx playwright test` 16 passed (dev flag).
 Asumsi/keputusan: seed sintetis hanya CI; bukan data Galura. Preview memakai API produksi lewat fallback/env; production flag harus tetap false sampai approval.
 Risiko/catatan: PR belum dibuat dari mesin ini (butuh autentikasi GitHub); branch sudah di-push. Render/Vercel dashboard env tetap perlu diset bila fallback tidak dipakai.
-PR: **#1** <https://github.com/YogiFadliSujila/jabar-tumbuh/pull/1> (draft). CI **sukses** (`49104104696`): langkah migrasi, seed sintetis, contract tests, dan ingestion test semuanya hijau. **Belum merge**; menunggu approval preview Vercel.
+PR: **#1** <https://github.com/YogiFadliSujila/jabar-tumbuh/pull/1> (draft). Preview: <https://jabar-tumbuh-git-phase3b-2c-1-yogis-projects-b1fa4244.vercel.app>. CI **sukses** terakhir `49104759808` (lint, migrasi, seed sintetis, contract tests, ingestion test). CORS regex memakai scope aktual `yogis-projects-b1fa4244`. **Belum merge**; menunggu approval preview.
 Berikutnya: review preview; 2c-2 Status Gizi setelah disetujui.
 
 ### [T3b.2c-1] prasyarat 2c & fondasi UI — 2026-12-13
