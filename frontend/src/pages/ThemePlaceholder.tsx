@@ -10,6 +10,7 @@ type Props = {
   chartIds: string[]
   nullInsights: string[]
   legacyLinks: Array<{ to: string; label: string }>
+  note?: string
 }
 
 export default function ThemePlaceholder({
@@ -19,6 +20,7 @@ export default function ThemePlaceholder({
   chartIds,
   nullInsights,
   legacyLinks,
+  note,
 }: Props) {
   const { tahun, wilayah } = useUrlFilters()
 
@@ -41,6 +43,11 @@ export default function ThemePlaceholder({
         <p className="mt-2">
           Chart yang akan diisi pada tahap berikutnya: {chartIds.join(', ')}.
         </p>
+        {note && (
+          <p className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-xs text-amber-900">
+            {note}
+          </p>
+        )}
         <p className="mt-2 text-xs text-slate-500">
           Halaman lama tetap tersedia sampai pengganti selesai:{' '}
           {legacyLinks.map((link, index) => (

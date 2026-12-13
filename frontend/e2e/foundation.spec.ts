@@ -48,6 +48,8 @@ test('dashboard menampilkan banner survei dan Metodologi mencatat Karawang', asy
   await page.goto('/metodologi')
   await expect(page.getByText(/Kab\. Karawang/i).first()).toBeVisible()
   await expect(page.getByText(/bukan estimasi prevalensi populasi/i)).toBeVisible()
+  await page.goto('/layanan-pemantauan')
+  await expect(page.getByText(/Bogor 6\.231.*patahan/i)).toBeVisible()
 })
 
 test('rute lama tetap tersedia', async ({ page }) => {

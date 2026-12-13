@@ -89,6 +89,7 @@ export default function App() {
                     description="Kapasitas tenaga/fasilitas, jumlah balita ditimbang, dan kualitas data posyandu."
                     chartIds={['L1', 'L3', 'L4', 'L5', 'L7']}
                     nullInsights={['INS-011', 'INS-028']}
+                    note="Catatan L3: Kab. Bogor 6.231 (2023) adalah angka sesudah patahan 2022→2023; jangan dibaca sebagai penurunan nyata. Chart L3 wajib memakai flag series_break saat dibangun."
                     legacyLinks={[
                       { to: '/layanan', label: 'Beban & Layanan lama' },
                       { to: '/determinan', label: 'Determinan lama' },
