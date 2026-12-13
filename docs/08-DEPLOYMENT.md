@@ -23,7 +23,7 @@ Urutan: **Supabase → Render → Vercel → sambungkan CORS → sync pertama �
 3. `vercel.json` sudah memuat rewrite SPA.
 4. Environment Vercel:
    - **Production:** `VITE_API_BASE_URL=https://jabar-tumbuh.onrender.com`; `VITE_ENABLE_THEME_ROUTES=false` sampai halaman tema disetujui.
-   - **Preview:** `VITE_API_BASE_URL=https://jabar-tumbuh.onrender.com`; `VITE_ENABLE_THEME_ROUTES=true`.
+   - **Preview:** `VITE_ENABLE_THEME_ROUTES=true`; `VITE_API_BASE_URL=https://jabar-tumbuh.onrender.com` bila CORS backend sudah memuat regex preview. Jika belum, biarkan kosong: `vercel.json` meneruskan `/api/v1/*` ke Render melalui rewrite same-origin (tanpa CORS browser).
 5. Render CORS: `CORS_ALLOW_ORIGINS` berisi domain produksi; `CORS_ALLOW_ORIGIN_REGEX` berisi regex preview **ber-scope akun**, bukan wildcard `*.vercel.app`:
    `^https://jabar-tumbuh-[a-z0-9-]+-(yogis-projects-b1fa4244|yogifadlisujila|yogi-fadli-sujila)\.vercel\.app$`.
    Jika slug akun/tim Vercel berbeda, sesuaikan regex; jangan memakai wildcard umum.

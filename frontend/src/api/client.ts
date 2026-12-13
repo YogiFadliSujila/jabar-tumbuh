@@ -1,7 +1,8 @@
 const host = typeof window === 'undefined' ? '' : window.location.hostname
-const defaultApiBase = host.endsWith('.vercel.app')
-  ? 'https://jabar-tumbuh.onrender.com'
-  : 'http://localhost:8000'
+const defaultApiBase =
+  host.endsWith('.vercel.app') && typeof window !== 'undefined'
+    ? window.location.origin
+    : 'http://localhost:8000'
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? defaultApiBase).replace(/\/$/, '')
 
 export type Meta = {
