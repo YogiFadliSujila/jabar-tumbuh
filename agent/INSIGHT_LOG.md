@@ -184,7 +184,157 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 - Chart terkait: C06, C07
 - Referensi kode: `scripts/audit_denominators.py`, `scripts/check_stunting_consistency.py`, `notebooks/eda_phase3.md`.
 
+## Entri audit Fase 3b (2026-12-13)
+
+Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` berarti lolos uji ketahanan pada data 2026-12-12; **belum** berarti sudah dipromosikan ke `mart.insight` — modul analytics diperbarui di Tahap 2 setelah STOP & REVIEW. Rincian tabel per halaman ada di `docs/11-PHASE3B-AUDIT.md`.
+
+### INS-016 — Cakupan persalinan fasyankes turun 11,03 poin persen (2021→2024)
+- Status: validated
+- Pertanyaan: Bagaimana cakupan persalinan di fasyankes?
+- Data/indikator: `persalinan_fasyankes_pct`, 2021–2025, 27 wilayah.
+- Metode: median per tahun; 2021→2024; ulangi tanpa `over_100_target_estimate`.
+- Hasil: median **99,50% → 88,47%** (−11,03 pp); tanpa >100% **96,10% → 85,70%** (−10,40 pp; n=15→22); 27 nilai >100% tersebar 2021–2025; 2024 tertinggi Kota Bekasi 104,36%.
+- Uji ketahanan: arah turun konsisten dengan/tanpa nilai >100%.
+- Batasan: satuan API salah (ORANG); nilai >100% target estimate; baseline 2021.
+- Implikasi/aksi: investigasi penurunan cakupan; jangan hanya membaca capaian target.
+- Chart terkait: M3.
+
+### INS-017 — ASI eksklusif naik 13,59 poin persen (2019→2024)
+- Status: validated
+- Pertanyaan: Bagaimana tren ASI eksklusif?
+- Data/indikator: `asi_eksklusif_pct`, 2018–2025, 27 wilayah.
+- Metode: median per tahun; ulangi tanpa 4 nilai >100%.
+- Hasil: median **66,77% → 80,36% → 87,55%** (2019/2024/2025); +13,59 pp 2019→2024; tanpa >100% 66,60→80,36; 2018 n=26 (1 nol).
+- Uji ketahanan: arah naik konsisten; 4 nilai >100% tidak mengubah arah.
+- Batasan: denominator tidak tersedia; 2018 low base; 4 nilai >100%.
+- Implikasi/aksi: tren positif; validasi denominator sebelum klaim capaian.
+- Chart terkait: B1.
+
+### INS-018 — IMD dan ASI eksklusif berasosiasi positif setelah kontrol wilayah dan tahun
+- Status: validated
+- Pertanyaan: Apakah IMD berkaitan dengan ASI eksklusif?
+- Data/indikator: `imd_pct` vs `asi_eksklusif_pct`, 2019–2025; 189 pasangan.
+- Metode: Spearman pooled/within-region/two-way; ulangi tanpa >100%.
+- Hasil: pooled **0,241**; within-region **0,252**; two-way **0,197** (p=0,0066); tanpa >100% two-way **0,224** (p=0,0021; n=185).
+- Uji ketahanan: tiga pendekatan searah; flag tidak membalik.
+- Batasan: ekologis; kedua praktik dilaporkan; bukan sebab-akibat.
+- Implikasi/aksi: wilayah IMD rendah cenderung ASI rendah; paket promosi menyusui digabung.
+- Chart terkait: B2.
+
+### INS-019 — Beban BBLR absolut terkonsentrasi di lima kabupaten
+- Status: validated
+- Pertanyaan: Berapa beban BBLR absolut dan di mana terkonsentrasi?
+- Data/indikator: `mart.v_bblr_absolute` (BBLR% × bayi lahir), 2019–2023.
+- Metode: median absolut per tahun; total dan top-5 2022; cek 2023 n=20.
+- Hasil: median **707,4 (2019) → 664,3 (2022) → 564,1 (2023, n=20)**; total 2022 **20.078** bayi; top-5 **42,3%** (Sukabumi 1.925, Bogor 1.905, Garut 1.724, Bandung 1.637, Cianjur 1.297).
+- Uji ketahanan: 2022 tahun terakhir n=26; 2023 tidak lengkap; pola top-5 stabil.
+- Batasan: persen × bayi lahir; 2023 7 nol BBLR; denominator volatility.
+- Implikasi/aksi: alokasi BBLR memakai jumlah, bukan hanya persen.
+- Chart terkait: B4.
+
+### INS-020 — Sanitasi layak naik 33,49 poin persen dan gap menyempit, tetapi 2025 adalah artefak ceiling
+- Status: validated
+- Pertanyaan: Bagaimana tren dan ketimpangan sanitasi layak?
+- Data/indikator: `sanitasi_layak_pct`, 2014–2025, 27 wilayah.
+- Metode: median, CV/Gini/P90-P10 per tahun; cek nilai 2025.
+- Hasil: median **62,29% → 95,78%** (2014→2024); CV **0,344 → 0,167**; 2 nilai 2019 >100% (maks 173%); **2025 = 100,00% di 27/27 wilayah**.
+- Uji ketahanan: tren 2014–2024 konsisten; 2025 tidak dipakai karena ceiling.
+- Batasan: definisi administratif; >100%; 2025 belum ber-flag.
+- Implikasi/aksi: capaian membaik; tandai 2025 tidak dapat dipakai sampai verifikasi.
+- Chart terkait: S1, S9.
+
+### INS-021 — Balita ditimbang turun 31,4% (2019→2024)
+- Status: validated
+- Pertanyaan: Bagaimana tren cakupan penimbangan?
+- Data/indikator: `balita_ditimbang_count`, 2019–2024, 27 wilayah.
+- Metode: median per tahun; flag `bad_denominator` 2021; tanpa dua penyebut ekstrem.
+- Hasil: median **108.122 → 74.120** (−31,4%); 2021/2022 n=25; dua penyebut 2021 (Kuningan 62, Cirebon 142) dikeluarkan.
+- Uji ketahanan: arah turun konsisten setelah flag; 2023–2024 stabil di bawah 2019.
+- Batasan: proxy, bukan angka partisipasi; tanpa populasi balita.
+- Implikasi/aksi: penurunan penimbangan mengancam validitas angka stunting; prioritas pemulihan.
+- Chart terkait: L4.
+
+### INS-022 — Tenaga gizi per 10.000 balita naik hampir dua kali, puskesmas relatif stabil
+- Status: validated
+- Pertanyaan: Apakah kapasitas tenaga/fasilitas meningkat?
+- Data/indikator: `mart.v_capacity_ratios`, 2019–2024.
+- Metode: median per tahun; bandingkan 2019→2024; cek flag denominator.
+- Hasil: nakes gizi **6,73 → 13,35** (+98%); puskesmas **3,70 → 4,51**; bidan per 1.000 ibu hamil **29,42 → 46,24**; posyandu aktif per 10.000 **111,5 → 211,1** (2019 n=25).
+- Uji ketahanan: arah naik konsisten; 2021/2022 n=24/25.
+- Batasan: rasio memakai denominator penimbangan; jumlah bukan kualitas.
+- Implikasi/aksi: kapasitas tenaga gizi meningkat; bukan bukti kecukupan.
+- Chart terkait: L1.
+
+### INS-023 — Prioritas WASH 2024: empat wilayah, dua konsisten dengan 2023
+- Status: validated
+- Pertanyaan: Wilayah mana yang perlu prioritas WASH?
+- Data/indikator: `sanitasi_layak_pct` × `stunting_pct`, 2024; robustness 2023.
+- Metode: kuadran tertile sanitasi terendah × stunting tertinggi; ulangi 2023.
+- Hasil: 2024 — Garut 91,34%/11,67%, Kab. Tasikmalaya 75,62%/9,20%, Kota Bandung 69,46%/8,85%, Kota Tasikmalaya 34,56%/17,08%; 2023 juga memuat Kab. Tasikmalaya dan Kota Tasikmalaya.
+- Uji ketahanan: dua wilayah stabil; dua bergeser; median split menghasilkan 7 wilayah karena skewed — gunakan tertile.
+- Batasan: deskriptif bersama, bukan kausal; sensitif ambang.
+- Implikasi/aksi: 4 wilayah prioritas 2024, 2 konsisten; validasi lapangan.
+- Chart terkait: S5.
+
+### INS-024 — Komplikasi per 100 ibu hamil konstan 20% by construction
+- Status: rejected
+- Pertanyaan: Berapa komplikasi per 100 ibu hamil?
+- Data/indikator: `komplikasi_ibu_hamil_est` / `ibu_hamil_count`, 2019–2023.
+- Hasil: median per 100 = **20,0%** setiap tahun 2019–2023; 2023 range 19,993–20,008 (8 nilai unik); 2020–2022 memiliki outlier 26–30% akibat penyebut.
+- Alasan rejected: dataset adalah perkiraan 20% dari ibu hamil; median hampir konstan dan tidak ada variasi substantif yang bisa dianalisis (QG2/QG5/QG10 gagal).
+- Chart terkait: M5.
+
+### INS-025 — Persalinan fasyankes–BBLR tidak robust terhadap penanganan flag
+- Status: rejected
+- Pertanyaan: Apakah persalinan fasyankes berkaitan dengan BBLR?
+- Data/indikator: `persalinan_fasyankes_pct` vs `bblr_pct`, 2021–2025.
+- Hasil: two-way rho **−0,138** (p=0,121; n=127); tanpa >100% n=100, rho **−0,397** (p<0,001).
+- Alasan rejected: signifikansi berubah drastis saat nilai >100% dikeluarkan; tidak robust (QG2).
+- Chart terkait: M6.
+
+### INS-026 — Praktik bayi tidak menunjukkan asosiasi robust dengan stunting
+- Status: rejected
+- Pertanyaan: Apakah ASI/IMD/BBLR berkaitan dengan stunting?
+- Data/indikator: `asi_eksklusif_pct`, `imd_pct`, `bblr_pct` vs `stunting_pct`, 2019–2025.
+- Hasil: ASI two-way **−0,143** (p=0,050); IMD **+0,040** (p=0,613); BBLR **+0,030** (p=0,711); n=188/162/154.
+- Alasan rejected: tidak ada asosiasi yang konsisten dan cukup kuat; BBLR cross-section hilang setelah kontrol (INS-007); ASI lemah (INS-014).
+- Chart terkait: B5.
+
+### INS-027 — Sanitasi–diare tidak menunjukkan asosiasi robust
+- Status: rejected
+- Pertanyaan: Apakah sanitasi berkaitan dengan diare?
+- Data/indikator: `sanitasi_layak_pct` vs `diare_per_1000`, 2019–2024; n=184.
+- Hasil: pooled **−0,092** (p=0,215); within **−0,179** (p=0,015); two-way **+0,013** (p=0,863).
+- Alasan rejected: arah tidak konsisten setelah kontrol tahun; tidak bisa menjadi dasar jalur sanitasi→diare.
+- Chart terkait: S4, S7.
+
+### INS-028 — Posyandu aktif % dan nakes gizi tidak berkaitan robust dengan stunting
+- Status: rejected
+- Pertanyaan: Apakah kapasitas posyandu/nakes gizi berkaitan dengan stunting?
+- Data/indikator: `mart.v_posyandu_active_pct`, `nakes_gizi_per_10000_balita` vs `stunting_pct`, 2019–2024.
+- Hasil: posyandu two-way **−0,122** (p=0,125; n=160); nakes gizi **−0,004** (p=0,958; n=157).
+- Alasan rejected: tidak robust; indikator % aktif juga invalid (lihat INS-029).
+- Chart terkait: L6.
+
+### INS-029 — Persentase posyandu aktif tidak reliabel
+- Status: rejected
+- Pertanyaan: Apakah % posyandu aktif dapat dipakai sebagai indikator?
+- Data/indikator: `mart.v_posyandu_active_pct`, 2019–2025.
+- Hasil: 2019 Kab. Cirebon **50.966,67%** (1.529 aktif/3 total); 2020 **16/27** wilayah = 100%; 2024 **14/27** = 100%; 2025 median **15,53%** (5 wilayah 0% flagged).
+- Alasan rejected: denominator `posyandu_count` tidak konsisten/ceiling; bukan sinyal kinerja (QG7/QG2).
+- Chart terkait: L2 (kualitas, bukan Inti).
+
+### INS-030 — Data sanitasi 2025 tidak dapat dipakai (ceiling 100%)
+- Status: validated (kualitas)
+- Pertanyaan: Apakah data sanitasi 2025 dapat dipakai?
+- Data/indikator: `sanitasi_layak_pct`, 2025.
+- Hasil: **27/27 wilayah = 100,00%** (min=max=100); 2 nilai 2019 >100% (maks 173%); 1 nol 2018/2019.
+- Uji ketahanan: bukan pola bertahap; semua wilayah tepat 100% menunjukkan ceiling/artefak pelaporan.
+- Batasan: belum ada flag `ceiling_100`.
+- Implikasi/aksi: tandai 2025 tidak dapat dipakai; verifikasi sumber; tambah flag.
+- Chart terkait: S9.
+
 ## Ringkasan status
-- **Validated: 13** (INS-001 s.d. INS-012, INS-015; INS-006/007/008/009/011 adalah temuan asosiasi/null yang tahan uji).
+- **Validated: 22** (INS-001 s.d. INS-012, INS-015; INS-006/007/008/009/011 adalah temuan asosiasi/null yang tahan uji; INS-016…INS-023 dan INS-030 dari audit 3b).
 - **Candidate: 2** (INS-013, INS-014).
-- **Rejected:** tidak ada entri; chart yang ditolak dicatat di `docs/06-CHART-CATALOG.md`.
+- **Rejected: 6** (INS-024…INS-029; chart yang ditolak juga dicatat di `docs/06-CHART-CATALOG.md`).

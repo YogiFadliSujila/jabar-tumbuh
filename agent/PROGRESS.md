@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **7 — Deploy (rilis disetujui)**
-- Tugas berikutnya: —
-- Blocker: —
-- Terakhir diverifikasi: 2026-12-13 (rilis produksi)
+- Fase aktif: **3b Tahap 1 — audit & usulan (STOP & REVIEW)**
+- Tugas berikutnya: menunggu persetujuan manusia atas `docs/11-PHASE3B-AUDIT.md`
+- Blocker: keputusan IA/chart, group, dan flag baru
+- Terakhir diverifikasi: 2026-12-13 (audit data 2026-12-12, `data_version=47`)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T3b.1] audit & usulan IA 5 tema — 2026-12-13
+Selesai: audit 8 instans chart lama + 4 tabel/kartu; matriks ketersediaan 22 indikator × 2005–2025 setelah flag; irisan tahun lintas-dataset; usulan rename `group` + pemindahan #22 ke `layanan_pemantauan`; uji 38 slot G/M/B/S/L (+S9 kualitas); usulan Dashboard 7 chart; 15 entri INSIGHT_LOG baru.
+File diubah: `docs/11-PHASE3B-AUDIT.md` (baru), `agent/INSIGHT_LOG.md`, `agent/PROGRESS.md`. Tidak ada perubahan kode/config/UI.
+Verifikasi: query DB read-only (`data_version=47`, 6.053 baris); angka kunci dicek ulang (median 7,60→3,58%; CV 0,525→0,744; ASI 66,77→80,36%; persalinan 99,50→88,47%; sanitasi 62,29→95,78%; balita ditimbang 108.122→74.120); `docs/11` memuat tabel per halaman.
+Asumsi/keputusan: 30 approved/9 rejected; 2025 sanitasi = ceiling 100% (belum ber-flag); komplikasi per 100 = 20% by construction; cakupan Fe hanya 2016–2018; `group` baru belum diterapkan.
+Risiko/catatan: endpoint tren belum flag-aware; persentase posyandu aktif tidak reliabel; INS baru belum masuk `mart.insight` sampai Tahap 2.
+Berikutnya: **STOP & REVIEW 3b** — persetujuan manusia sebelum perbaikan endpoint/registri dan UI.
+
 ### [RILIS] persetujuan produksi — 2026-12-13
 Selesai: rilis produksi disetujui manusia. Web <https://jabar-tumbuh.vercel.app/>, API <https://jabar-tumbuh.onrender.com>; 22 dataset/6.053 baris/13 insight; smoke test + Playwright produksi lulus.
 File diubah: `agent/TASKS.md`, `agent/PROGRESS.md`.

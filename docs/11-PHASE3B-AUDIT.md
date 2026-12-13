@@ -1,0 +1,448 @@
+# 11 — Audit Fase 3b Tahap 1: Audit & Usulan
+
+Status: **usulan, STOP & REVIEW**. Dokumen ini tidak mengubah kode, konfigurasi, atau UI.
+Data: database hasil sync 2026-12-12 (`data_version=47`, 6.053 baris, 27 kab/kota).
+Sumber angka: query langsung ke `core.observation`/`mart.*` dan artefak `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, `notebooks/availability_matrix.md`.
+Tujuan: menyiapkan Dashboard + 5 halaman tema + Metodologi sesuai `docs/10-INFORMATION-ARCHITECTURE.md`.
+
+## 0. Ringkasan keputusan
+
+- Chart lama: 8 instans chart + 4 tabel/kartu. **5 instans melanggar minimal satu butir Quality Gate** (sebagian serius, sebagian perlu perbaikan), 3 lolos dengan catatan, 2 duplikat/redundan.
+- Tidak ada satu tahun pun yang memuat **22 dataset dengan seluruh kategori lengkap**. Irisan aman:
+  - **2019–2024** untuk stunting + sebagian besar determinan (jendela analisis utama).
+  - **2021–2023** untuk kehadiran 22 dataset (bukan seluruh kategori).
+  - **2022–2024** untuk cascade K1/K4/K6 lengkap.
+  - **2016–2018** untuk cakupan Fe1/Fe3 (denominator `ibu_hamil_count` mulai 2016).
+  - **2019–2023** untuk BBLR absolut (2022 = tahun terakhir dengan n=26; 2023 hanya n=20).
+- Slot diuji: 38 slot asli + 1 slot kualitas baru (S9). **30 approved, 9 rejected**. Rincian: G 8/8 approved; M 5/8; B 7/8; S 5/7 + S9; L 5/7.
+- Dashboard: **7 chart** (maks. 2 per tema), ditambah strip KPI dan kartu insight.
+- Temuan kualitas baru yang harus ditangani sebelum implementasi: **sanitasi 2025 = 100,00% di 27/27 wilayah** (artefak ceiling), **% posyandu aktif tidak reliabel** (2019 Kab. Cirebon 50.966,67%), **komplikasi per 100 = 20,0% by construction**, dan **cakupan Fe hanya 2016–2018** (bukan 2013–2018).
+
+---
+
+## 1. Audit chart yang sudah ada
+
+Quality Gate (QG) mengacu `docs/06-CHART-CATALOG.md`: 1 pertanyaan, 2 temuan/INS, 3 uji hapus, 4 normalisasi, 5 encoding, 6 kejujuran (n/periode/sumbu), 7 flag, 8 keterbacaan, 9 tidak redundan, 10 dapat ditindaklanjuti.
+
+| Halaman | Chart | ID katalog | Endpoint | Insight | Hasil QG | Temuan audit |
+|---|---|---|---|---|---|---|
+| `/` Ringkasan | Garis median + Q1/Q3 | C01 | `GET /api/v1/indicators/stunting_pct/trend` | INS-001, INS-002 | **Gagal QG7, QG9; sebagian QG2** | Endpoint **tidak memfilter flag**: 2014 memuat 2 nol `suspect_zero`, n=27, median 10,20; notebook (tanpa flag) n=25, median 10,43. Subtitle justru berbunyi "baris nol dikeluarkan". Chart yang sama diulang di `/peta`. |
+| `/` Ringkasan | Bar perubahan 10 wilayah | C03 | `GET /api/v1/analytics/yearly-change?from=2019&to=2024` | INS-004 | **Sebagian QG5** | Bar kehilangan level awal/akhir; katalog meminta dumbbell/slope. Nilai 2019/2024 tidak ber-flag inti. |
+| `/` Ringkasan | Kartu insight | C22 | `GET /api/v1/insights?status=validated` | INS-001…015 | Lolos (bukan chart) | Enam kartu; tidak ada masalah QG. |
+| `/peta` | Koroplet 2024 + peringkat | C02 | `GET /api/v1/indicators/stunting_pct/map?year=2024` | INS-005 | **Sebagian QG1, QG6, QG7** | Hanya 2024, belum ada slider tahun; tidak ada pola abu-abu/hatch untuk sel tak tersedia; 2014 akan menampilkan nol sebagai 0% bila slider ditambahkan. |
+| `/peta` | Garis median (duplikat) | C01 | `GET /api/v1/indicators/stunting_pct/trend` | INS-001 | **Gagal QG3, QG9** | Duplikat `/`; uji hapus gagal. Hapus dari halaman baru atau jadikan bagian G2. |
+| `/ketimpangan` | CV + Gini + P90/P10 | C04 | `GET /api/v1/analytics/inequality?indicator=stunting_pct` | INS-002 | **Sebagian QG5, QG8** | Tiga indeks berbeda skala di satu sumbu-y; Gini/CV/P90-P10 saling menekan. Pecah menjadi small multiples atau indeks 2019=100. Query sudah mengecualikan flag. |
+| `/layanan` | Bar 10 tingkat tertinggi | C08 | `GET /api/v1/analytics/burden-vs-rate?year=2024` | INS-005 | **Gagal QG2, QG5, QG9** | Bukan bubble persen×jumlah; judul "Tingkat stunting tertinggi" bukan pesan beban-vs-tingkat; pesan beban hanya ada di tabel. Ganti dengan bubble. |
+| `/layanan` | Bar gap K1−K4 | C15 | `GET /api/v1/analytics/service-cascade?year=2024` | INS-012 | **Gagal QG2, QG5, QG7** | Endpoint tidak mengembalikan flag; 27 baris >100% tidak ditandai. INS-012 memakai n=27/gap 0,74 pp; tanpa >100% n=19/gap 1,72 pp — keduanya harus tampil. K6 tidak digambar. |
+| `/layanan` | Tabel Fe1 vs Fe3 | C16 | `GET /api/v1/analytics/fe-coverage?year=2018` | INS-010 | **Sebagian QG2, QG5, QG7** | Hanya tabel, bukan chart; flag >100% tidak tampil; katalog menyebut 2013–2018, tetapi `mart.v_fe_coverage` hanya 2016–2018 karena `ibu_hamil_count` mulai 2016. |
+| `/determinan` | Kartu insight | C22 | `GET /api/v1/insights?status=validated` | INS-006/007/008/009/011 | Tidak berlaku (bukan chart) | Tidak ada chart. Temuan null sebaiknya pindah ke Metodologi/Kualitas, bukan halaman tema. |
+| `/kualitas` | Ringkasan konsistensi + tabel deviasi | C07 | `GET /api/v1/analytics/consistency/stunting` | INS-015 | **Sebagian QG2, QG5** | Judul masih topik, bukan kalimat temuan; katalog meminta scatter 45°, implementasi hanya metrik + tabel. Tabel alternatif sudah baik. |
+| `/kualitas` | Tabel flag per dataset | C06/INS-015 | `GET /api/v1/data-quality` | INS-015 | Lolos (tabel kualitas) | Bukan chart; tetap dipertahankan di Metodologi. |
+| `/eksplorer` | Tabel observasi | — | `GET /api/v1/observations` | — | Tidak berlaku | Tidak ada chart; tidak ada di peta halaman `docs/10`. Pertahankan sebagai akses sekunder atau pindahkan ke Metodologi. |
+| `/metodologi` | Halaman statis | — | — | — | Tidak berlaku | Masih menyebut status chart lama; harus diperbarui ke 5 tema + dashboard. |
+
+**Kesimpulan audit:** chart yang bisa dipertahankan dengan perbaikan: C01/C02 (G1/G2), C03 (G3), C04 (G6), C08 (G4), C15 (M1), C16 (M4 arsip), C07 (Metodologi). Duplikat C01 di `/peta` dihapus. C08 dan C15 harus diubah encoding/flags sebelum masuk produksi.
+
+### 1.1 Cacat endpoint yang menghalangi halaman tema
+
+| Endpoint | Masalah | Dampak |
+|---|---|---|
+| `/indicators/{key}/trend` | Tidak memfilter `suspect_zero`, `bad_denominator`, `denominator_volatility`, `over_100_invalid`; tidak mengembalikan jumlah flag | Tren 2014 salah (10,20 vs 10,43); tren BBLR/posyandu akan menampilkan nol sebagai 0%. |
+| `/indicators/{key}/map` | Mengembalikan `flags` tetapi UI tidak memakainya; tidak ada dukungan kategori | G1 tidak bisa membedakan nol/tak tersedia; ANC K4 butuh kategori. |
+| `/analytics/service-cascade` | Tidak mengembalikan `flags` | M1/C15 tidak bisa menandai 27 nilai >100%. |
+| `/analytics/burden-vs-rate` | Tidak mengembalikan `flags` | G4 tidak bisa menandai baris ber-flag. |
+| `/analytics/fe-coverage` | Mengembalikan `flags`, UI mengabaikan | M4 tidak menampilkan >100%. |
+| Registri indikator | `meta.dataset` hanya 22 dataset mentah; view turunan belum terdaftar | Endpoint generik belum bisa melayani `underweight_pct`, `diare_per_1000`, `bblr_absolute`, rasio kapasitas, dll. |
+
+---
+
+## 2. Matriks ketersediaan 22 indikator × tahun (setelah flag)
+
+Legenda sel: `n` = baris yang tersedia setelah `suspect_zero`, `negative`, `bad_denominator`, `denominator_volatility`, `over_100_invalid` dikeluarkan. `*` = kurang dari 27 × jumlah kategori (kategori belum lengkap). `+` = ada `over_100_target_estimate` (dipakai dengan label, tidak dipotong). `z` = ada baris `suspect_zero` yang dikeluarkan. `b` = `bad_denominator`. `v` = `denominator_volatility`. `r` = `number_format_repaired` (dipertahankan). `c` = artefak ceiling 100% (temuan baru, belum menjadi flag). `-` = tidak ada baris.
+
+| Indikator | '05 | '06 | '07 | '08 | '09 | '10 | '11 | '12 | '13 | '14 | '15 | '16 | '17 | '18 | '19 | '20 | '21 | '22 | '23 | '24 | '25 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `anc_visit_pct` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 54*+ | 54*+ | 54*+ | 81+ | 81+ | 81+ | 54*+ |
+| `asi_eksklusif_count` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 27 | 27 | 27 |
+| `asi_eksklusif_pct` | - | - | - | - | - | - | - | - | - | - | - | - | - | 26*+z | 27+ | 27+ | 27 | 27 | 27+ | 27 | 27 |
+| `balita_ditimbang_count` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 25*bv | 25*v | 27 | 27 | 27 |
+| `bayi_lahir_count` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 26*v | 26*v | 26*v | - | - |
+| `bblr_pct` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 20*z | 26*z | 27 |
+| `bidan_count` | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 |
+| `diare_balita_count` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 27 | 27 | 27 |
+| `gizi_buruk_by_category` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 81 | 81 | 81 | 81 | 81 | 81 | - |
+| `ibu_hamil_count` | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 |
+| `imd_pct` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 27 | 27+ | 27 | 27 | 27 | 27 | 27 |
+| `komplikasi_ibu_hamil_est` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 27 | - | - |
+| `nakes_gizi_count` | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 24*z | 27 | 27 | 26*z | 27 | 27 | 27 | 27 |
+| `persalinan_fasyankes_pct` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 27+ | 27+ | 27+ | 27+ | 27+ |
+| `posyandu_aktif_count` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 25*z | 27 | 27 | 27 | 27 | 27 | 22*z |
+| `posyandu_count` | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 |
+| `puskesmas_count` | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 |
+| `sanitasi_layak_pct` | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 26*z | 26*+z | 27 | 27 | 27 | 27 | 27 | 27c |
+| `stunting_count` | - | - | - | - | - | - | - | - | - | 25*z | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 |
+| `stunting_pct` | - | - | - | - | - | - | - | - | - | 25*z | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | - |
+| `tablet_fe_by_type` | 49*z | 50* | 50* | 52* | 52* | 52* | 52* | 52* | 54 | 54 | 54 | 54 | 54 | 54 | 27* | 27* | 27* | 27* | 27* | - | - |
+| `underweight_bbu_count` | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 27 | 27 | 27 | 27 | 27 | 27r | 27 |
+
+Catatan matriks:
+- `stunting_pct` 2014: 2 nol `suspect_zero` (Sumedang, Indramayu) = **tidak tersedia**, bukan 0%; n=25.
+- `bblr_pct` 2023: 7 nol `suspect_zero`; 2024: 1 nol. Jangan membaca penurunan 2023 sebagai perbaikan.
+- `posyandu_aktif_count` 2019 dan 2025: nol `suspect_zero`; lihat catatan L2 — persentase turunannya tetap tidak reliabel.
+- `sanitasi_layak_pct` 2025: 27/27 = 100,00% (min=max), belum ber-flag; ini artefak ceiling, bukan capaian.
+- `tablet_fe_by_type` 2019–2023 hanya FE3 (27 baris), bukan dua jenis; 2005–2012 hanya 25–26 wilayah.
+- `anc_visit_pct` 2019–2021 hanya K1+K4 (54 baris); 2022–2024 K1+K4+K6 (81); 2025 K1+K6 (54, K4 tidak ada).
+- `*` pada `asi_eksklusif_pct` 2018 karena 1 nol `suspect_zero`; nilai lain 26.
+
+### 2.1 Ketersediaan view turunan
+
+| View turunan | '14 | '15 | '16 | '17 | '18 | '19 | '20 | '21 | '22 | '23 | '24 | '25 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `v_underweight_pct` | - | - | - | - | - | 27 | 27 | 25* | 25* | 27 | 27 | 27 |
+| `v_diare_per_1000` | - | - | - | - | - | 27 | 27 | 25* | 25* | 27 | 27 | 27 |
+| `v_gizi_buruk_per_1000` | - | - | - | - | - | 81 | 81 | 75* | 75* | 81 | 81 | - |
+| `v_fe_coverage` | - | - | 54 | 54 | 54 | 27* | 27* | 27* | 27* | 27* | - | - |
+| `v_komplikasi_per_100` | - | - | - | - | - | 27 | 27 | 27 | 27 | 27 | - | - |
+| `v_posyandu_active_pct` | - | - | - | - | - | 25* | 27 | 27 | 27 | 27 | 27 | 22* |
+| `v_bblr_absolute` | - | - | - | - | - | 27 | 27 | 26* | 26* | 20* | - | - |
+
+Rasio kapasitas (`v_capacity_ratios`): 2019–2024, 27 wilayah; pengecualian: `puskesmas_per_10000_balita` 2021/2022 n=25, `nakes_gizi_per_10000_balita` 2021 n=24, `posyandu_aktif_per_10000_balita` 2019 n=25/2021–2022 n=25. `bidan_per_1000_ibu_hamil` lengkap 27 sejak 2016.
+
+### 2.2 Irisan tahun lintas-dataset
+
+| Keperluan | Tahun aman | Catatan |
+|---|---|---|
+| Stunting + sebagian besar determinan | **2019–2024** | 27 wilayah; 2024 tahun terakhir stunting. |
+| Semua 22 dataset hadir (≥1 baris) | **2021–2023** | Persalinan mulai 2021; komplikasi & bayi lahir berakhir 2023; Fe hanya FE3 2019–2023. |
+| Semua 22 dataset + seluruh kategori | **tidak ada** | Fe1 berakhir 2018; persalinan mulai 2021 — tidak ada irisan. |
+| Cascade K1+K4+K6 lengkap | **2022–2024** | K4 berakhir 2024; 2025 tidak punya K4. |
+| Cakupan Fe1+Fe3 | **2016–2018** | Denominator `ibu_hamil_count` mulai 2016; FE1 berakhir 2018. |
+| BBLR absolut lengkap | **2019–2023** | 2022 n=26 (tahun terakhir hampir lengkap); 2023 n=20. |
+| Sanitasi + stunting + diare | **2019–2024** | 2025 sanitasi ceiling; jangan dipakai. |
+
+**Keputusan:** jendela default untuk chart lintas-tema adalah **2019–2024**; detail 2024. Jangan memakai 2025 untuk stunting (tidak ada) atau sanitasi (ceiling). Untuk BBLR absolut gunakan 2022 sebagai tahun beban; 2023 hanya dengan penanda n=20.
+
+---
+
+## 3. Keselarasan `group` di `config/datasets.yaml`
+
+Usulan nama group = nama tema (bukan role). `role` tidak berubah. #22 pindah dari `outcome` ke `layanan_pemantauan`.
+
+| Seq | Key | Group sekarang | Group usulan | Role | Halaman |
+|---:|---|---|---|---|---|
+| 1 | `stunting_pct` | outcome | `status_gizi` | outcome | `/status-gizi` |
+| 2 | `stunting_count` | outcome | `status_gizi` | outcome | `/status-gizi` |
+| 3 | `gizi_buruk_by_category` | outcome | `status_gizi` | outcome | `/status-gizi` |
+| 4 | `underweight_bbu_count` | outcome | `status_gizi` | outcome | `/status-gizi` |
+| 5 | `ibu_hamil_count` | maternal | `ibu_hamil_persalinan` | denominator | `/ibu-hamil-persalinan` |
+| 6 | `persalinan_fasyankes_pct` | maternal | `ibu_hamil_persalinan` | service | `/ibu-hamil-persalinan` |
+| 7 | `tablet_fe_by_type` | maternal | `ibu_hamil_persalinan` | service | `/ibu-hamil-persalinan` |
+| 8 | `anc_visit_pct` | maternal | `ibu_hamil_persalinan` | service | `/ibu-hamil-persalinan` |
+| 9 | `komplikasi_ibu_hamil_est` | maternal | `ibu_hamil_persalinan` | determinant | `/ibu-hamil-persalinan` |
+| 10 | `asi_eksklusif_pct` | infant | `bayi_asi` | determinant | `/bayi-asi` |
+| 11 | `bblr_pct` | infant | `bayi_asi` | determinant | `/bayi-asi` |
+| 12 | `asi_eksklusif_count` | infant | `bayi_asi` | determinant | `/bayi-asi` |
+| 13 | `bayi_lahir_count` | infant | `bayi_asi` | denominator | `/bayi-asi` |
+| 14 | `imd_pct` | infant | `bayi_asi` | determinant | `/bayi-asi` |
+| 15 | `diare_balita_count` | environment | `sanitasi_infeksi` | determinant | `/sanitasi-infeksi` |
+| 16 | `sanitasi_layak_pct` | environment | `sanitasi_infeksi` | determinant | `/sanitasi-infeksi` |
+| 17 | `puskesmas_count` | capacity | `layanan_pemantauan` | capacity | `/layanan-pemantauan` |
+| 18 | `posyandu_aktif_count` | capacity | `layanan_pemantauan` | capacity | `/layanan-pemantauan` |
+| 19 | `bidan_count` | capacity | `layanan_pemantauan` | capacity | `/layanan-pemantauan` |
+| 20 | `nakes_gizi_count` | capacity | `layanan_pemantauan` | capacity | `/layanan-pemantauan` |
+| 21 | `posyandu_count` | capacity | `layanan_pemantauan` | capacity | `/layanan-pemantauan` |
+| 22 | `balita_ditimbang_count` | outcome | `layanan_pemantauan` | denominator | `/layanan-pemantauan` |
+
+Implikasi implementasi (belum dikerjakan):
+- `group` tersimpan di `meta.dataset` lewat seed `0002_seed_catalog.sql`; perubahan YAML harus diikuti generate ulang seed + migrasi baru.
+- Jangan mengubah `role`; #22 tetap `denominator` meski pindah tema.
+- Referensi UI ke `group` harus memakai nilai baru; route halaman mengikuti `docs/10`.
+
+---
+
+## 4. Uji kelayakan slot per halaman
+
+Kode tingkat: **Inti** = insight tervalidasi, judul kalimat temuan; **Konteks** = deskriptif dengan kalimat temuan otomatis; **Kualitas** = keandalan data. Batas: 5–8 chart/halaman, ≥2 Inti, ≤4 Konteks.
+
+Penyimpangan dari `docs/10` yang diusulkan: **M3** dan **S1** naik dari Konteks menjadi Inti karena ada temuan tren yang lolos uji; **L3** turun dari Inti menjadi Konteks karena rasio kapasitas confounded (INS-011) dan daftar sensitif ambang; **S9** ditambahkan sebagai chart Kualitas agar halaman Sanitasi tetap 5 chart.
+
+### 4.1 Status Gizi (`/status-gizi`) — 8 chart
+
+| ID | Pertanyaan | Tingkat | Kalimat temuan (angka dari data) | Indikator (termasuk turunan) | Jenis chart | n & periode | Batasan | Implikasi kebijakan | QG | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| G1 | Di mana stunting tinggi pada tahun terpilih? | Konteks | 2024: Kota Tasikmalaya 17,08%, Kota Cirebon 13,04%, Kab. Garut 11,67%; terendah Kab. Subang 1,60%; n=27. | `stunting_pct` | Koroplet + peringkat + slider tahun | 27; 2014–2024 (default 2024; 2014 n=25) | Data administratif; batas BIG hanya visualisasi; bukan prevalensi survei. | Menandai wilayah tingkat tinggi; keputusan alokasi perlu melihat beban (G4). | 10/10 | approved |
+| G2 | Bagaimana tren stunting provinsi dan seberapa stabil? | Inti | Median 7,60% (2019) → 3,58% (2024), −4,02 pp; rata-rata berbobot 6,93% → 5,25%; 2020 +2,54 pp; n=27/tahun. | `stunting_pct` + `balita_ditimbang_count` (berbobot) | Garis median + pita IQR + garis berbobot; anotasi 2020 | 27; 2019–2024 (2014–2024 opsional; 2014 n=25; berbobot 2021/2022 n=25) | Data administratif; guncangan 2020; denominator berbobot ber-flag. | Tren provinsi membaik, tetapi lonjakan 2020 dan disparitas menunjukkan perbaikan belum merata. | 10/10 setelah endpoint memfilter flag | approved (INS-001) |
+| G3 | Siapa membaik/memburuk paling banyak 2019→2024? | Inti | 21/27 membaik, 6 memburuk; median −2,17 pp; Pangandaran −19,72 pp (21,67→1,95), Indramayu −12,90; Garut +6,87 (4,80→11,67), Kota Tasikmalaya +6,13. | `stunting_pct` | Dumbbell/slope awal→akhir | 27; 2019 dan 2024 | Dua titik waktu; perubahan ekstrem bisa revisi/metode. | Pantau 6 wilayah yang memburuk; validasi lapangan untuk perubahan ekstrem. | 10/10 | approved (INS-004) |
+| G4 | Prioritas: tingkat tinggi atau beban besar? | Inti | Kota Tasikmalaya 17,08%/7.190 kasus; Kab. Garut 11,67%/21.806; Kab. Bandung 8,87%/21.362; Bogor 1,91%/7.722; top-5 tingkat ∩ beban = Garut, Sukabumi, Tasikmalaya; n=27. | `stunting_pct`, `stunting_count` | Bubble x=persen, y=jumlah, ukuran=jumlah | 27; 2024 | `stunting_count` bergantung cakupan penimbangan; bukan populasi balita. | Dua daftar prioritas: prevalensi tinggi vs jumlah anak terbanyak. | 10/10 | approved (INS-005) |
+| G5 | Seberapa andal data stunting per wilayah-tahun? | Kualitas | 297 sel (27×11); 2 sel 2014 tidak tersedia (Sumedang, Indramayu = 0); 8 outlier IQR; 2020 naik di 19/27. | `stunting_pct` + flag | Heatmap wilayah×tahun; abu-abu/hatch untuk tak tersedia; penanda flag | 27; 2014–2024 (2014 n=25) | Flag adalah screening, bukan vonis; outlier IQR. | Jangan mengisi sel kosong dengan 0; sel 2014 dan lonjakan 2020 harus terlihat. | 10/10 | approved (INS-003/015) |
+| G6 | Apakah kesenjangan antardaerah menyempit? | Inti | CV 0,525→0,744; Gini 0,2675→0,3851; P90/P10 3,09→5,68 (2019→2024), meski median turun. | `stunting_pct`; CV/Gini/P90-P10 | Boxplot per tahun + panel indeks | 27; 2019–2024 | n=27; Gini bias pada n kecil; ukuran relatif. | Median turun tidak menutup gap; alokasi ke wilayah ekor atas. | 10/10 | approved (INS-002) |
+| G7 | Bagaimana gizi buruk per kategori per 1.000 balita ditimbang? | Konteks | Median 2024: gizi kurang 38,6; kurus 78,6; pendek 45,6 per 1.000; kurus tertinggi Kota Cirebon 171,0; n=27/kategori. | `gizi_buruk_by_category` + `balita_ditimbang_count` (per 1.000) | Small multiples 3 kategori | 27; 2019–2024 (2021/2022 n=25; 3 kategori) | Kategori tidak saling eksklusif; denominator penimbangan; lonjakan 2020. | Baca kategori bersama, jangan dijumlahkan; fokus kurus/pendek. | 9/10 (QG9: "pendek" beririsan dengan stunting) | approved Konteks |
+| G8 | Seberapa kuat underweight (BB/U) berkaitan dengan stunting? | Inti | rho two-way 0,369 (p=2e-6, n=158); pooled 0,679; within-region 0,307; 2019–2024. | `mart.v_underweight_pct` vs `stunting_pct` | Scatter + rho/CI (panel kecil) | 158 pasangan; 2019–2024 | Keduanya memakai denominator penimbangan; ekologis; bukan determinan independen. | Sinyal beban gizi berganda; bukan klaim sebab-akibat. | 10/10 | approved (INS-006) |
+
+### 4.2 Ibu Hamil dan Persalinan (`/ibu-hamil-persalinan`) — 5 chart
+
+| ID | Pertanyaan | Tingkat | Kalimat temuan (angka dari data) | Indikator (termasuk turunan) | Jenis chart | n & periode | Batasan | Implikasi kebijakan | QG | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| M1 | Di mana layanan ibu hamil "bocor"? | Inti | Median 2024 K1 94,74%, K4 93,68%, K6 88,37%; gap K1−K4 0,74 pp, K4−K6 2,99 pp; gap K1−K4 terbesar Kota Cirebon 5,22 pp, Pangandaran 4,81; n=27; tanpa nilai >100%: n=19, gap 1,72 pp. | `anc_visit_pct` K1/K4/K6; gap turunan | Cascade/slope per wilayah; sorot gap | 27; 2022–2024 (K6 lengkap); detail 2024 | Nilai >100% adalah target estimate; K4 berakhir 2024; ada anomali K1<K4 (Kota Bandung −30,37). | Fokus pada gap K4→K6 dan wilayah gap K1→K4 besar; bukan klaim krisis cascade provinsi. | 9/10 (QG7: flag >100% wajib tampil) | approved (INS-012, revisi n) |
+| M2 | Bagaimana tren K1 dan K4 serta selisihnya? | Konteks | Median K1 105,30%→94,74%; K4 96,80%→93,68% (2019→2024); gap K1−K4 7,60→0,74 pp; tanpa >100%: K1 98,0→85,6; gap 4,2→1,72 pp; n=27 (clean 5–19). | `anc_visit_pct` K1/K4; gap turunan | Dua garis + panel gap | 27; 2019–2024 | >100% target estimates; 2025 tidak punya K4; n clean kecil. | Cakupan absolut turun; gap menyempit karena K1 turun lebih cepat. | 9/10 (QG7) | approved Konteks |
+| M3 | Bagaimana cakupan persalinan di fasyankes? | Inti | Median 99,50% (2021)→88,47% (2024), −11,03 pp; tanpa >100% 96,10→85,70, −10,40 pp; 27 nilai >100% 2021–2025; 2024 tertinggi Kota Bekasi 104,36%; n=27. | `persalinan_fasyankes_pct` | Peta 2024 + peringkat + tren | 27; 2021–2025 (detail 2024) | Kolom `satuan` API salah (ORANG); >100% target estimates; baseline 2021. | Penurunan cakupan perlu investigasi; jangan hanya membaca capaian target. | 9/10 (QG7/QG6) | approved Inti (INS baru) |
+| M4 | Seberapa besar gap cakupan Fe1 vs Fe3? | Konteks | Median 2018 FE1 100,67%, FE3 94,91%, gap 7,48 pp; 0/27 FE3>FE1; cakupan hanya 2016–2018 karena denominator mulai 2016. | `tablet_fe_by_type` + `ibu_hamil_count` (`mart.v_fe_coverage`) | Dumbbell/bar per wilayah; label arsip | 27; 2016–2018 | Arsip; >100% target estimates; FE1 berakhir 2018. | Evaluasi distribusi Fe3; bukan indikator kinerja terkini. | 9/10 (QG2/QG7) | approved Konteks (arsip) |
+| M5 | Berapa komplikasi per 100 ibu hamil? | Konteks→rejected | Median per 100 = 20,0% setiap tahun 2019–2023; 2023 range 19,993–20,008 (8 nilai unik); 2020–2022 ada outlier 26–30% akibat penyebut; dataset adalah perkiraan 20% dari ibu hamil. | `komplikasi_ibu_hamil_est` + `ibu_hamil_count` | Bar/rank (tidak dibuat) | 27; 2019–2023 | Hampir konstan by construction; bukan kejadian aktual. | Tidak ada sinyal substantif; hanya asumsi perencanaan. | Gagal QG2/QG5/QG10 | rejected |
+| M6 | Apakah persalinan fasyankes berkaitan dengan BBLR? | Inti jika valid→rejected | Two-way rho −0,138 (p=0,121; n=127); tanpa >100% n=100, rho −0,397 (p<0,001); hasil tidak robust. | `persalinan_fasyankes_pct`, `bblr_pct` | Scatter (tidak dibuat) | 127/100; 2021–2025 | Flag >100%; ekologis; kualitas layanan tidak tersedia. | Jangan klaim hubungan; butuh data kualitas layanan. | Gagal QG2 | rejected |
+| M7 | Bagaimana porsi beban ibu hamil per wilayah? | Konteks | Kab. Bogor 11,30% dari total 835.669 ibu hamil 2024; Kab. Bandung 7,52%; Garut 6,49%; top-5 = 37,1%; n=27. | `ibu_hamil_count`; share turunan | Bar horizontal share | 27; 2024 | Share mencerminkan populasi, bukan kebutuhan; tanpa denominator sasaran. | Beban absolut terkonsentrasi di wilayah berpopulasi besar; alokasi perlu mempertimbangkan kebutuhan. | 9/10 (QG3/QG10 lemah) | approved Konteks (deskriptif) |
+| M8 | Apakah K4 berkaitan dengan stunting? | Inti jika valid→rejected | Two-way rho −0,069 (p=0,381); cross-section 2024 −0,165 (p=0,411); n=162. | `anc_visit_pct` K4 + `stunting_pct` | Scatter (tidak dibuat) | 162; 2019–2024 | Ekologis; cakupan bukan kualitas. | Jangan klaim K4 sebagai penjelas tunggal. | Gagal QG2 (INS-009) | rejected |
+
+### 4.3 Bayi dan Pemberian ASI (`/bayi-asi`) — 7 chart
+
+| ID | Pertanyaan | Tingkat | Kalimat temuan (angka dari data) | Indikator (termasuk turunan) | Jenis chart | n & periode | Batasan | Implikasi kebijakan | QG | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B1 | Bagaimana tren ASI eksklusif? | Konteks | Median 66,77% (2019)→80,36% (2024)→87,55% (2025); +13,59 pp 2019→2024; 4 nilai >100% 2018–2023; n=27 (2018 n=26). | `asi_eksklusif_pct` | Peta 2024 + peringkat + tren | 27; 2018–2025 | Denominator tidak tersedia; >100% target estimates; 2018 low base. | Tren positif; validasi denominator sebelum klaim capaian. | 9/10 (QG7) | approved Konteks |
+| B2 | Apakah IMD berkaitan dengan ASI eksklusif? | Inti | Two-way rho 0,197 (p=0,0066; n=189); tanpa >100% 0,224 (p=0,0021; n=185); pooled 0,241; 2019–2025. | `imd_pct` + `asi_eksklusif_pct` | Scatter + rho/CI | 189; 2019–2025 | Ekologis; keduanya praktik yang dilaporkan; bukan sebab-akibat. | Wilayah IMD rendah cenderung ASI rendah; paket promosi menyusui digabung. | 10/10 | approved Inti (INS baru) |
+| B3 | Bagaimana tren dan peringkat BBLR? | Konteks | Median 3,00% (2019)→3,27% (2024); range 1,07–7,10%; 7 nol 2023 + 1 nol 2024 (tidak tersedia) → 2023 n=20, 2024 n=26. | `bblr_pct` | Tren + peringkat | 27; 2019–2025 (2023 n=20; 2024 n=26) | Nol `suspect_zero`; celah pelaporan; administratif. | Jangan baca penurunan 2023 sebagai perbaikan; 7 wilayah tidak melapor. | 9/10 (QG7) | approved Konteks |
+| B4 | Berapa beban BBLR absolut? | Inti | Median 707,4 (2019)→664,3 (2022); total 2022 20.078 bayi; top-5 42,3% (Sukabumi 1.925, Bogor 1.905, Garut 1.724, Bandung 1.637, Cianjur 1.297); 2023 n=20. | `bblr_pct` × `bayi_lahir_count` (`mart.v_bblr_absolute`) | Bar/trend absolut + top wilayah | 27 (2019–2020), 26 (2021–2022), 20 (2023); 2019–2023 | Persen × bayi lahir; 2023 tidak lengkap; denominator volatility. | Beban absolut terkonsentrasi; alokasi pakai jumlah, bukan hanya persen. | 10/10 | approved Inti (INS baru) |
+| B5 | Apakah ASI/IMD/BBLR berkaitan dengan stunting? | Inti jika valid→rejected | ASI two-way −0,143 (p=0,050); IMD +0,040 (p=0,613); BBLR +0,030 (p=0,711); n=188/162/154; tidak robust. | `asi_eksklusif_pct`, `imd_pct`, `bblr_pct`, `stunting_pct` | Scatter berfaset (tidak dibuat) | 154–188; 2019–2025 | Ekologis; flag; banyak uji. | Jangan jadikan praktik bayi sebagai prediktor tunggal. | Gagal QG2 (INS-007/014) | rejected |
+| B6 | Apakah persentase ASI konsisten dengan jumlah ASI? | Kualitas | Implied denominator median 13.532; rasio terhadap bayi lahir median 0,666 (P10 0,347; P90 1,003); CV 1,44; n=189 (132 dengan births). | `asi_eksklusif_pct`, `asi_eksklusif_count`, `bayi_lahir_count`; implied denominator | Scatter implied denominator vs births (log) | 189; 2019–2025 | Denominator resmi tidak ada; implied; bukan validasi definitif. | Tandai ketidakpastian denominator ASI; jangan bandingkan wilayah tanpa catatan. | 8/10 (QG2 kualitas) | approved Kualitas |
+| B7 | Bagaimana tren jumlah bayi lahir? | Konteks | Total 917.473 (2019)→788.697 (2023), −14,0%; n=27/26; denominator BBLR/IMD. | `bayi_lahir_count` | Garis total + n | 27; 2019–2023 | Denominator; 2021–2023 volatility; bukan populasi. | Penurunan denominator mengubah beban absolut; baca bersama B4. | 10/10 | approved Konteks |
+| B8 | Bagaimana profil praktik bayi per wilayah? | Konteks | 128 sel lengkap 2019–2023 (27 wilayah; 2023 hanya 20); z-score ASI/IMD/BBLR (BBLR dibalik). | `asi_eksklusif_pct`, `imd_pct`, `bblr_pct`; z-score | Heatmap z-score | 128; 2019–2023 | z-score antar-indikator; 2023 missing; bukan klaster. | Melihat wilayah dengan praktik lemah bersamaan; bukan tipologi. | 9/10 (QG8/QG9) | approved Konteks |
+
+### 4.4 Sanitasi dan Infeksi (`/sanitasi-infeksi`) — 5 chart
+
+| ID | Pertanyaan | Tingkat | Kalimat temuan (angka dari data) | Indikator (termasuk turunan) | Jenis chart | n & periode | Batasan | Implikasi kebijakan | QG | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S1 | Bagaimana tren dan ketimpangan sanitasi layak? | Inti | Median 62,29% (2014)→95,78% (2024), +33,49 pp; CV 0,344→0,167; 2 nilai 2019 >100% (maks 173%); 2025 semua 100,00% (artefak ceiling). | `sanitasi_layak_pct`; CV/Gini | Peta 2024 + peringkat + tren 2014–2024 | 27; 2014–2024 (2018/2019 n=26; 2025 27c) | 2025 ceiling; >100%; definisi administratif. | Capaian membaik dan gap menyempit; 2025 tidak boleh dipakai sebagai bukti kinerja. | 9/10 (QG7: flag ceiling baru) | approved Inti (INS baru) |
+| S2 | Bagaimana beban diare per 1.000 balita ditimbang? | Konteks | Median 125,4 (2019)→85,4 (2024); tertinggi Kota Cirebon 292,2, Kota Sukabumi 226,3; 2021/2022 n=25 (bad denominator). | `diare_balita_count` + `balita_ditimbang_count` (`mart.v_diare_per_1000`) | Peta 2024 + peringkat + tren | 27; 2019–2025 (2021/2022 n=25) | Kasus dilayani, bukan incidence; denominator ber-flag. | Sinyal beban layanan; bukan prevalensi diare. | 9/10 (QG7) | approved Konteks |
+| S3 | Apakah sanitasi berkaitan dengan stunting? | Inti jika valid→rejected | Two-way rho +0,068 (p=0,246); pooled −0,248; within −0,337; n=293; sinyal hilang saat kontrol tahun. | `sanitasi_layak_pct`, `stunting_pct` | Scatter (tidak dibuat) | 293; 2019–2024 | Ekologis; definisi sanitasi. | Jangan klaim sanitasi sebagai penjelas tunggal. | Gagal QG2 (INS-008) | rejected |
+| S4 | Apakah sanitasi berkaitan dengan diare? | Inti jika valid→rejected | Two-way rho +0,013 (p=0,863); pooled −0,092 (p=0,215); within −0,179 (p=0,015); n=184; tidak konsisten. | `sanitasi_layak_pct`, `diare_balita_count`/`balita_ditimbang_count` | Scatter (tidak dibuat) | 184; 2019–2024 | Kasus dilayani; denominator; ekologis. | Jangan klaim jalur sanitasi→diare. | Gagal QG2 | rejected |
+| S5 | Wilayah mana yang perlu prioritas WASH? | Inti | Kuadran sanitasi terendah × stunting tertinggi 2024 (tertile): Garut 91,34%/11,67%; Kab. Tasikmalaya 75,62%/9,20%; Kota Bandung 69,46%/8,85%; Kota Tasikmalaya 34,56%/17,08%; 2 wilayah (Kab./Kota Tasikmalaya) juga 2023. | `sanitasi_layak_pct`, `stunting_pct`; quadrant turunan | Kuadran dengan ambang tertile | 27; 2024 (robustness 2023) | Deskriptif bersama, bukan kausal; sensitif ambang; median split menyesatkan karena skewed. | 4 wilayah prioritas 2024, 2 konsisten; validasi lapangan sebelum alokasi. | 9/10 (QG2/QG6/QG7) | approved Inti (INS baru) |
+| S6 | Bagaimana tren sanitasi dan diare berdampingan? | Konteks | Sanitasi 62,29→95,78 (2014→2024); diare per 1.000 125,4→85,4 (2019→2024), tetapi 2023 naik 97,1; arah tidak konsisten. | `sanitasi_layak_pct`, `diare_balita_count`/`balita_ditimbang_count` | Dua small multiples (sumbu terpisah) | 27/25; 2014–2024 / 2019–2024 | Unit berbeda; tanpa sumbu ganda; 2025 sanitasi dikecualikan. | Dua tren terpisah; bukan bukti sebab-akibat. | 9/10 | approved Konteks |
+| S7 | Apakah diare memediasi sanitasi–stunting? | Inti jika valid→rejected | Tidak ada asosiasi robust sanitasi–stunting (p=0,246) atau sanitasi–diare (p=0,863); mediasi tidak dapat diuji. | `sanitasi_layak_pct`, `diare_balita_count`, `stunting_pct` | Matriks kecil (tidak dibuat) | 2019–2024 | Ekologis; data layanan; banyak uji. | Jangan klaim mediasi. | Gagal QG2 | rejected |
+| S9 | Apakah data sanitasi 2025 dapat dipakai? | Kualitas | 2025: 27/27 wilayah = 100,00% (min=max=100); 2 nilai 2019 >100% (maks 173%); 1 nol 2018/2019; 24 nilai desimal koma. | `sanitasi_layak_pct` + flag; `ceiling_100` baru | Deret waktu dengan penanda anomali/heatmap | 324 baris; 2014–2025 | Ceiling belum masuk sistem flag; perlu verifikasi sumber. | Tandai 2025 tidak dapat dipakai; perbaiki definisi/verifikasi sumber. | 10/10 (kualitas) | approved Kualitas (slot baru) |
+
+### 4.5 Layanan dan Pemantauan (`/layanan-pemantauan`) — 5 chart
+
+| ID | Pertanyaan | Tingkat | Kalimat temuan (angka dari data) | Indikator (termasuk turunan) | Jenis chart | n & periode | Batasan | Implikasi kebijakan | QG | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| L1 | Apakah kapasitas tenaga/fasilitas sebanding beban? | Inti | Median tenaga gizi per 10.000 balita 6,73 (2019)→13,35 (2024), +98%; puskesmas 3,70→4,51; bidan per 1.000 ibu hamil 29,42→46,24; posyandu aktif per 10.000 111,5→211,1 (2019 n=25). | `mart.v_capacity_ratios` 4 indikator | Small multiples garis 2019–2024 | 27 (2021/2022 n=24/25 untuk sebagian) | Rasio memakai denominator penimbangan; jumlah fasilitas bukan kualitas; flag 2021/2022. | Kapasitas tenaga gizi meningkat; bukan bukti kecukupan atau kualitas. | 9/10 (QG2/QG10) | approved Inti (INS baru) |
+| L2 | Seberapa aktif posyandu? | Inti→rejected | 2019 Kab. Cirebon 50.966,67% (1.529 aktif/3 total); 2020 16/27 = 100%; 2024 14/27 = 100%; 2025 median 15,53% (5 wilayah 0% flagged). | `posyandu_aktif_count` / `posyandu_count` (`mart.v_posyandu_active_pct`) | Bar/rank (tidak dibuat) | 27; 2019–2025 | Denominator mismatch/ceiling; tidak reliabel. | Jangan pakai % aktif sebagai KPI sampai denominator diverifikasi. | Gagal QG7/QG2 | rejected |
+| L3 | Wilayah mana yang beban tinggi–kapasitas rendah? | Konteks | 2024 p75 beban 7.456 & p25 kapasitas 3,60: Kab. Bandung 21.362/2,63; Kab. Sukabumi 17.463/3,27; Kab. Bogor 7.722/3,50; tertile 6 wilayah. | `stunting_count` + `puskesmas_per_10000_balita` | Kuadran | 27; 2024 | Rasio kapasitas confounded (INS-011); sensitif ambang; bukan kausal. | Daftar 3–6 wilayah untuk review operasional, bukan klaim kekurangan puskesmas. | 8/10 (QG2/QG10) | approved Konteks |
+| L4 | Bagaimana tren balita ditimbang? | Inti | Median 108.122 (2019)→74.120 (2024), −31,4%; 2021/2022 n=25 (Kuningan 62, Cirebon 142 bad denominator); bukan angka partisipasi. | `balita_ditimbang_count` | Garis median + n; anotasi 2021 | 27; 2019–2024 (2021/2022 n=25) | Proxy; tanpa populasi balita; denominator flags. | Penurunan cakupan penimbangan mengancam validitas angka stunting; prioritas pemulihan. | 9/10 (QG7) | approved Inti (INS baru) |
+| L5 | Bagaimana profil kapasitas per wilayah? | Konteks | 155 sel lengkap 2019–2024 (27 wilayah; 2019 n=25, 2021 n=24, 2022 n=25); 4 indikator z-score. | `mart.v_capacity_ratios` | Heatmap z-score | 155; 2019–2024 | z-score; missing; bukan ukuran kualitas. | Melihat wilayah dengan kapasitas rendah di beberapa indikator; bukan tipologi. | 9/10 | approved Konteks |
+| L6 | Apakah posyandu aktif/nakes gizi berkaitan dengan stunting? | Inti jika valid→rejected | Posyandu two-way −0,122 (p=0,125); nakes −0,004 (p=0,958); n=160/157; tidak robust. | `posyandu_active_pct`, `nakes_gizi_per_10000_balita`, `stunting_pct` | Scatter (tidak dibuat) | 2019–2024 | Denominator; ekologis. | Jangan klaim kapasitas sebagai penjelas. | Gagal QG2 (INS-011/018) | rejected |
+| L7 | Bagaimana tren stok puskesmas dan posyandu? | Konteks | Puskesmas total 1.050 (2016)→1.106 (2024), +5,3%; posyandu 51.035→53.405, +4,6%; n=27/tahun. | `puskesmas_count`, `posyandu_count` | Dua garis/small multiples total | 27; 2016–2024 | Jumlah stok; bukan kualitas/akses. | Pertumbuhan fasilitas lambat; baca bersama rasio L1. | 9/10 (QG10) | approved Konteks |
+
+### 4.6 Rekapitulasi slot
+
+| Halaman | Approved | Rejected | Inti | Konteks | Kualitas | Total chart |
+|---|---:|---:|---:|---:|---:|---:|
+| Status Gizi | 8 | 0 | 5 | 2 | 1 | 8 |
+| Ibu Hamil dan Persalinan | 5 | 3 | 2 | 3 | 0 | 5 |
+| Bayi dan ASI | 7 | 1 | 2 | 4 | 1 | 7 |
+| Sanitasi dan Infeksi | 5 | 3 | 2 | 2 | 1 | 5 |
+| Layanan dan Pemantauan | 5 | 2 | 2 | 3 | 0 | 5 |
+| **Total** | **30** | **9** | **13** | **14** | **3** | **30** |
+
+Slot rejected: M5, M6, M8, B5, S3, S4, S7, L2, L6. Semua alasan ada di tabel halaman; hasil nihil tetap dicatat.
+
+---
+
+## 5. Usulan Dashboard
+
+Aturan: hanya chart yang sudah ada di halaman tema; maks. 2 per tema; total 6–8; setiap chart punya tautan "Lihat detail →". Skor 1–5 untuk **bukti** (INS/ukuran efek/n), **cakupan** (tahun & wilayah), **relevansi** (keputusan), **non-redundan** (pesan unik). Skor adalah penilaian, bukan angka data.
+
+| Peringkat | Chart | Tema | Bukti | Cakupan | Relevansi | Non-redundan | Total | Alasan |
+|---:|---|---|---:|---:|---:|---:|---:|---|
+| 1 | G2 Tren median + IQR | Gizi | 5 | 5 | 5 | 4 | **19** | INS-001; 2019–2024; 27 wilayah; pesan utama. |
+| 2 | G4 Bubble tingkat vs beban | Gizi | 5 | 3 | 5 | 5 | **18** | INS-005; 2024; mengubah cara memprioritaskan. |
+| 3 | B1 Tren ASI eksklusif | Bayi | 4 | 5 | 4 | 5 | **18** | 2019–2025; tren +13,59 pp; 4 nilai >100% ditandai. |
+| 4 | S1 Tren + ketimpangan sanitasi | Sanitasi | 4 | 5 | 4 | 5 | **18** | 2014–2024; +33,49 pp; CV turun; 2025 ceiling ditandai. |
+| 5 | L4 Tren balita ditimbang | Layanan | 4 | 4 | 5 | 5 | **18** | 2019–2024; −31,4%; sinyal surveillance. |
+| 6 | M1 Cascade K1→K4→K6 | Maternal | 4 | 3 | 4 | 5 | **16** | INS-012; 2022–2024; gap K4→K6. |
+| 7 | L1 Small multiples kapasitas | Layanan | 3 | 4 | 5 | 4 | **16** | 2019–2024; tenaga gizi +98%, puskesmas stabil. |
+
+Komposisi: Gizi 2, Maternal 1, Bayi 1, Sanitasi 1, Layanan 2 — memenuhi maks. 2/tema. Total **7 chart**.
+
+- **D0 strip KPI (5):** median stunting 2024 3,58% (n=27); perubahan 2019→2024 −4,02 pp; CV 2024 0,744; ASI 2024 80,36% (n=27); persalinan 2024 88,47% (n=27). Setiap KPI menampilkan tahun & status data.
+- **D7 kartu insight (6):** INS-001, INS-002, INS-004, INS-005, INS-012, INS-020 (sanitasi) — atau 3–6 kartu sesuai ruang.
+- **D8 ringkasan kualitas data:** tautan ke `/metodologi`; tampilkan 27 nol, 173 >100%, 2 `bad_denominator`, 7 `denominator_volatility`, dan temuan 2025 sanitasi.
+- Chart yang **tidak** dipromosikan: G1 (peta sudah diwakili G4? Tidak — peta tetap di halaman tema; dashboard tidak perlu duplikasi spasial), G3/G6 (redundan dengan G2), C13/C19 (rejected), M3 (cakupan 2021–2025 tetapi terlalu spesifik), S5/L3 (daftar prioritas, lebih baik di halaman tema).
+
+---
+
+## 6. Prasyarat implementasi (belum dikerjakan)
+
+1. **Perbaiki endpoint tren** agar mengecualikan flag inti dan mengembalikan jumlah flag per tahun; tanpa ini G2/G5/M2/L4 salah.
+2. **Tambahkan flag pada endpoint analitik**: `service-cascade` (ANC >100%), `burden-vs-rate`, `fe-coverage`; UI wajib menampilkan.
+3. **Pola sel tak tersedia** di peta/heatmap (abu-abu/hatch), bukan 0%.
+4. **Daftarkan indikator turunan** (`underweight_pct`, `diare_per_1000`, `gizi_buruk_per_1000`, `fe_coverage`, `bblr_absolute`, `capacity_ratios`, `posyandu_active_pct`) di `meta`/registri agar endpoint generik melayani.
+5. **Flag baru** `ceiling_100` untuk sanitasi 2025 dan `implausible_denominator` untuk % posyandu aktif 2019 Kab. Cirebon; atau tolak indikator % aktif sampai denominator diverifikasi.
+6. **Koreksi katalog C16**: cakupan Fe1/Fe3 = **2016–2018**, bukan 2013–2018; `tablet_fe_by_type` 2013–2015 hanya bisa dibandingkan sebagai jumlah, bukan cakupan.
+7. **Hapus duplikasi C01** di `/peta`; peta menjadi G1 dengan slider tahun.
+8. **Tanpa CSV/unduhan mentah**; atribusi "Sumber: Galura Jabar (Pemerintah Provinsi Jawa Barat)" + tanggal sync; tautan Ketentuan Penggunaan; gunakan non-komersial.
+9. **Perbarui `docs/06` dan `docs/07`** agar merujuk `docs/10` dan status baru; `docs/07` masih memuat peta halaman lama.
+
+---
+
+## 7. Usulan entri `agent/INSIGHT_LOG.md`
+
+Entri baru di bawah ini adalah hasil uji Fase 3b. Status `validated` berarti lolos uji ketahanan; `rejected` berarti hasil nihil/tidak layak chart. Semua menunggu persetujuan manusia di STOP & REVIEW.
+
+### INS-016 — Cakupan persalinan fasyankes turun 11,03 poin persen (2021→2024)
+- Status: validated
+- Pertanyaan: Bagaimana cakupan persalinan di fasyankes?
+- Data/indikator: `persalinan_fasyankes_pct`, 2021–2025, 27 wilayah.
+- Metode: median per tahun; perbandingan 2021→2024; ulangi tanpa `over_100_target_estimate`.
+- Hasil: median **99,50% → 88,47%** (−11,03 pp); tanpa >100% **96,10% → 85,70%** (−10,40 pp; n=15→22); 27 nilai >100% tersebar 2021–2025; 2024 tertinggi Kota Bekasi 104,36%.
+- Uji ketahanan: arah turun konsisten dengan/tanpa nilai >100%; bukan artefak satu tahun.
+- Batasan: satuan API salah (ORANG); nilai >100% target estimate; baseline 2021.
+- Implikasi/aksi: investigasi penurunan cakupan; jangan hanya membaca capaian target.
+- Chart terkait: M3.
+
+### INS-017 — ASI eksklusif naik 13,59 poin persen (2019→2024)
+- Status: validated
+- Pertanyaan: Bagaimana tren ASI eksklusif?
+- Data/indikator: `asi_eksklusif_pct`, 2018–2025, 27 wilayah.
+- Metode: median per tahun; ulangi tanpa 4 nilai >100%.
+- Hasil: median **66,77% → 80,36% → 87,55%** (2019/2024/2025); +13,59 pp 2019→2024; tanpa >100% 66,60→80,36; 2018 n=26 (1 nol).
+- Uji ketahanan: arah naik konsisten; 4 nilai >100% tidak mengubah arah.
+- Batasan: denominator tidak tersedia; 2018 low base; 4 nilai >100%.
+- Implikasi/aksi: tren positif; validasi denominator sebelum klaim capaian.
+- Chart terkait: B1.
+
+### INS-018 — IMD dan ASI eksklusif berasosiasi positif setelah kontrol wilayah dan tahun
+- Status: validated
+- Pertanyaan: Apakah IMD berkaitan dengan ASI eksklusif?
+- Data/indikator: `imd_pct` vs `asi_eksklusif_pct`, 2019–2025; 189 pasangan.
+- Metode: Spearman pooled/within-region/two-way; ulangi tanpa >100%.
+- Hasil: pooled **0,241**; within-region **0,252**; two-way **0,197** (p=0,0066); tanpa >100% two-way **0,224** (p=0,0021; n=185).
+- Uji ketahanan: tiga pendekatan searah; flag tidak membalik.
+- Batasan: ekologis; kedua praktik dilaporkan; bukan sebab-akibat.
+- Implikasi/aksi: wilayah IMD rendah cenderung ASI rendah; paket promosi menyusui digabung.
+- Chart terkait: B2.
+
+### INS-019 — Beban BBLR absolut terkonsentrasi di lima kabupaten
+- Status: validated
+- Pertanyaan: Berapa beban BBLR absolut dan di mana terkonsentrasi?
+- Data/indikator: `mart.v_bblr_absolute` (BBLR% × bayi lahir), 2019–2023.
+- Metode: median absolut per tahun; total dan top-5 2022; cek 2023 n=20.
+- Hasil: median **707,4 (2019) → 664,3 (2022) → 564,1 (2023, n=20)**; total 2022 **20.078** bayi; top-5 **42,3%** (Sukabumi 1.925, Bogor 1.905, Garut 1.724, Bandung 1.637, Cianjur 1.297).
+- Uji ketahanan: 2022 tahun terakhir n=26; 2023 tidak lengkap; pola top-5 stabil.
+- Batasan: persen × bayi lahir; 2023 7 nol BBLR; denominator volatility.
+- Implikasi/aksi: alokasi BBLR memakai jumlah, bukan hanya persen.
+- Chart terkait: B4.
+
+### INS-020 — Sanitasi layak naik 33,49 poin persen dan gap menyempit, tetapi 2025 adalah artefak ceiling
+- Status: validated
+- Pertanyaan: Bagaimana tren dan ketimpangan sanitasi layak?
+- Data/indikator: `sanitasi_layak_pct`, 2014–2025, 27 wilayah.
+- Metode: median, CV/Gini/P90-P10 per tahun; cek nilai 2025.
+- Hasil: median **62,29% → 95,78%** (2014→2024); CV **0,344 → 0,167**; 2 nilai 2019 >100% (maks 173%); **2025 = 100,00% di 27/27 wilayah**.
+- Uji ketahanan: tren 2014–2024 konsisten; 2025 tidak dipakai karena ceiling.
+- Batasan: definisi administratif; >100%; 2025 belum ber-flag.
+- Implikasi/aksi: capaian membaik; tandai 2025 tidak dapat dipakai sampai verifikasi.
+- Chart terkait: S1, S9.
+
+### INS-021 — Balita ditimbang turun 31,4% (2019→2024)
+- Status: validated
+- Pertanyaan: Bagaimana tren cakupan penimbangan?
+- Data/indikator: `balita_ditimbang_count`, 2019–2024, 27 wilayah.
+- Metode: median per tahun; flag `bad_denominator` 2021; tanpa dua penyebut ekstrem.
+- Hasil: median **108.122 → 74.120** (−31,4%); 2021/2022 n=25; dua penyebut 2021 (Kuningan 62, Cirebon 142) dikeluarkan.
+- Uji ketahanan: arah turun konsisten setelah flag; 2023–2024 stabil di bawah 2019.
+- Batasan: proxy, bukan angka partisipasi; tanpa populasi balita.
+- Implikasi/aksi: penurunan penimbangan mengancam validitas angka stunting; prioritas pemulihan.
+- Chart terkait: L4.
+
+### INS-022 — Tenaga gizi per 10.000 balita naik hampir dua kali, puskesmas relatif stabil
+- Status: validated
+- Pertanyaan: Apakah kapasitas tenaga/fasilitas meningkat?
+- Data/indikator: `mart.v_capacity_ratios`, 2019–2024.
+- Metode: median per tahun; bandingkan 2019→2024; cek flag denominator.
+- Hasil: nakes gizi **6,73 → 13,35** (+98%); puskesmas **3,70 → 4,51**; bidan per 1.000 ibu hamil **29,42 → 46,24**; posyandu aktif per 10.000 **111,5 → 211,1** (2019 n=25).
+- Uji ketahanan: arah naik konsisten; 2021/2022 n=24/25.
+- Batasan: rasio memakai denominator penimbangan; jumlah bukan kualitas.
+- Implikasi/aksi: kapasitas tenaga gizi meningkat; bukan bukti kecukupan.
+- Chart terkait: L1.
+
+### INS-023 — Prioritas WASH 2024: empat wilayah, dua konsisten dengan 2023
+- Status: validated
+- Pertanyaan: Wilayah mana yang perlu prioritas WASH?
+- Data/indikator: `sanitasi_layak_pct` × `stunting_pct`, 2024; robustness 2023.
+- Metode: kuadran tertile sanitasi terendah × stunting tertinggi; ulangi 2023.
+- Hasil: 2024 — Garut 91,34%/11,67%, Kab. Tasikmalaya 75,62%/9,20%, Kota Bandung 69,46%/8,85%, Kota Tasikmalaya 34,56%/17,08%; 2023 juga memuat Kab. Tasikmalaya dan Kota Tasikmalaya.
+- Uji ketahanan: dua wilayah stabil; dua wilayah bergeser; median split menghasilkan 7 wilayah karena distribusi skewed — gunakan tertile.
+- Batasan: deskriptif bersama, bukan kausal; sensitif ambang.
+- Implikasi/aksi: 4 wilayah prioritas 2024, 2 konsisten; validasi lapangan.
+- Chart terkait: S5.
+
+### INS-024 — Komplikasi per 100 ibu hamil konstan 20% by construction
+- Status: rejected
+- Pertanyaan: Berapa komplikasi per 100 ibu hamil?
+- Data/indikator: `komplikasi_ibu_hamil_est` / `ibu_hamil_count`, 2019–2023.
+- Hasil: median per 100 = **20,0%** setiap tahun 2019–2023; 2023 range 19,993–20,008 (8 nilai unik); 2020–2022 memiliki outlier 26–30% akibat penyebut.
+- Alasan rejected: dataset adalah perkiraan 20% dari ibu hamil; median hampir konstan dan tidak ada variasi substantif yang bisa dianalisis (QG2/QG5/QG10 gagal).
+- Chart terkait: M5.
+
+### INS-025 — Persalinan fasyankes–BBLR tidak robust terhadap penanganan flag
+- Status: rejected
+- Pertanyaan: Apakah persalinan fasyankes berkaitan dengan BBLR?
+- Data/indikator: `persalinan_fasyankes_pct` vs `bblr_pct`, 2021–2025.
+- Hasil: two-way rho **−0,138** (p=0,121; n=127); tanpa >100% n=100, rho **−0,397** (p<0,001).
+- Alasan rejected: signifikansi berubah drastis saat nilai >100% dikeluarkan; tidak robust (QG2).
+- Chart terkait: M6.
+
+### INS-026 — Praktik bayi tidak menunjukkan asosiasi robust dengan stunting
+- Status: rejected
+- Pertanyaan: Apakah ASI/IMD/BBLR berkaitan dengan stunting?
+- Data/indikator: `asi_eksklusif_pct`, `imd_pct`, `bblr_pct` vs `stunting_pct`, 2019–2025.
+- Hasil: ASI two-way **−0,143** (p=0,050); IMD **+0,040** (p=0,613); BBLR **+0,030** (p=0,711); n=188/162/154.
+- Alasan rejected: tidak ada asosiasi yang konsisten dan cukup kuat; BBLR cross-section hilang setelah kontrol (INS-007); ASI lemah (INS-014).
+- Chart terkait: B5.
+
+### INS-027 — Sanitasi–diare tidak menunjukkan asosiasi robust
+- Status: rejected
+- Pertanyaan: Apakah sanitasi berkaitan dengan diare?
+- Data/indikator: `sanitasi_layak_pct` vs `diare_per_1000`, 2019–2024; n=184.
+- Hasil: pooled **−0,092** (p=0,215); within **−0,179** (p=0,015); two-way **+0,013** (p=0,863).
+- Alasan rejected: arah tidak konsisten setelah kontrol tahun; tidak bisa menjadi dasar jalur sanitasi→diare.
+- Chart terkait: S4, S7.
+
+### INS-028 — Posyandu aktif % dan nakes gizi tidak berkaitan robust dengan stunting
+- Status: rejected
+- Pertanyaan: Apakah kapasitas posyandu/nakes gizi berkaitan dengan stunting?
+- Data/indikator: `mart.v_posyandu_active_pct`, `nakes_gizi_per_10000_balita` vs `stunting_pct`, 2019–2024.
+- Hasil: posyandu two-way **−0,122** (p=0,125; n=160); nakes gizi **−0,004** (p=0,958; n=157).
+- Alasan rejected: tidak robust; indikator % aktif juga invalid (lihat INS-029).
+- Chart terkait: L6.
+
+### INS-029 — Persentase posyandu aktif tidak reliabel
+- Status: rejected
+- Pertanyaan: Apakah % posyandu aktif dapat dipakai sebagai indikator?
+- Data/indikator: `mart.v_posyandu_active_pct`, 2019–2025.
+- Hasil: 2019 Kab. Cirebon **50.966,67%** (1.529 aktif/3 total); 2020 **16/27** wilayah = 100%; 2024 **14/27** = 100%; 2025 median **15,53%** (5 wilayah 0% flagged).
+- Alasan rejected: denominator `posyandu_count` tidak konsisten/ceiling; bukan sinyal kinerja (QG7/QG2).
+- Chart terkait: L2 (kualitas, bukan Inti).
+
+### INS-030 — Data sanitasi 2025 tidak dapat dipakai (ceiling 100%)
+- Status: validated (kualitas)
+- Pertanyaan: Apakah data sanitasi 2025 dapat dipakai?
+- Data/indikator: `sanitasi_layak_pct`, 2025.
+- Hasil: **27/27 wilayah = 100,00%** (min=max=100); 2 nilai 2019 >100% (maks 173%); 1 nol 2018/2019.
+- Uji ketahanan: bukan pola bertahap; semua wilayah tepat 100% menunjukkan ceiling/artefak pelaporan.
+- Batasan: belum ada flag `ceiling_100`.
+- Implikasi/aksi: tandai 2025 tidak dapat dipakai; verifikasi sumber; tambah flag.
+- Chart terkait: S9.
+
+---
+
+## 8. STOP & REVIEW
+
+Berhenti di sini. Tidak ada kode/config/UI yang diubah. Mohon keputusan manusia atas:
+
+1. **30 approved / 9 rejected** dan komposisi 5–8 chart per halaman (G8, M5, B7, S5, L5).
+2. **Dashboard 7 chart** (G2, G4, M1, B1, S1, L4, L1) + KPI.
+3. **Rename group** dan pemindahan #22 ke `layanan_pemantauan`.
+4. **Koreksi C16** menjadi 2016–2018 dan penambahan flag `ceiling_100` / `implausible_denominator`.
+5. **Usulan entri INS-016…INS-030**; entri `validated` baru dipromosikan setelah persetujuan.
+6. Perbaikan endpoint flag-aware dan registri indikator turunan sebelum implementasi UI.
+
+Setelah disetujui, Tahap 2 dapat dimulai: perbaikan endpoint/registri, migrasi group, lalu pembangunan 7 route + komponen chart.
