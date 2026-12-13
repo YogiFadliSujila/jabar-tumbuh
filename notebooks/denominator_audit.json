@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:09:05.934767+00:00",
+  "generated_at": "2026-12-13T11:52:51.334246+00:00",
   "datasets": [
     {
       "dataset_key": "ibu_hamil_count",
@@ -23,7 +23,7 @@
       "rows": 135,
       "regions": 27,
       "bad_denominator": 0,
-      "denominator_volatility": 3,
+      "denominator_volatility": 2,
       "findings": [
         {
           "dataset_key": "bayi_lahir_count",
@@ -33,22 +33,6 @@
           "nilai": 6270.0,
           "median_wilayah": 28788.0,
           "rasio_median": 0.2178,
-          "tahun_sebelumnya": 2021,
-          "nilai_sebelumnya": 29183.0,
-          "flags": [
-            "denominator_volatility"
-          ]
-        },
-        {
-          "dataset_key": "bayi_lahir_count",
-          "kode_kabupaten_kota": "3206",
-          "nama_kabupaten_kota": "KABUPATEN TASIKMALAYA",
-          "tahun": 2023,
-          "nilai": 26472.0,
-          "median_wilayah": 28788.0,
-          "rasio_median": 0.9195,
-          "tahun_sebelumnya": 2022,
-          "nilai_sebelumnya": 6270.0,
           "flags": [
             "denominator_volatility"
           ]
@@ -61,8 +45,6 @@
           "nilai": 6769.0,
           "median_wilayah": 24520.0,
           "rasio_median": 0.2761,
-          "tahun_sebelumnya": 2020,
-          "nilai_sebelumnya": 28749.0,
           "flags": [
             "denominator_volatility"
           ]
@@ -81,7 +63,7 @@
       "rows": 189,
       "regions": 27,
       "bad_denominator": 2,
-      "denominator_volatility": 4,
+      "denominator_volatility": 2,
       "findings": [
         {
           "dataset_key": "balita_ditimbang_count",
@@ -91,24 +73,8 @@
           "nilai": 62.0,
           "median_wilayah": 62709.0,
           "rasio_median": 0.001,
-          "tahun_sebelumnya": 2020,
-          "nilai_sebelumnya": 48221.0,
           "flags": [
             "bad_denominator",
-            "denominator_volatility"
-          ]
-        },
-        {
-          "dataset_key": "balita_ditimbang_count",
-          "kode_kabupaten_kota": "3208",
-          "nama_kabupaten_kota": "KABUPATEN KUNINGAN",
-          "tahun": 2022,
-          "nilai": 69239.0,
-          "median_wilayah": 62709.0,
-          "rasio_median": 1.1041,
-          "tahun_sebelumnya": 2021,
-          "nilai_sebelumnya": 62.0,
-          "flags": [
             "denominator_volatility"
           ]
         },
@@ -120,24 +86,8 @@
           "nilai": 142.0,
           "median_wilayah": 144658.0,
           "rasio_median": 0.001,
-          "tahun_sebelumnya": 2020,
-          "nilai_sebelumnya": 122346.0,
           "flags": [
             "bad_denominator",
-            "denominator_volatility"
-          ]
-        },
-        {
-          "dataset_key": "balita_ditimbang_count",
-          "kode_kabupaten_kota": "3209",
-          "nama_kabupaten_kota": "KABUPATEN CIREBON",
-          "tahun": 2022,
-          "nilai": 151418.0,
-          "median_wilayah": 144658.0,
-          "rasio_median": 1.0467,
-          "tahun_sebelumnya": 2021,
-          "nilai_sebelumnya": 142.0,
-          "flags": [
             "denominator_volatility"
           ]
         }

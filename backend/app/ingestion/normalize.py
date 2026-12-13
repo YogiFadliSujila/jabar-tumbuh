@@ -15,7 +15,7 @@ from app.ingestion.quality import (
     CEILING_100,
     DENOMINATOR_VOLATILITY,
     classify_denominator,
-    classify_denominator_change,
+    classify_denominator_median,
     classify_over_100,
 )
 
@@ -280,7 +280,6 @@ def _flag_denominator_series(
         ordered = sorted(region_observations, key=lambda item: item.year)
         positive = [item.value for item in ordered if item.value > 0]
         median = statistics.median(positive) if positive else None
-        previous: Observation | None = None
         for observation in ordered:
             flags = set(observation.flags)
             if (
@@ -294,21 +293,16 @@ def _flag_denominator_series(
             ):
                 flags.add(BAD_DENOMINATOR)
             if (
-                previous is not None
-                and observation.year - previous.year == 1
-                and (
-                    classify_denominator_change(
-                        previous.value,
-                        observation.value,
-                        min_ratio=settings.denominator_volatility_min_ratio,
-                        max_ratio=settings.denominator_volatility_max_ratio,
-                    )
-                    == DENOMINATOR_VOLATILITY
+                classify_denominator_median(
+                    observation.value,
+                    median,
+                    min_ratio=settings.denominator_volatility_min_ratio,
+                    max_ratio=settings.denominator_volatility_max_ratio,
                 )
+                == DENOMINATOR_VOLATILITY
             ):
                 flags.add(DENOMINATOR_VOLATILITY)
             result.append(replace(observation, flags=tuple(sorted(flags))))
-            previous = observation
     return result
 
 

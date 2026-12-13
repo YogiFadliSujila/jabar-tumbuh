@@ -155,11 +155,10 @@ def test_normalize_denominator_flags_and_propagation() -> None:
 
     assert "bad_denominator" in flags[2021]
     assert "denominator_volatility" in flags[2021]
-    assert "denominator_volatility" in flags[2022]
-    assert denominator_flags(observations)[(3201, 2021)] == (
-        "bad_denominator",
-        "denominator_volatility",
-    )
+    assert "denominator_volatility" not in flags[2022]
+    assert denominator_flags(observations) == {
+        (3201, 2021): ("bad_denominator", "denominator_volatility")
+    }
 
 
 def test_unknown_region_duplicate_and_missing_category_fail() -> None:
