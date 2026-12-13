@@ -2,10 +2,10 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3b Tahap 2a — hotfix endpoint flag-aware (deploy)**
-- Tugas berikutnya: verifikasi produksi, lalu 2b (migrasi group + registri turunan)
-- Blocker: —
-- Terakhir diverifikasi: 2026-12-13 (`make lint` bersih; `make test` 54 passed/1 skipped; 13 insight di-upsert)
+- Fase aktif: **3b Tahap 2a — selesai & live di produksi**
+- Tugas berikutnya: **2b** — migrasi 0004 (grup + flag ceiling + registri turunan), di branch baru
+- Blocker: perubahan skema ter-deploy butuh persetujuan manusia (AGENTS §8)
+- Terakhir diverifikasi: 2026-12-13 (produksi API: 2014 n=25/median 10,43; peta 2014 2 null; cascade flags; burden 27 baris)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
@@ -15,10 +15,18 @@ Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas
 ### [T3b.2a] hotfix endpoint flag-aware — 2026-12-13
 Selesai: `trend`/`summary`/`map` dan endpoint analitik kini memakai flag inti; respons menambah `n_total`, `n_excluded`, `flags` per titik/baris, `usable`/`raw_value` untuk peta, serta `category_flags` cascade. INS-012 dihitung ulang dengan sensitivitas tanpa >100% (n=19; gap 1,72 pp).
 File diubah: `backend/app/db/queries.py`, `backend/app/api/indicators.py`, `backend/app/api/analytics.py`, `backend/app/analytics/insights.py`, `backend/tests/test_api.py`, `docs/04-API-SPEC.md`, `agent/PROGRESS.md`.
-Verifikasi: `make lint` bersih; `make test` → **54 passed, 1 skipped**; `python -m app.analytics.insights` → 13 insight; cek endpoint: stunting 2014 n=25/n_total=27/median 10,43; peta 2014 2 baris `value=null`; BBLR 2023 n=20; cascade 2024 flags >100%; burden 27 baris.
+Verifikasi: `make lint` bersih; `make test` → **54 passed, 1 skipped**; `python -m app.analytics.insights` → 13 insight; produksi Render **live** (commit `3497ef5`): stunting 2014 n=25/n_total=27/median 10,43; peta 2014 2 baris `value=null` (`suspect_zero`); BBLR 2023 n=20; cascade 2024 flags >100%; burden 27 baris.
 Asumsi/keputusan: baris ber-flag inti dikeluarkan dari statistik; `over_100_target_estimate` tetap dipakai dengan label; `mart.insight` INS-012 menyimpan versi semua nilai + sensitivitas.
-Risiko/catatan: frontend lama belum menampilkan flag baru; cache perlu dingin setelah deploy; produksi belum diverifikasi.
-Berikutnya: commit + push, verifikasi Render, lalu 2b.
+Risiko/catatan: frontend lama belum menampilkan flag baru; revisi §8 `docs/11` (rasio kapasitas, ceiling sanitasi, panel bootstrap, arah tren) belum diimplementasikan; skema 0004 belum diubah.
+Berikutnya: **2b** — migrasi 0004 + registri turunan (branch baru, butuh persetujuan perubahan skema).
+
+### [T3b.2a-revisi] uji arah tren & penyebut kapasitas — 2026-12-13
+Selesai: menindaklanjuti 7 syarat review. Persalinan: median per wilayah −8,14 pp (2021→2024), 18/27 turun; 2023→2024 −7,64 pp, 16/27 turun; 2024 perlu verifikasi pelaporan. Balita ditimbang: median per wilayah −6,7% (2019→2023; 23/27 turun), sejalan dengan penurunan kelahiran (rasio ditimbang/bayi lahir 3,72→3,78); 2024 turun tajam di luar pola. Kapasitas: `balita_ditimbang_count` bukan populasi; `ibu_hamil_count`/`bayi_lahir_count` median 1,08 (P10 0,96; P90 1,18); ADR-012 diusulkan. Sanitasi 2025 ceiling 100% wajib di-flag dan dikeluarkan dari tren/KPI; indikator mendekati 100% memakai selisih 100−x.
+File diubah: `docs/11-PHASE3B-AUDIT.md` (bagian revisi), `agent/DECISIONS.md` (ADR-012), `agent/INSIGHT_LOG.md` (INS-016/021), `agent/PROGRESS.md`.
+Verifikasi: query DB read-only; angka dihitung ulang dari `core.observation`; `make test` masih 54 passed/1 skipped.
+Asumsi/keputusan: L4 memakai 2019–2023 untuk tren utama; 2024 provisional; M3/L4 label "tercatat"; S5 label prioritas deskriptif; Dashboard literal 4 Gizi melanggar batas 2/tema — menunggu keputusan.
+Risiko/catatan: ADR-012 belum diterima; data populasi balita eksternal belum ada; flag `ceiling_100` belum masuk migrasi.
+Berikutnya: **2b** — migrasi 0004 (grup, `ceiling_100`, registri turunan) di branch baru.
 
 ### [T3b.1] audit & usulan IA 5 tema — 2026-12-13
 Selesai: audit 8 instans chart lama + 4 tabel/kartu; matriks ketersediaan 22 indikator × 2005–2025 setelah flag; irisan tahun lintas-dataset; usulan rename `group` + pemindahan #22 ke `layanan_pemantauan`; uji 38 slot G/M/B/S/L (+S9 kualitas); usulan Dashboard 7 chart; 15 entri INSIGHT_LOG baru.

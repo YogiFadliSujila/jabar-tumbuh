@@ -50,6 +50,11 @@ Konteks: empat nilai `underweight_bbu_count` dari API terserialisasi sebagai flo
 Keputusan: untuk `value_type=count`, float dengan tepat tiga digit pecahan dan bagian bulat ≥1 dianggap ribuan (×1000) dan diberi flag `number_format_repaired`; pola pecahan lain (mis. 1,5) gagal keras. Nilai persen tidak diperlakukan sebagai ribuan.
 Konsekuensi: empat baris menjadi 14.962/5.964/5.845/8.001 dengan flag transparan; laporan profil mentah masih menampilkan bentuk asli. Tidak ada nilai yang dihapus.
 
+## ADR-012 - 2026-12-13 - diusulkan - Penyebut stabil untuk rasio kapasitas
+Konteks: rasio kapasitas memakai `balita_ditimbang_count` sebagai penyebut. Jumlah ini turun 6,7% median per wilayah (2019-2023) dan 14,9% (2019-2024), sehingga rasio per 10.000 "balita" menggelembung ketika cakupan penimbangan turun. Uji 2026-12-13: rasio `ibu_hamil_count`/`bayi_lahir_count` median 1,08 (P10 0,96; P90 1,18), konsisten dengan angka sasaran kehamilan; rasio `balita_ditimbang_count`/`bayi_lahir_count` stabil 3,72 (2019) ke 3,78 (2023). Korelasi dua-way rasio puskesmas dengan stunting: per 10.000 ditimbang -0,088 (p=0,325); per 1.000 bayi lahir +0,046 (p=0,607) - keduanya null, tetapi level rasio berbeda.
+Keputusan yang diusulkan: (1) jangan memakai `balita_ditimbang_count` sebagai penyebut populasi untuk rasio kapasitas; gunakan hanya sebagai indikator cakupan/aktivitas (L4, label "jumlah tercatat, bukan cakupan"); (2) untuk rasio fasilitas/tenaga anak, gunakan penyebut populasi balita eksternal (BPS) bila tersedia; sampai data itu masuk, gunakan `bayi_lahir_count` sebagai penyebut stabil dan label "per 1.000 bayi lahir", bukan "per 10.000 balita"; (3) rasio maternal tetap memakai `ibu_hamil_count` (per 1.000 ibu hamil) karena mendekati angka sasaran; (4) setiap chart menampilkan penyebut dan tahun.
+Konsekuensi: L1 dan L3 tidak boleh memakai label "per 10.000 balita" sampai data populasi balita tersedia; perlu sumber eksternal + review lisensi/ToS; angka lama tetap disimpan untuk audit. Bila BPS dipakai, tambahkan dataset/registry dan catat sumber/tahun.
+
 ## Template ADR baru
 ```
 ## ADR-00N · tanggal · status — judul

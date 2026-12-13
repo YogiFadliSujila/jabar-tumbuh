@@ -188,15 +188,15 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 
 Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` berarti lolos uji ketahanan pada data 2026-12-12; **belum** berarti sudah dipromosikan ke `mart.insight` — modul analytics diperbarui di Tahap 2 setelah STOP & REVIEW. Rincian tabel per halaman ada di `docs/11-PHASE3B-AUDIT.md`.
 
-### INS-016 — Cakupan persalinan fasyankes turun 11,03 poin persen (2021→2024)
+### INS-016 — Cakupan persalinan fasyankes tercatat turun 11,03 poin persen (2021→2024), tetapi 2024 perlu verifikasi
 - Status: validated
 - Pertanyaan: Bagaimana cakupan persalinan di fasyankes?
 - Data/indikator: `persalinan_fasyankes_pct`, 2021–2025, 27 wilayah.
-- Metode: median per tahun; 2021→2024; ulangi tanpa `over_100_target_estimate`.
-- Hasil: median **99,50% → 88,47%** (−11,03 pp); tanpa >100% **96,10% → 85,70%** (−10,40 pp; n=15→22); 27 nilai >100% tersebar 2021–2025; 2024 tertinggi Kota Bekasi 104,36%.
-- Uji ketahanan: arah turun konsisten dengan/tanpa nilai >100%.
-- Batasan: satuan API salah (ORANG); nilai >100% target estimate; baseline 2021.
-- Implikasi/aksi: investigasi penurunan cakupan; jangan hanya membaca capaian target.
+- Metode: median per tahun; 2021→2024; median perubahan per wilayah; ulangi tanpa `over_100_target_estimate`.
+- Hasil: median **99,50% → 88,47%** (−11,03 pp); **median perubahan per wilayah −8,14 pp, 18/27 turun**; 2023→2024 −7,64 pp, 16/27 turun; tanpa >100% **96,10% → 85,70%** (−10,40 pp; n=15→22); 27 nilai >100% tersebar 2021–2025; 2024 tertinggi Kota Bekasi 104,36%.
+- Uji ketahanan: arah turun konsisten dengan/tanpa nilai >100%; penurunan 2024 tersebar di 16/27 wilayah.
+- Batasan: satuan API salah (ORANG); nilai >100% target estimate; baseline 2021; 2024 bisa mencerminkan perubahan pelaporan.
+- Implikasi/aksi: investigasi penurunan tercatat; jangan hanya membaca capaian target dan jangan klaim tren tanpa validasi 2024.
 - Chart terkait: M3.
 
 ### INS-017 — ASI eksklusif naik 13,59 poin persen (2019→2024)
@@ -236,22 +236,22 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Status: validated
 - Pertanyaan: Bagaimana tren dan ketimpangan sanitasi layak?
 - Data/indikator: `sanitasi_layak_pct`, 2014–2025, 27 wilayah.
-- Metode: median, CV/Gini/P90-P10 per tahun; cek nilai 2025.
-- Hasil: median **62,29% → 95,78%** (2014→2024); CV **0,344 → 0,167**; 2 nilai 2019 >100% (maks 173%); **2025 = 100,00% di 27/27 wilayah**.
-- Uji ketahanan: tren 2014–2024 konsisten; 2025 tidak dipakai karena ceiling.
+- Metode: median, gap 100−x, perubahan absolut; CV mentah hanya diagnostik; cek nilai 2025.
+- Hasil: median **62,29% → 95,78%** (2014→2024); **gap 100−x turun 37,71 → 4,22 pp**; CV mentah **0,344 → 0,167** hanya diagnostik; 2 nilai 2019 >100% (maks 173%); **2025 = 100,00% di 27/27 wilayah**.
+- Uji ketahanan: tren 2014–2024 konsisten; gap absolut dan median searah; 2025 tidak dipakai karena ceiling.
 - Batasan: definisi administratif; >100%; 2025 belum ber-flag.
-- Implikasi/aksi: capaian membaik; tandai 2025 tidak dapat dipakai sampai verifikasi.
+- Implikasi/aksi: capaian membaik dan gap absolut menyempit; tandai 2025 tidak dapat dipakai sampai verifikasi.
 - Chart terkait: S1, S9.
 
-### INS-021 — Balita ditimbang turun 31,4% (2019→2024)
+### INS-021 — Balita ditimbang turun 6,7% median per wilayah (2019→2023); 2024 turun tajam dan perlu verifikasi
 - Status: validated
 - Pertanyaan: Bagaimana tren cakupan penimbangan?
 - Data/indikator: `balita_ditimbang_count`, 2019–2024, 27 wilayah.
-- Metode: median per tahun; flag `bad_denominator` 2021; tanpa dua penyebut ekstrem.
-- Hasil: median **108.122 → 74.120** (−31,4%); 2021/2022 n=25; dua penyebut 2021 (Kuningan 62, Cirebon 142) dikeluarkan.
-- Uji ketahanan: arah turun konsisten setelah flag; 2023–2024 stabil di bawah 2019.
-- Batasan: proxy, bukan angka partisipasi; tanpa populasi balita.
-- Implikasi/aksi: penurunan penimbangan mengancam validitas angka stunting; prioritas pemulihan.
+- Metode: median per tahun; median perubahan per wilayah 2019→2023 dan 2019→2024; flag `bad_denominator` 2021; tanpa dua penyebut ekstrem.
+- Hasil: median per wilayah **108.122 (2019) → 92.647 (2023) → 74.120 (2024)**; median perubahan per wilayah **−6,7% (2019→2023; 23/27 turun)** dan **−14,9% (2019→2024; 26/27 turun)**; 2021/2022 n=25; dua penyebut 2021 (Kuningan 62, Cirebon 142) dikeluarkan.
+- Uji ketahanan: arah turun konsisten setelah flag; rasio ditimbang/bayi lahir stabil 3,72→3,78 (2019→2023), sehingga penurunan 2019→2023 sejalan dengan penurunan kelahiran; 2024 turun tajam di luar pola itu.
+- Batasan: proxy, **jumlah tercatat, bukan angka partisipasi**; tanpa populasi balita; 2024 kemungkinan pelaporan belum lengkap.
+- Implikasi/aksi: pantau penimbangan, tetapi validasi 2024 sebelum dipakai sebagai tren; jangan klaim partisipasi.
 - Chart terkait: L4.
 
 ### INS-022 — Tenaga gizi per 10.000 balita naik hampir dua kali, puskesmas relatif stabil
