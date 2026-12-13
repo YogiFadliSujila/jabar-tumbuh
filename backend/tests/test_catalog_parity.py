@@ -11,8 +11,9 @@ from app.core.config import get_settings
 from app.ingestion.manifest import load_datasets
 
 DATABASE_URL = os.environ.get("TEST_DATABASE_URL") or get_settings().database_url
+REQUIRE_DB_TESTS = os.environ.get("REQUIRE_DB_TESTS") == "1"
 pytestmark = pytest.mark.skipif(
-    not DATABASE_URL,
+    not DATABASE_URL and not REQUIRE_DB_TESTS,
     reason="set DATABASE_URL (or TEST_DATABASE_URL) with a migrated database",
 )
 

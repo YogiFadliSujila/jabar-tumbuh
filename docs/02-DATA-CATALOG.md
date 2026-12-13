@@ -79,6 +79,8 @@ Hasil audit (`scripts/audit_denominators.py`, `notebooks/denominator_audit.md`):
 
 **Implikasi untuk L3 (2023):** `bayi_lahir_count` 2023 Kab. Tasikmalaya = 26.472, naik 4,22× dari 6.270 (2022) sehingga ber-flag `denominator_volatility` (aturan <0,25× atau >4×). L3 memakai **26 dari 27 wilayah** dan menulis nama wilayah yang keluar; jangan mengisi nilainya dengan nol. Rasio “per 1.000 bayi lahir” hanya untuk perbandingan antarwilayah satu tahun, bukan tren; label “bayi lahir ≠ populasi balita”.
 
+Daftar lonjakan `bayi_lahir_count` ≥2×: **Kab. Tasikmalaya 2023** (6.270→26.472; 4,22×) dan **Kab. Indramayu 2022** (6.769→23.815; 3,52×). Uji kepekaan L3 2023 pada ambang 3× (dan 2×/4×) mengeluarkan Tasikmalaya saja; hasil kuadran tetap 26 wilayah dengan prioritas Kab. Bogor dan Kab. Bandung. Rincian di `docs/11` §8.
+
 ### Uji konsistensi stunting (2026-12-12)Rumus: `stunting_count / balita_ditimbang_count × 100` vs `stunting_pct` pada wilayah+tahun yang sama. Skrip: `scripts/check_stunting_consistency.py`; laporan: `notebooks/consistency_stunting.md`.
 
 - 162 pasangan tersedia untuk irisan **2019–2024**; 2 pasangan dikecualikan karena penyebut tidak masuk akal: **Kuningan 2021 = 62** dan **Cirebon 2021 = 142** balita ditimbang (nilai lain minimal 6.615). Nilai ini wajib ber-flag kualitas.

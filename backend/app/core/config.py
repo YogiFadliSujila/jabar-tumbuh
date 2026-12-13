@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     http_cache_max_age_seconds: int = 60
     data_version_ttl_seconds: int = 30
     cors_allow_origins: str = "http://localhost:5173"
+    cors_allow_origin_regex: str | None = (
+        r"^https://jabar-tumbuh-[a-z0-9-]+-(yogifadlisujila|yogi-fadli-sujila)\.vercel\.app$"
+    )
     admin_token: str | None = None
     rate_limit: str = "120/minute"
     galura_base_url: str = "https://galura.jabarprov.go.id/api/bigdata"

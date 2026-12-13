@@ -10,7 +10,7 @@
 | UI | Vitest + Testing Library | komponen chart: loading/error/kosong, judul=temuan, sumber tampil |
 | E2E | Playwright | alur utama: buka ringkasan → ubah tahun → peta & tren → Metodologi |
 
-**CI:** job backend menyediakan service `postgres:16`, menjalankan migrasi `0001`–`0004`, lalu `pytest` dengan `TEST_DATABASE_URL`. Tes integrasi `test_ingestion_db.py` berjalan setiap PR; tes kontrak API tetap skip bila `DATABASE_URL` kosong/tanpa data.
+**CI:** job backend menyediakan service `postgres:16`, menjalankan migrasi `0001`–`0004`, mengisi **data sintetis** via `scripts/seed_ci_db.py`, lalu `pytest` dengan `REQUIRE_DB_TESTS=1`. Tes kontrak tidak boleh skip diam-diam; tes integrasi `test_ingestion_db.py` dijalankan pada langkah terpisah setelahnya. Seed sintetis bukan data Galura dan tidak disimpan di repo.
 
 ## Tes data wajib (regresi kualitas)
 - Idempotensi: ingest 2× → baris identik.

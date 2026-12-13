@@ -1,8 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { LoadingState } from './components/State'
+import { THEME_ROUTES_ENABLED } from './config/features'
 import ThemePlaceholder from './pages/ThemePlaceholder'
 
 const Overview = lazy(() => import('./pages/Overview'))
@@ -36,6 +37,8 @@ export default function App() {
               <Route path="/peta" element={<MapTrend />} />
               <Route path="/layanan" element={<Services />} />
               <Route path="/determinan" element={<Determinants />} />
+              {THEME_ROUTES_ENABLED && (
+                <>
               <Route
                 path="/status-gizi"
                 element={
@@ -107,6 +110,26 @@ export default function App() {
                   />
                 }
               />
+                </>
+              )}
+              {!THEME_ROUTES_ENABLED && (
+                <>
+                  <Route path="/status-gizi" element={<Navigate to="/peta" replace />} />
+                  <Route
+                    path="/ibu-hamil-persalinan"
+                    element={<Navigate to="/layanan" replace />}
+                  />
+                  <Route path="/bayi-asi" element={<Navigate to="/layanan" replace />} />
+                  <Route
+                    path="/sanitasi-infeksi"
+                    element={<Navigate to="/determinan" replace />}
+                  />
+                  <Route
+                    path="/layanan-pemantauan"
+                    element={<Navigate to="/layanan" replace />}
+                  />
+                </>
+              )}
               <Route path="/eksplorer" element={<Explorer />} />
               <Route path="/kualitas" element={<Quality />} />
               <Route path="/metodologi" element={<Methodology />} />
