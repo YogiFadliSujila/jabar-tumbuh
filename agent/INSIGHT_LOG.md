@@ -249,7 +249,7 @@ Entri INS-016…INS-030 adalah hasil audit Fase 3b Tahap 1. Status `validated` b
 - Data/indikator: `balita_ditimbang_count`, 2019–2024, 27 wilayah.
 - Metode: median per tahun; median perubahan per wilayah 2019→2023 dan 2019→2024; flag `bad_denominator` 2021; tanpa dua penyebut ekstrem.
 - Hasil: median per wilayah **108.122 (2019) → 92.647 (2023) → 74.120 (2024)**; median perubahan per wilayah **−6,7% (2019→2023; 23/27 turun)** dan **−14,9% (2019→2024; 26/27 turun)**; 2021/2022 n=25; dua penyebut 2021 (Kuningan 62, Cirebon 142) dikeluarkan.
-- Uji ketahanan: arah turun konsisten setelah flag; rasio ditimbang/bayi lahir stabil 3,72→3,78 (2019→2023), sehingga penurunan 2019→2023 sejalan dengan penurunan kelahiran; 2024 turun tajam di luar pola itu.
+- Uji ketahanan: arah turun konsisten setelah flag; rasio ditimbang/bayi lahir stabil 3,72→3,78 (2019→2023), sehingga penurunan 2019→2023 sejalan dengan penurunan kelahiran; 2024 turun tajam di luar pola itu. Total **3.175.075 → 2.636.149 (-17,0%)**, bukan -31% (angka -31% adalah selisih median-tahun). Kandidat anomali: Kab. Subang -40,7%, Purwakarta -36,2%, Bogor -34,8%, Indramayu -30,8%; Bogor menyumbang 26,2% penurunan total.
 - Batasan: proxy, **jumlah tercatat, bukan angka partisipasi**; tanpa populasi balita; 2024 kemungkinan pelaporan belum lengkap.
 - Implikasi/aksi: pantau penimbangan, tetapi validasi 2024 sebelum dipakai sebagai tren; jangan klaim partisipasi.
 - Chart terkait: L4.
