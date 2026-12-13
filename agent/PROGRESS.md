@@ -2,10 +2,10 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3b Tahap 2c-1 — PR #1 terbuka, CI hijau (backend + frontend), menunggu preview Vercel**
-- Tugas berikutnya: review preview Vercel; setelah disetujui, 2c-2 Status Gizi
-- Blocker: **jangan merge ke main sebelum preview Vercel disetujui**
-- Terakhir diverifikasi: 2026-12-13 (CI run `49106779483` sukses: backend lint/migrasi/seed/contract+ingestion; frontend lint/build/Playwright 16)
+- Fase aktif: **3b Tahap 2c-1 + 2c-2 — PR #1 dan PR #2 terbuka, CI hijau, menunggu preview**
+- Tugas berikutnya: review preview PR #1 lalu PR #2 (stacked); setelah disetujui, halaman tema lain
+- Blocker: **jangan merge ke main sebelum preview disetujui**
+- Terakhir diverifikasi: 2026-12-13 (PR #1 CI `49106779483`; PR #2 CI `49107854482`; backend/frontend/Playwright sukses)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
@@ -18,7 +18,8 @@ File diubah: `frontend/src/{App.tsx,pages/StatusGizi.tsx,components/{BubbleRateB
 Verifikasi: `npm run build` sukses; `npm run lint` bersih; `npx playwright test` → **16 passed** (termasuk `/status-gizi` 8 chart, filter URL, rute lama). Data produksi lokal: map/trend/change/burden/inequality/underweight/gizi 200.
 Asumsi/keputusan: G4 memakai 2024 dengan label undercount + pembanding 2023; G8 memakai cross-section 2024 n=27, panel dilaporkan di subjudul. G5 adalah chart Kualitas; G7 kategori tidak saling eksklusif.
 Risiko/catatan: PR 2c-2 belum dibuat/di-merge; preview perlu disetujui. G7 pada CI synthetic kosong (data kategori tidak di-seed) tetapi production tersedia; e2e hanya memeriksa render.
-Berikutnya: PR 2c-2 (base `phase3b-2c-1`).
+PR: **#2** <https://github.com/YogiFadliSujila/jabar-tumbuh/pull/2> (draft; base `phase3b-2c-1`). Preview: <https://jabar-tumbuh-git-phase3b-2c-2-yogis-projects-b1fa4244.vercel.app> (perlu login Vercel). CI `49107854482` sukses (backend + frontend/Playwright). **Belum merge.**
+Berikutnya: review preview PR #2 setelah PR #1 disetujui.
 
 ### [T3b.2c-1b] koreksi agregat, aturan median, CI frontend — 2026-12-13
 Selesai: CORS hanya memakai scope terverifikasi `yogis-projects-b1fa4244`; rewrite `/api/v1/*` tetap sebelum catch-all. Audit agregat: total ditimbang **3.175.075→2.636.149 (-17,0%)**, median perubahan wilayah **-14,9%**; angka **31,4% lama** adalah selisih median-tahun, bukan total. Bogor menyumbang **28,5% penurunan total bersih** (26,2% dari jumlah penurunan semua wilayah yang turun); satu wilayah naik **Kab. Karawang +47.156 (+42,9%)**. Deret 2019–2023 Tasikmalaya/Indramayu ditambahkan. `denominator_volatility` diubah menjadi **<0,30x atau >4x median wilayah sendiri** (tahun menyimpang; bukan tahun pemulihan); backfill 3 baris (2022 Kuningan/Cirebon, 2023 Tasikmalaya). L3 default **27/27**, uji 3x **26/27**. Empat wilayah dianalisis patah vs bertahap: Bogor count 2023 patah saat ditimbang naik; Subang denominator 2023 patah; Purwakarta count 2022 patah; Indramayu bertahap. Stunting berbobot memakai **bobot tetap 2019** (6,93→4,97). CI ditambah job frontend: npm ci/lint/build + Playwright 16 tes.
