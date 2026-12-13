@@ -34,19 +34,19 @@ Error seragam: `{"error": {"code": "invalid_param", "message": "...", "details":
 
 **Indikator (generik)**
 - `GET /api/v1/observations?indicator=&year=&region=&category=&include_flagged=false&page=&per_page=` → baris tidy (batasi `per_page`).
-- `GET /api/v1/indicators/{key}/summary?year=` → min/median/max, rata-rata tak berbobot & berbobot (bila penyebut tersedia), n, flag.
-- `GET /api/v1/indicators/{key}/trend?region=&agg=median|weighted` → deret waktu (+ pita IQR bila `agg` dipilih).
-- `GET /api/v1/indicators/{key}/map?year=` → nilai per kode wilayah untuk koroplet (+ flag).
+- `GET /api/v1/indicators/{key}/summary?year=` → min/median/max, rata-rata tak berbobot & berbobot (bila penyebut tersedia), n, `n_total`, `n_excluded`, flag. Statistik hanya memakai baris tanpa flag inti.
+- `GET /api/v1/indicators/{key}/trend?region=&agg=median|weighted` → deret waktu (+ pita IQR bila `agg` dipilih); tiap titik memuat `n`, `n_total`, `n_excluded`, dan `flags` per tahun. Baris ber-flag inti dikeluarkan dari median/IQR; `meta.flags` menjumlahkan flag yang terlihat.
+- `GET /api/v1/indicators/{key}/map?year=` → nilai per kode wilayah untuk koroplet; `value=null` + `usable=false` untuk baris ber-flag inti, `raw_value` disertakan, `flags` per baris.
 
 **Analitik** (dibuat sesuai chart *approved*; contoh)
 - `GET /api/v1/analytics/inequality?indicator=` → per tahun: rentang, CV, Gini, rasio P90/P10.
 - `GET /api/v1/analytics/convergence?indicator=&from=&to=` → level awal vs perubahan per wilayah + kemiringan & CI. *(belum diimplementasikan; chart C05 rejected)*
 - `GET /api/v1/analytics/correlation?x=&y=&year=|pooled` → rho Spearman, CI bootstrap, n, titik per wilayah. *(belum diimplementasikan; chart C13 rejected)*
-- `GET /api/v1/analytics/burden-vs-rate?year=` → persen & jumlah stunting per wilayah (bubble).
+- `GET /api/v1/analytics/burden-vs-rate?year=` → persen & jumlah stunting per wilayah (bubble); baris tanpa flag inti, `flags` disertakan.
 - `GET /api/v1/analytics/typology` → klaster wilayah + profil terstandardisasi. *(belum; C09 rejected)*
-- `GET /api/v1/analytics/service-cascade?year=` → K1/K4/K6 + selisih.
-- `GET /api/v1/analytics/fe-coverage?year=` → cakupan FE1/FE3 per wilayah (C16).
-- `GET /api/v1/analytics/yearly-change?from=&to=` → perubahan stunting per wilayah (C03).
+- `GET /api/v1/analytics/service-cascade?year=` → K1/K4/K6 + selisih; `flags` per baris dan `category_flags` per kategori; nilai ber-flag inti menjadi `null`.
+- `GET /api/v1/analytics/fe-coverage?year=` → cakupan FE1/FE3 per wilayah (C16); `flags`, `usable`, `raw_coverage`.
+- `GET /api/v1/analytics/yearly-change?from=&to=` → perubahan stunting per wilayah (C03); baris dengan flag inti di salah satu tahun dikeluarkan, `flags` disertakan.
 - `GET /api/v1/analytics/capacity-ratio?year=` → rasio kapasitas per beban. *(belum; C19 rejected)*
 - `GET /api/v1/analytics/consistency/stunting` → resmi vs hitung-ulang + selisih.
 - `GET /api/v1/data-quality` → ringkasan flag per dataset (bukan di bawah `/analytics`).

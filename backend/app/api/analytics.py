@@ -46,7 +46,14 @@ def burden_vs_rate(
         request,
         response,
         data,
-        meta(version, indicator="stunting_pct", unit="persen", year=year, n=len(data)),
+        meta(
+            version,
+            indicator="stunting_pct",
+            unit="persen",
+            year=year,
+            n=len(data),
+            flags=flags_counts(data),
+        ),
     )
 
 
@@ -74,7 +81,14 @@ def service_cascade(
         request,
         response,
         data,
-        meta(version, indicator="anc_visit_pct", unit="persen", year=year, n=len(data)),
+        meta(
+            version,
+            indicator="anc_visit_pct",
+            unit="persen",
+            year=year,
+            n=len(data),
+            flags=flags_counts(data),
+        ),
     )
 
 
@@ -122,5 +136,6 @@ def yearly_change(
             unit="poin persen",
             year=to_year,
             n=len(data),
+            flags=flags_counts(data),
         ),
     )

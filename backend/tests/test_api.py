@@ -46,14 +46,39 @@ def test_indicator_endpoints_and_cache() -> None:
     assert second.headers.get("etag")
 
 
-def test_map_and_trend() -> None:
+def test_map_and_trend_are_flag_aware() -> None:
     map_response = client.get("/api/v1/indicators/stunting_pct/map?year=2024")
+    map_2014 = client.get("/api/v1/indicators/stunting_pct/map?year=2014")
     trend_response = client.get("/api/v1/indicators/stunting_pct/trend")
+    bblr_trend = client.get("/api/v1/indicators/bblr_pct/trend")
 
     assert map_response.status_code == 200
     assert len(map_response.json()["data"]) == 27
+    assert map_response.json()["meta"]["n"] == 27
+
+    assert map_2014.status_code == 200
+    rows_2014 = map_2014.json()["data"]
+    assert len(rows_2014) == 27
+    assert map_2014.json()["meta"]["n"] == 25
+    unavailable = [row for row in rows_2014 if row["value"] is None]
+    assert len(unavailable) == 2
+    assert all("suspect_zero" in row["flags"] for row in unavailable)
+
     assert trend_response.status_code == 200
-    assert len(trend_response.json()["data"]) == 11
+    points = trend_response.json()["data"]
+    assert len(points) == 11
+    point_2014 = next(point for point in points if point["year"] == 2014)
+    assert point_2014["n"] == 25
+    assert point_2014["n_total"] == 27
+    assert point_2014["n_excluded"] == 2
+    assert point_2014["flags"]["suspect_zero"] == 2
+    assert trend_response.json()["meta"]["flags"]["suspect_zero"] == 2
+
+    assert bblr_trend.status_code == 200
+    bblr_2023 = next(point for point in bblr_trend.json()["data"] if point["year"] == 2023)
+    assert bblr_2023["n"] == 20
+    assert bblr_2023["n_total"] == 27
+    assert bblr_2023["n_excluded"] == 7
 
 
 def test_observations_pagination_and_filters() -> None:
@@ -80,6 +105,18 @@ def test_analytics_endpoints() -> None:
         response = client.get(path)
         assert response.status_code == 200, path
         assert "data" in response.json()
+
+    cascade = client.get("/api/v1/analytics/service-cascade?year=2024").json()
+    assert cascade["meta"]["flags"]["over_100_target_estimate"] > 0
+    assert all("flags" in row for row in cascade["data"])
+
+    burden = client.get("/api/v1/analytics/burden-vs-rate?year=2024").json()
+    assert len(burden["data"]) == 27
+    assert all("flags" in row for row in burden["data"])
+
+    change = client.get("/api/v1/analytics/yearly-change?from=2019&to=2024").json()
+    assert len(change["data"]) == 27
+    assert all("flags" in row for row in change["data"])
 
 
 def test_insights() -> None:

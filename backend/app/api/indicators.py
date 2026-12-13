@@ -106,6 +106,10 @@ def trend(
         data = queries.weighted_stunting_trend(region=region)
     else:
         data = queries.trend(key, region=region)
+    flag_counts: dict[str, int] = {}
+    for item in data:
+        for flag, count in (item.get("flags") or {}).items():
+            flag_counts[flag] = flag_counts.get(flag, 0) + int(count)
     return finalize(
         request,
         response,
@@ -115,6 +119,7 @@ def trend(
             indicator=key,
             unit=indicator.get("unit"),
             n=sum(item.get("n", 0) for item in data),
+            flags=flag_counts,
         ),
     )
 
@@ -138,7 +143,7 @@ def map_values(
             indicator=key,
             unit=indicator.get("unit"),
             year=year,
-            n=len(data),
+            n=sum(1 for row in data if row.get("usable", row.get("value") is not None)),
             flags=flags_counts(data),
         ),
     )

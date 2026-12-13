@@ -215,11 +215,20 @@ def build_insights(engine: Engine) -> list[InsightRecord]:
     fe_gap = (fe_pivot["FE1"] - fe_pivot["FE3"]).dropna()
     cascade = read(
         engine,
-        "select region_code, category, value::float8 value from core.observation "
+        "select region_code, category, value::float8 value, flags from core.observation "
         "where dataset_key='anc_visit_pct' and year=2024",
     )
     cascade_pivot = cascade.pivot_table(index="region_code", columns="category", values="value")
     gap_k1_k4 = (cascade_pivot["K1"] - cascade_pivot["K4"]).dropna()
+    cascade_clean = cascade[
+        ~cascade["flags"].apply(
+            lambda value: bool(flags_of(value) & (EXCLUDE | {"over_100_target_estimate"}))
+        )
+    ].copy()
+    cascade_clean_pivot = cascade_clean.pivot_table(
+        index="region_code", columns="category", values="value"
+    )
+    gap_k1_k4_clean = (cascade_clean_pivot["K1"] - cascade_clean_pivot["K4"]).dropna()
 
     flags = read(engine, "select flags from core.observation")
     flag_counts: dict[str, int] = {}
@@ -437,14 +446,20 @@ def build_insights(engine: Engine) -> list[InsightRecord]:
                 f"Median K1 {cascade_pivot['K1'].median():.2f}%, K4 "
                 f"{cascade_pivot['K4'].median():.2f}%, K6 "
                 f"{cascade_pivot['K6'].median():.2f}%; gap K1-K4 median "
-                f"{gap_k1_k4.median():.2f} pp."
+                f"{gap_k1_k4.median():.2f} pp (semua nilai); tanpa nilai >100% "
+                f"{gap_k1_k4_clean.median():.2f} pp (n={len(gap_k1_k4_clean)})."
             ),
             evidence={
                 "n": len(gap_k1_k4),
                 "median_gap_k1_k4": round(float(gap_k1_k4.median()), 4),
                 "max_gap_k1_k4": round(float(gap_k1_k4.max()), 4),
+                "n_clean": len(gap_k1_k4_clean),
+                "median_gap_k1_k4_clean": round(float(gap_k1_k4_clean.median()), 4),
             },
-            method="Median K1/K4/K6 dan gap per wilayah, 2024, semua nilai.",
+            method=(
+                "Median K1/K4/K6 dan gap per wilayah, 2024; semua nilai dan "
+                "sensitivitas tanpa over_100_target_estimate."
+            ),
             n_obs=len(gap_k1_k4),
             confidence="medium",
             chart_id="C15",

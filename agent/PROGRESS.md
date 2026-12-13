@@ -2,16 +2,24 @@
 Entri terbaru di ATAS. Format laporan: lihat `AGENTS.md` §7. Jaga tetap ringkas; ringkas entri lama bila > 200 baris.
 
 ## Status saat ini
-- Fase aktif: **3b Tahap 1 — audit & usulan (STOP & REVIEW)**
-- Tugas berikutnya: menunggu persetujuan manusia atas `docs/11-PHASE3B-AUDIT.md`
-- Blocker: keputusan IA/chart, group, dan flag baru
-- Terakhir diverifikasi: 2026-12-13 (audit data 2026-12-12, `data_version=47`)
+- Fase aktif: **3b Tahap 2a — hotfix endpoint flag-aware (deploy)**
+- Tugas berikutnya: verifikasi produksi, lalu 2b (migrasi group + registri turunan)
+- Blocker: —
+- Terakhir diverifikasi: 2026-12-13 (`make lint` bersih; `make test` 54 passed/1 skipped; 13 insight di-upsert)
 
 ## Catatan awal (dari penyusun template)
 - Dua API sudah diperiksa manual: `stunting_pct` dan `anc_visit_pct`. Hasil ada di `docs/02-DATA-CATALOG.md` §Fakta terverifikasi. 20 dataset lain **belum** diperiksa.
 - Parameter paginasi belum diketahui; respons menampilkan `per_page=100`.
 
 ## Log
+### [T3b.2a] hotfix endpoint flag-aware — 2026-12-13
+Selesai: `trend`/`summary`/`map` dan endpoint analitik kini memakai flag inti; respons menambah `n_total`, `n_excluded`, `flags` per titik/baris, `usable`/`raw_value` untuk peta, serta `category_flags` cascade. INS-012 dihitung ulang dengan sensitivitas tanpa >100% (n=19; gap 1,72 pp).
+File diubah: `backend/app/db/queries.py`, `backend/app/api/indicators.py`, `backend/app/api/analytics.py`, `backend/app/analytics/insights.py`, `backend/tests/test_api.py`, `docs/04-API-SPEC.md`, `agent/PROGRESS.md`.
+Verifikasi: `make lint` bersih; `make test` → **54 passed, 1 skipped**; `python -m app.analytics.insights` → 13 insight; cek endpoint: stunting 2014 n=25/n_total=27/median 10,43; peta 2014 2 baris `value=null`; BBLR 2023 n=20; cascade 2024 flags >100%; burden 27 baris.
+Asumsi/keputusan: baris ber-flag inti dikeluarkan dari statistik; `over_100_target_estimate` tetap dipakai dengan label; `mart.insight` INS-012 menyimpan versi semua nilai + sensitivitas.
+Risiko/catatan: frontend lama belum menampilkan flag baru; cache perlu dingin setelah deploy; produksi belum diverifikasi.
+Berikutnya: commit + push, verifikasi Render, lalu 2b.
+
 ### [T3b.1] audit & usulan IA 5 tema — 2026-12-13
 Selesai: audit 8 instans chart lama + 4 tabel/kartu; matriks ketersediaan 22 indikator × 2005–2025 setelah flag; irisan tahun lintas-dataset; usulan rename `group` + pemindahan #22 ke `layanan_pemantauan`; uji 38 slot G/M/B/S/L (+S9 kualitas); usulan Dashboard 7 chart; 15 entri INSIGHT_LOG baru.
 File diubah: `docs/11-PHASE3B-AUDIT.md` (baru), `agent/INSIGHT_LOG.md`, `agent/PROGRESS.md`. Tidak ada perubahan kode/config/UI.
