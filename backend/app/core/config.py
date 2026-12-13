@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     bad_denominator_min_balita_ditimbang: int = 1000
     denominator_volatility_min_ratio: float = 0.30
     denominator_volatility_max_ratio: float = 4.0
+    # Diagnostic only: a sharp reported-value change while the denominator is
+    # stable (within +/-10%) is marked series_break; the value is not dropped.
+    series_break_change_min: float = 0.50
+    series_break_denominator_change_max: float = 0.10
     bootstrap_reps: int = 1000
     bootstrap_seed: int = 20261213
     weighted_base_year: int = 2019

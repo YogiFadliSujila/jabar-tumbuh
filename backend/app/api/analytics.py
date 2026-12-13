@@ -115,6 +115,24 @@ def fe_coverage(
     )
 
 
+@router.get("/series-breaks")
+def series_breaks(request: Request, response: Response) -> dict:
+    version = queries.data_version()
+    data = queries.series_breaks()
+    return finalize(
+        request,
+        response,
+        data,
+        meta(
+            version,
+            indicator="stunting_pct",
+            unit="persen",
+            n=data["n_events"],
+            flags={"series_break": data["n_events"]},
+        ),
+    )
+
+
 @router.get("/yearly-change")
 def yearly_change(
     request: Request,

@@ -65,6 +65,9 @@ Berlaku untuk `balita_ditimbang_count`, `ibu_hamil_count`, `bayi_lahir_count` (A
 - `denominator_volatility`: nilai **<0,30× atau >4× median wilayah sendiri** (bukan perbandingan tahun-ke-tahun). Flag menandai **tahun yang menyimpang**; tahun pemulihan berikutnya tidak otomatis ter-flag. Ini sinyal review, bukan vonis error.
 - Kedua flag dipropagasikan ke **semua indikator turunan** yang memakai penyebut tersebut: stunting hitung-ulang, gizi buruk/underweight/diare per penyebut, cakupan Fe, komplikasi per ibu hamil, BBLR absolut, rasio kapasitas. Baris turunan ber-flag tidak masuk analitik default.
 
+### Flag diagnostik `series_break` (2026-12-13)
+`series_break` menandai perubahan tajam `stunting_pct` (**≥50%** year-over-year) ketika `balita_ditimbang_count` bergerak **≤10%**. Flag hanya memakai tahun berurutan, menandai tahun patahan dan satu tahun sesudahnya, dan **tidak** menghapus nilai. Untuk perubahan periode (mis. 2019→2024), setiap patahan di dalam periode ikut ditandai. Flag dihitung saat baca (`backend/app/db/queries.py`) dan tersedia di `/api/v1/analytics/series-breaks`; tidak disimpan ke `core.observation.flags` agar tidak perlu re-ingest. Hasil produksi 2019–2024: **12 peristiwa di 9 wilayah**. Contoh: Kab. Bogor 2023 (4,78→1,59; denominator +4,7%) dan Kota Cimahi 2024 (9,42→2,76; denominator −4,6%). Purwakarta 2022 **tidak** masuk flag karena denominator +16,3% (di luar ±10%). Nilai tetap ditampilkan dengan badge; wilayah ber-patahan tidak dipakai untuk judul “terbaik/terburuk”.
+
 ### Flag `ceiling_100` (2026-12-13)
 `sanitasi_layak_pct` 2025 bernilai tepat **100,00% di 27/27 wilayah** (min=max). Ini bukan capaian bertahap, melainkan artefak ceiling/pelaporan. Normalizer menandai `ceiling_100` untuk tahun yang tercantum di `config/datasets.yaml` (`ceiling_years`) **dan** untuk deteksi otomatis: bila ≥90% baris dalam satu tahun (minimal 20 wilayah) bernilai tepat 100, baris 100 diberi flag dan sinkronisasi mencatat warning. Migrasi `0004` mem-backfill baris yang sudah ada. Flag ini dianggap flag inti: dikeluarkan dari tren/KPI, tidak dipotong dari database.
 
@@ -77,7 +80,7 @@ Hasil audit (`scripts/audit_denominators.py`, `notebooks/denominator_audit.md`):
 | ibu_hamil_count | 0 | 0 | tidak ada anomali dengan aturan ini |
 | bayi_lahir_count | 0 | 2 | Tasikmalaya **2022** (6.270; 0,22× median 28.788); Indramayu **2021** (6.769; 0,28× median 24.520) |
 
-**Implikasi untuk L3 (2023):** dengan aturan median, yang ber-flag adalah **Tasikmalaya 2022** (6.270; 0,22× median 28.788) dan **Indramayu 2021** (6.769; 0,28× median 24.520). Tahun 2023 **tidak** ber-flag, sehingga L3 default memakai **27 dari 27 wilayah**; nilai 2023 tetap ditandai sebagai tahun pemulihan dalam catatan. Jangan mengisi nilai yang ber-flag dengan nol. Rasio “per 1.000 bayi lahir” hanya untuk perbandingan antarwilayah satu tahun, bukan tren; label “bayi lahir ≠ populasi balita”.
+**Implikasi untuk L3 (2023):** dengan aturan median, yang ber-flag adalah **Tasikmalaya 2022** (6.270; 0,22× median 28.788) dan **Indramayu 2021** (6.769; 0,28× median 24.520). Tahun 2023 **tidak** ber-flag, sehingga L3 default memakai **27 dari 27 wilayah**; nilai 2023 tetap ditandai sebagai tahun pemulihan dalam catatan. **Kab. Bogor 2023 (6.231) adalah angka sesudah patahan `series_break` 2022→2023; tandai di L3 dan jangan membacanya sebagai penurunan nyata.** Jangan mengisi nilai yang ber-flag dengan nol. Rasio “per 1.000 bayi lahir” hanya untuk perbandingan antarwilayah satu tahun, bukan tren; label “bayi lahir ≠ populasi balita”.
 
 Deret 2019–2023:
 

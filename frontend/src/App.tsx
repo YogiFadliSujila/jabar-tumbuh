@@ -7,6 +7,7 @@ import { THEME_ROUTES_ENABLED } from './config/features'
 import ThemePlaceholder from './pages/ThemePlaceholder'
 
 const Overview = lazy(() => import('./pages/Overview'))
+const StatusGizi = lazy(() => import('./pages/StatusGizi'))
 const MapTrend = lazy(() => import('./pages/MapTrend'))
 const Inequality = lazy(() => import('./pages/Inequality'))
 const Services = lazy(() => import('./pages/Services'))
@@ -39,22 +40,7 @@ export default function App() {
               <Route path="/determinan" element={<Determinants />} />
               {THEME_ROUTES_ENABLED && (
                 <>
-              <Route
-                path="/status-gizi"
-                element={
-                  <ThemePlaceholder
-                    kicker="Status Gizi"
-                    title="Status gizi balita"
-                    description="Tingkat, beban, tren, dan ketimpangan stunting; gizi buruk per kategori; underweight BB/U."
-                    chartIds={['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8']}
-                    nullInsights={['INS-007', 'INS-008', 'INS-009', 'INS-011', 'INS-014']}
-                    legacyLinks={[
-                      { to: '/peta', label: 'Peta & Tren lama' },
-                      { to: '/ketimpangan', label: 'Ketimpangan lama' },
-                    ]}
-                  />
-                }
-              />
+              <Route path="/status-gizi" element={<StatusGizi />} />
               <Route
                 path="/ibu-hamil-persalinan"
                 element={
@@ -103,6 +89,7 @@ export default function App() {
                     description="Kapasitas tenaga/fasilitas, jumlah balita ditimbang, dan kualitas data posyandu."
                     chartIds={['L1', 'L3', 'L4', 'L5', 'L7']}
                     nullInsights={['INS-011', 'INS-028']}
+                    note="Catatan L3: Kab. Bogor 6.231 (2023) adalah angka sesudah patahan 2022→2023; jangan dibaca sebagai penurunan nyata. Chart L3 wajib memakai flag series_break saat dibangun."
                     legacyLinks={[
                       { to: '/layanan', label: 'Beban & Layanan lama' },
                       { to: '/determinan', label: 'Determinan lama' },

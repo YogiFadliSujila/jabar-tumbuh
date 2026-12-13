@@ -40,6 +40,9 @@ export type ChangeRow = {
   from_pct: number
   to_pct: number
   change_pp: number
+  flags?: string[]
+  series_break_year?: number | null
+  series_break_years?: number[]
 }
 
 export type InequalityRow = {
@@ -57,6 +60,8 @@ export type BurdenRow = {
   region_name: string
   pct: number
   stunting_count: number
+  flags?: string[]
+  series_break_year?: number | null
 }
 
 export type Insight = {

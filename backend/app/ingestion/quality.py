@@ -5,6 +5,7 @@ OVER_100_INVALID = "over_100_invalid"
 BAD_DENOMINATOR = "bad_denominator"
 DENOMINATOR_VOLATILITY = "denominator_volatility"
 CEILING_100 = "ceiling_100"
+SERIES_BREAK = "series_break"
 
 
 def classify_over_100(value: float | None, *, max_estimate_pct: float) -> str | None:
@@ -58,4 +59,41 @@ def classify_denominator_median(
     ratio = value / region_median
     if ratio < min_ratio or ratio > max_ratio:
         return DENOMINATOR_VOLATILITY
+    return None
+
+
+def classify_series_break(
+    value: float | None,
+    previous_value: float | None,
+    denominator: float | None,
+    previous_denominator: float | None,
+    *,
+    change_min: float,
+    denominator_change_max: float,
+) -> str | None:
+    """Flag a sharp year-over-year value change while the denominator is stable.
+
+    This is a diagnostic marker, not an exclusion rule: the observation stays
+    usable. It is applied to consecutive years only, so a missing year does not
+    create a false year-over-year comparison.
+    """
+    if (
+        value is None
+        or previous_value is None
+        or denominator is None
+        or previous_denominator is None
+        or value <= 0
+        or previous_value <= 0
+        or denominator <= 0
+        or previous_denominator <= 0
+    ):
+        return None
+    value_change = value / previous_value - 1
+    denominator_change = denominator / previous_denominator - 1
+    # Tolerate float representation at the inclusive boundary (e.g. 11,000 /
+    # 10,000 - 1 evaluates slightly above 0.10).
+    if abs(denominator_change) > denominator_change_max + 1e-12:
+        return None
+    if abs(value_change) >= change_min:
+        return SERIES_BREAK
     return None

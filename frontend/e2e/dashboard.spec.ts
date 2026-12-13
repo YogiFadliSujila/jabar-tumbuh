@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const pages = [
-  { path: '/', heading: /Stunting turun, tetapi ketimpangan/i },
+  { path: '/', heading: /Stunting layanan turun, tetapi ketimpangan/i },
   { path: '/peta', heading: /Sebaran stunting 2024/i },
   { path: '/ketimpangan', heading: /Median turun, jarak antardaerah melebar/i },
   { path: '/layanan', heading: /Tingkat tinggi tidak selalu berarti beban terbesar/i },

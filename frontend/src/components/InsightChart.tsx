@@ -9,6 +9,7 @@ type Props = {
   note?: string
   flags?: Record<string, number>
   option: EChartsOption
+  controls?: ReactNode
   children?: ReactNode
 }
 
@@ -19,6 +20,7 @@ export default function InsightChart({
   note,
   flags,
   option,
+  controls,
   children,
 }: Props) {
   const chartRef = useRef<HTMLDivElement>(null)
@@ -50,6 +52,7 @@ export default function InsightChart({
           </p>
         )}
       </header>
+      {controls && <div className="mb-2">{controls}</div>}
       <div
         ref={chartRef}
         role="img"

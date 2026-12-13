@@ -40,41 +40,41 @@ Bukti angka: `notebooks/eda_phase3.md`, `notebooks/eda_robustness.md`, skrip `sc
 - Chart terkait: C20, C06
 - Referensi kode: `scripts/eda_robustness.py` (§Guncangan 2020).
 
-### INS-004 — Arah perubahan daerah sangat divergen: 6 wilayah memburuk saat 21 membaik
+### INS-004 — Setelah patahan deret dikecualikan, 15 wilayah membaik dan 3 memburuk
 - Status: validated
-- Pertanyaan: Siapa membaik/memburuk paling banyak 2019→2024?
-- Data/indikator: `stunting_pct`, 2019 dan 2024, n=27.
-- Metode: selisih poin persen per wilayah; median perubahan; peringkat.
-- Hasil: median −2,17 pp; membaik 21, memburuk 6. Terbaik: **Pangandaran −19,72 pp** (21,67→1,95), **Indramayu −12,90** (15,39→2,49), Kota Bekasi −7,80, Kota Cimahi −6,30. Terburuk: **Garut +6,87** (4,80→11,67), **Kota Tasikmalaya +6,13** (10,95→17,08), Kota Bandung +2,32, Kota Cirebon +1,83, Kab. Bandung +1,55.
-- Uji ketahanan: memakai median dan nilai resmi; perubahan ekstrem dicek terhadap flag (tidak ber-flag kualitas inti).
-- Batasan: dua titik waktu; perubahan besar bisa mencerminkan revisi/metode, bukan hanya kejadian nyata.
-- Implikasi/aksi: prioritas pengawasan daerah yang memburuk; validasi lapangan untuk perubahan ekstrem.
-- Chart terkait: C03
-- Referensi kode: `scripts/eda_phase3.py` (§Perubahan), `scripts/eda_robustness.py`.
+- Pertanyaan: Siapa membaik/memburuk paling banyak 2019→2024, tanpa artefak patahan deret?
+- Data/indikator: `stunting_pct`, 2019 dan 2024, n=27; `series_break` dihitung dari `stunting_pct` + `balita_ditimbang_count`.
+- Metode: selisih poin persen per wilayah; median perubahan; peringkat; wilayah dengan patahan dalam periode dikeluarkan dari judul dan daftar “terbaik/terburuk”, tetapi tetap ditampilkan dengan badge.
+- Hasil: **12 peristiwa patahan di 9 wilayah**; 18 wilayah tanpa patahan. Median perubahan 18 wilayah **−2,09 pp**; **15 membaik, 3 memburuk**. Terbaik tanpa patahan: **Pangandaran −19,72 pp** (21,67→1,95), **Indramayu −12,90** (15,39→2,49), Kab. Tasikmalaya −5,86, Ciamis −4,81, Cianjur −4,10. Terburuk tanpa patahan: Kota Bandung +2,32 (6,53→8,85), Kota Cirebon +1,83 (11,21→13,04), Kab. Sukabumi +0,69 (8,29→8,98). Angka lama “6 memburuk/21 membaik” memasukkan Garut (+6,87; patahan 2022) dan Kota Tasikmalaya (+6,13; patahan 2020 & 2024), sehingga tidak dipakai untuk judul.
+- Uji ketahanan: aturan `series_break` ≥50% dengan penyebut stabil ±10%; nilai tidak dihapus; judul dihitung ulang tanpa wilayah ber-patahan. Purwakarta 2022 (−61% count) tidak masuk flag karena penyebut +16,3%, di luar ±10%.
+- Batasan: dua titik waktu; patahan bisa mencerminkan revisi/metode; flag diagnostik, bukan vonis error.
+- Implikasi/aksi: gunakan daftar 18 wilayah untuk klaim “terbaik/terburuk”; validasi lapangan untuk wilayah ber-patahan (Bogor, Garut, Kota Tasikmalaya, Bandung, Bandung Barat, Kota Bogor, Kota Bekasi, Kota Sukabumi, Kota Cimahi).
+- Chart terkait: C03 / G3
+- Referensi kode: `backend/app/db/queries.py` (`_series_break_events`), `frontend/src/lib/seriesBreak.ts`, `scripts/eda_phase3.py` (§Perubahan).
 
 ### INS-005 — Tingkat dan beban stunting menunjuk daerah berbeda; hanya 3 wilayah masuk top-5 keduanya
 - Status: validated
 - Pertanyaan: Daerah mana yang perlu prioritas: tingkat tinggi atau beban besar?
 - Data/indikator: `stunting_pct`, `stunting_count`, 2024.
 - Metode: peringkat persen dan jumlah; irisan top-5.
-- Hasil: Kota Tasikmalaya tertinggi **17,08%** tetapi 7.190 kasus; Garut **11,67%/21.806**; Bandung **8,87%/21.362**; Bogor terendah **1,91%** tetapi **7.722 kasus**. Top-5 tingkat ∩ beban: **Garut, Sukabumi, Tasikmalaya**.
-- Uji ketahanan: memakai angka resmi 2024; tidak memakai hitungan mentah lintas wilayah untuk klaim risiko.
-- Batasan: `stunting_count` bergantung pada cakupan penimbangan; bukan populasi balita.
-- Implikasi/aksi: kebijakan tingkat (prevalensi) dan beban (jumlah anak) perlu daftar prioritas terpisah.
-- Chart terkait: C08
+- Hasil: Kota Tasikmalaya tertinggi **17,08%** tetapi 7.190 kasus; Garut **11,67%/21.806**; Bandung **8,87%/21.362**; Bogor terendah **1,91%** tetapi **7.722 kasus**. Top-5 tingkat ∩ beban: **Garut, Sukabumi, Tasikmalaya**. **Catatan patahan:** Kota Tasikmalaya (patahan 2024), Garut (2022), dan Bandung (2024) ber-`series_break`; Bogor 2024 (1,91%) adalah level sesudah patahan 2022→2023. Judul G4 memakai wilayah tanpa patahan tahun itu; angka ber-patahan tetap ditampilkan dengan badge.
+- Uji ketahanan: memakai angka resmi 2024; tidak memakai hitungan mentah lintas wilayah untuk klaim risiko; wilayah ber-patahan dikecualikan dari judul tertinggi/terbesar.
+- Batasan: `stunting_count` bergantung pada cakupan penimbangan; bukan populasi balita; patahan deret dapat menggeser level.
+- Implikasi/aksi: kebijakan tingkat (prevalensi) dan beban (jumlah anak) perlu daftar prioritas terpisah; validasi wilayah ber-patahan sebelum klaim tren.
+- Chart terkait: C08 / G4
 - Referensi kode: `scripts/eda_robustness.py` (§Beban vs tingkat).
 
-### INS-006 — Underweight dan stunting bergerak bersama, tetapi bukan bukti hubungan independen
-- Status: validated
-- Pertanyaan: Seberapa kuat underweight (BB/U) berkaitan dengan stunting?
-- Data/indikator: `mart.v_underweight_pct` vs `stunting_pct`, 2019-2024; 160 pasangan.
-- Metode: Spearman pooled, within-region, two-way (wilayah+tahun); cluster bootstrap per wilayah 1.000 ulangan.
-- Hasil: pooled **rho 0,676**; within-region **0,307**; two-way **0,368** dengan 95% CI **[0,2049; 0,5343]** (efek sedang; **CI lebar 0,33**; n=160; 27 wilayah).
-- Uji ketahanan: konsisten di tiga pendekatan; CI bootstrap tidak mencakup 0; flag kualitas dikeluarkan.
-- Batasan: keduanya indikator kekurangan gizi dan memakai penyebut penimbangan yang sama; bukan determinan independen.
-- Implikasi/aksi: gunakan sebagai sinyal beban gizi berganda, bukan klaim sebab-akibat.
-- Chart terkait: C13 (dan C11 bila diperluas)
-- Referensi kode: `scripts/eda_robustness.py`.
+### INS-006 — Underweight dan stunting sejalan, tetapi G8 adalah konteks bukan determinan
+- Status: validated (Konteks)
+- Pertanyaan: Wilayah mana yang menyimpang dari pola underweight–stunting?
+- Data/indikator: `mart.v_underweight_pct` vs `stunting_pct`, 2019-2024; 160 pasangan; cross-section 2024 n=27.
+- Metode: Spearman pooled, within-region, two-way (wilayah+tahun); cluster bootstrap per wilayah 1.000 ulangan; regresi OLS cross-section 2024 + residual z.
+- Hasil: pooled **rho 0,676**; within-region **0,307**; two-way **0,368** dengan 95% CI **[0,2049; 0,5343]** (efek sedang; **CI lebar 0,33**; n=160; 27 wilayah). Cross-section 2024: **4 wilayah |z residual| ≥1,5** — Garut **+2,34** dan Kota Tasikmalaya **+2,30** (stunting di atas pola), Kota Banjar **−1,74** dan Kota Cimahi **−1,55** (stunting di bawah pola).
+- Uji ketahanan: konsisten di tiga pendekatan; CI bootstrap tidak mencakup 0; flag kualitas dikeluarkan; residual memakai OLS sederhana, bukan model kausal.
+- Batasan: keduanya indikator kekurangan gizi dan memakai penyebut penimbangan yang sama; BB/U dan TB/U diukur pada anak yang sama; bukan determinan independen; residual ekstrem dapat mencerminkan cakupan/pengukuran.
+- Implikasi/aksi: gunakan sebagai konteks validasi pengukuran, bukan klaim sebab-akibat atau prioritas gizi; jangan menampilkan G8 sebagai determinan.
+- Chart terkait: G8 (Konteks), C13
+- Referensi kode: `scripts/eda_robustness.py`, `frontend/src/components/RelationScatter.tsx`.
 
 ### INS-007 - Asosiasi BBLR dengan stunting hilang setelah kontrol wilayah dan tahun
 - Status: candidate (menunggu bootstrap per wilayah selesai)

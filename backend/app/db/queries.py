@@ -12,6 +12,7 @@ from sqlalchemy import text
 from app.cache import get_cache
 from app.core.config import get_settings
 from app.db.database import get_engine
+from app.ingestion.quality import SERIES_BREAK, classify_series_break
 
 SEVERE_FLAGS = (
     "suspect_zero",
@@ -44,6 +45,152 @@ def _rows(query: str, params: dict[str, Any] | None = None) -> list[dict[str, An
     with get_engine().connect() as connection:
         result = connection.execute(text(query), params or {})
         return [dict(row) for row in result.mappings()]
+
+
+SERIES_BREAK_CARRY_YEARS = 1
+
+
+def _series_break_events() -> list[dict[str, Any]]:
+    """Detect sharp stunting changes while the weighing denominator is stable.
+
+    The diagnostic uses the reported stunting percentage (the value shown in
+    charts) and the weighing denominator. It is computed at read time so the
+    marker follows the current data without a schema change or re-ingestion.
+    """
+    rows = _rows(
+        """
+        select p.region_code, r.nama as region_name, p.year,
+               p.value::float8 as pct, b.value::float8 as weighed,
+               p.flags || b.flags as flags
+        from core.observation p
+        join core.observation b
+          on b.dataset_key = 'balita_ditimbang_count'
+         and b.region_code = p.region_code
+         and b.year = p.year
+         and b.category = ''
+        join core.region r on r.kode_kabupaten_kota = p.region_code
+        where p.dataset_key = 'stunting_pct'
+          and p.category = ''
+        order by p.region_code, p.year
+        """
+    )
+    settings = get_settings()
+    events: list[dict[str, Any]] = []
+    previous_by_region: dict[int, dict[str, Any]] = {}
+    for row in rows:
+        if not _is_usable(row.get("flags")):
+            continue
+        region_code = int(row["region_code"])
+        previous = previous_by_region.get(region_code)
+        if (
+            previous is not None
+            and int(row["year"]) == int(previous["year"]) + 1
+            and classify_series_break(
+                row["pct"],
+                previous["pct"],
+                row["weighed"],
+                previous["weighed"],
+                change_min=settings.series_break_change_min,
+                denominator_change_max=settings.series_break_denominator_change_max,
+            )
+            == SERIES_BREAK
+        ):
+            pct_change = float(row["pct"]) / float(previous["pct"]) - 1
+            weighed_change = float(row["weighed"]) / float(previous["weighed"]) - 1
+            events.append(
+                {
+                    "region_code": region_code,
+                    "region_name": row["region_name"],
+                    "year": int(row["year"]),
+                    "previous_year": int(previous["year"]),
+                    "pct": round(float(row["pct"]), 4),
+                    "previous_pct": round(float(previous["pct"]), 4),
+                    "pct_change": round(pct_change, 4),
+                    "weighed": float(row["weighed"]),
+                    "previous_weighed": float(previous["weighed"]),
+                    "weighed_change": round(weighed_change, 4),
+                }
+            )
+        previous_by_region[region_code] = row
+    events.sort(key=lambda item: (item["year"], item["region_code"]))
+    return events
+
+
+def _series_break_by_region(
+    events: list[dict[str, Any]],
+) -> dict[int, list[dict[str, Any]]]:
+    grouped: dict[int, list[dict[str, Any]]] = {}
+    for event in events:
+        grouped.setdefault(int(event["region_code"]), []).append(event)
+    return grouped
+
+
+def _attach_series_breaks(
+    rows: list[dict[str, Any]],
+    events_by_region: dict[int, list[dict[str, Any]]],
+    *,
+    year_key: str = "year",
+    region_key: str = "region_code",
+    carry_years: int = SERIES_BREAK_CARRY_YEARS,
+) -> None:
+    """Attach the break marker to the break year and the following year(s)."""
+    for row in rows:
+        region_code = int(row.get(region_key) or 0)
+        year = row.get(year_key)
+        row["series_break_year"] = None
+        if year is None:
+            continue
+        matches = [
+            event
+            for event in events_by_region.get(region_code, [])
+            if int(event["year"]) <= int(year) <= int(event["year"]) + carry_years
+        ]
+        if not matches:
+            continue
+        latest = max(matches, key=lambda event: int(event["year"]))
+        flags = _flags(row.get("flags"))
+        flags.add(SERIES_BREAK)
+        row["flags"] = sorted(flags)
+        row["series_break_year"] = int(latest["year"])
+
+
+def _attach_period_series_breaks(
+    rows: list[dict[str, Any]],
+    events_by_region: dict[int, list[dict[str, Any]]],
+    *,
+    from_year: int,
+    to_year: int,
+) -> None:
+    """Mark a period change when any break occurred inside the period."""
+    for row in rows:
+        region_code = int(row.get("region_code") or 0)
+        years = sorted(
+            int(event["year"])
+            for event in events_by_region.get(region_code, [])
+            if from_year < int(event["year"]) <= to_year
+        )
+        row["series_break_year"] = years[0] if years else None
+        row["series_break_years"] = years
+        if years:
+            flags = _flags(row.get("flags"))
+            flags.add(SERIES_BREAK)
+            row["flags"] = sorted(flags)
+
+
+def series_breaks() -> dict[str, Any]:
+    """Return the series-break audit list and thresholds."""
+    events = _series_break_events()
+    settings = get_settings()
+    return {
+        "events": events,
+        "n_events": len(events),
+        "n_regions": len({event["region_code"] for event in events}),
+        "thresholds": {
+            "pct_change_min": settings.series_break_change_min,
+            "denominator_change_max": settings.series_break_denominator_change_max,
+            "carry_years": SERIES_BREAK_CARRY_YEARS,
+        },
+    }
 
 
 def data_version() -> int:
@@ -219,6 +366,9 @@ def observations(
         """,
         params,
     )
+    if indicator == "stunting_pct":
+        events = _series_break_events()
+        _attach_series_breaks(rows, _series_break_by_region(events))
     return {"rows": rows, "total": total, "page": page, "per_page": per_page}
 
 
@@ -317,6 +467,15 @@ def trend(
                 "flags": flag_counts.get(year, {}),
             }
         )
+    if indicator == "stunting_pct":
+        events = _series_break_events()
+        by_year: dict[int, int] = {}
+        for event in events:
+            by_year[int(event["year"])] = by_year.get(int(event["year"]), 0) + 1
+        for point in result:
+            count = by_year.get(int(point["year"]), 0)
+            if count:
+                point["flags"][SERIES_BREAK] = count
     return result
 
 
@@ -354,7 +513,7 @@ def map_values(indicator: str, year: int, *, category: str | None = None) -> lis
     if indicator_meta["kind"] == "raw":
         where = " and ".join(f"o.{item}" for item in conditions)
         query = (
-            "select o.region_code, r.nama as region_name, "
+            "select o.region_code, o.year, r.nama as region_name, "
             f"o.{value_column}::float8 as raw_value, o.flags "
             "from core.observation o "
             "join core.region r on r.kode_kabupaten_kota = o.region_code "
@@ -363,7 +522,7 @@ def map_values(indicator: str, year: int, *, category: str | None = None) -> lis
     else:
         where = (" where " + " and ".join(conditions)) if conditions else ""
         query = (
-            "select region_code, region_name, "
+            "select region_code, year, region_name, "
             f"{value_column}::float8 as raw_value, flags "
             f"from {source}{where}"
         )
@@ -371,6 +530,9 @@ def map_values(indicator: str, year: int, *, category: str | None = None) -> lis
     for row in rows:
         row["usable"] = row["raw_value"] is not None and _is_usable(row["flags"])
         row["value"] = row["raw_value"] if row["usable"] else None
+    if indicator == "stunting_pct":
+        events = _series_break_events()
+        _attach_series_breaks(rows, _series_break_by_region(events))
     return rows
 
 
@@ -410,9 +572,9 @@ def inequality(indicator: str) -> list[dict[str, Any]]:
 
 
 def burden_vs_rate(year: int) -> list[dict[str, Any]]:
-    return _rows(
+    rows = _rows(
         """
-        select p.region_code, r.nama as region_name, p.value::float8 as pct,
+        select p.region_code, p.year, r.nama as region_name, p.value::float8 as pct,
                c.value::float8 as stunting_count, p.flags || c.flags as flags
         from core.observation p
         join core.observation c
@@ -430,6 +592,9 @@ def burden_vs_rate(year: int) -> list[dict[str, Any]]:
         """,
         {"year": year},
     )
+    events = _series_break_events()
+    _attach_series_breaks(rows, _series_break_by_region(events))
+    return rows
 
 
 def consistency_stunting() -> dict[str, Any]:
@@ -510,7 +675,7 @@ def fe_coverage(year: int) -> list[dict[str, Any]]:
 
 
 def yearly_change(from_year: int, to_year: int) -> list[dict[str, Any]]:
-    return _rows(
+    rows = _rows(
         """
         select a.region_code, r.nama as region_name,
                a.value::float8 as from_pct, b.value::float8 as to_pct,
@@ -532,6 +697,14 @@ def yearly_change(from_year: int, to_year: int) -> list[dict[str, Any]]:
         """,
         {"from_year": from_year, "to_year": to_year},
     )
+    events = _series_break_events()
+    _attach_period_series_breaks(
+        rows,
+        _series_break_by_region(events),
+        from_year=from_year,
+        to_year=to_year,
+    )
+    return rows
 
 
 def year_options() -> dict[str, list[int]]:

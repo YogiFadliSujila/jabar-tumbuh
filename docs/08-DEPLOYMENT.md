@@ -8,7 +8,7 @@ Urutan: **Supabase → Render → Vercel → sambungkan CORS → sync pertama �
 1. Buat proyek; catat password DB (simpan di password manager).
 2. Jalankan migrasi: `make migrate` (atau `python scripts/apply_migrations.py`) dari mesin lokal dengan `DATABASE_URL` Supabase. Runner mencatat file di `meta.schema_migration`. Alternatif: SQL editor dengan urutan `0001`→`0002`→`0003`→`0004`. Verifikasi tabel & RLS aktif.
    - Sebelum migrasi produksi: dump `meta`/`core`/`mart` (contoh `backups/pre_3b_*.dump`, di-gitignore), uji migrasi di DB dev, lalu terapkan. `0004` hanya melonggarkan `grp`; pengetatan direncanakan di `0005`.
-3. Ambil connection string; pilih direct/pooler sesuai kebutuhan Render (cek IPv4/IPv6). Isi `DATABASE_URL` di Render — **jangan** di repo.
+3. Ambil connection string; pilih direct/pooler sesuai kebutuhan Render (cek IPv4/IPv6). Isi `DATABASE_URL` di Render — **jangan** di repo. Pooler transaksi Supabase (port `6543`) didukung: `get_engine` mendeteksi port itu dan menonaktifkan prepared statement psycopg (`prepare_threshold=None`), karena pooler transaksi tidak mempertahankan prepared statement antar-klien.
 4. Jangan pernah menaruh kunci `service_role` di frontend atau repo.
 
 ## 2. Render (API)
